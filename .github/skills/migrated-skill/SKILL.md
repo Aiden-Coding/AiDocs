@@ -1,8 +1,8 @@
 ---
+name: migrated-skill
 description: "继续执行未完成的开发任务，自动分析当前进度与错误并无缝恢复上下文"
-name: "继续任务"
+disable-model-invocation: true
 argument-hint: "可选：需要特别关注的具体文件、子任务或额外补充信息"
-agent: "agent"
 ---
 我需要你继续和恢复上一个未完成的任务或之前中断的开发进程。请你担任一名高级开发工程师，按照以下结构化的恢复和执行计划，分析当前工作区状态并无缝衔接任务。
 
