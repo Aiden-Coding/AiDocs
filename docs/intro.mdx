@@ -110,3 +110,15 @@ graph TD
 🔄 [**更新记录**](changelog.md)：追踪最新硬核技术专栏更新动态与优化细节。
 
 您可以使用侧边栏菜单进行按模块系统学习，也可以直接点击上述链接跳转到指定章节。如果是在准备面试，每个专题的文章底部都附带了该模块的**核心面试真题与底层源码分析**，祝您斩获心仪的 Offer！
+
+## PDF 文件预览
+
+将 PDF 文件放到 `static/pdfs/`，然后在 MDX 文档中导入 `PdfViewer`。组件会按站点 `baseUrl` 生成资源地址，并提供新标签页打开和下载入口。
+
+```mdx
+import PdfViewer from '@site/src/components/PdfViewer';
+
+<PdfViewer src="/pdfs/guide.pdf" title="使用指南" />
+```
+
+将示例中的 `guide.pdf` 替换为 `static/pdfs/` 下实际文件名。浏览器内嵌预览支持因浏览器设置而异，无法预览时可使用打开或下载入口。
