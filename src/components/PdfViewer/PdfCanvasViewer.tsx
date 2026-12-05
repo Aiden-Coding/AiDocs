@@ -1,13 +1,10 @@
-import {useCallback, useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import type {FormEvent, ReactNode, TouchEvent} from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import type {
-  OnProgressParameters,
-  PDFDocumentProxy,
-  RenderTask,
-} from 'pdfjs-dist/types/src/display/api';
-import type {TextLayer} from 'pdfjs-dist/types/src/display/text_layer';
+import type {PDFDocumentProxy} from 'pdfjs-dist/types/src/display/api';
 
+import {fetchPdfWithProgress} from './pdfCache';
+import PdfPageView from './PdfPageView';
 import styles from './styles.module.css';
 
 type PdfCanvasViewerProps = {
@@ -18,6 +15,7 @@ type PdfCanvasViewerProps = {
 };
 
 type ZoomMode = 'fit-width' | 'custom';
+type ViewMode = 'single' | 'continuous' | 'dual';
 
 type RawOutlineItem = {
   title: string;
@@ -31,9 +29,15 @@ type OutlineNode = {
   items: OutlineNode[];
 };
 
-const MIN_SCALE = 0.5;
+type SearchHit = {
+  page: number;
+  snippet: string;
+};
+
+const MIN_SCALE = 0.4;
 const MAX_SCALE = 3.0;
 const SCALE_STEP = 0.2;
+const SEARCH_BATCH_SIZE = 12;
 
 function formatBytes(bytes: number): string {
   if (bytes <= 0) {
@@ -108,6 +112,19 @@ async function buildOutlineTree(
   return nodes;
 }
 
+function extractSnippet(text: string, query: string): string {
+  const lowerText = text.toLowerCase();
+  const idx = lowerText.indexOf(query.toLowerCase());
+  if (idx < 0) {
+    return '';
+  }
+  const start = Math.max(0, idx - 16);
+  const end = Math.min(text.length, idx + query.length + 28);
+  const prefix = start > 0 ? '…' : '';
+  const suffix = end < text.length ? '…' : '';
+  return `${prefix}${text.slice(start, end)}${suffix}`;
+}
+
 function OutlineList({
   nodes,
   currentPage,
@@ -168,32 +185,42 @@ export default function PdfCanvasViewer({
   const cMapUrl = useBaseUrl('/pdfjs/cmaps/');
 
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const textLayerRef = useRef<HTMLDivElement | null>(null);
   const pdfjsRef = useRef<typeof import('pdfjs-dist') | null>(null);
   const pdfDocRef = useRef<PDFDocumentProxy | null>(null);
-  const renderTaskRef = useRef<RenderTask | null>(null);
-  const textTaskRef = useRef<TextLayer | null>(null);
+  const textCacheRef = useRef<Map<number, string>>(new Map());
+  const searchCancelRef = useRef(false);
   const touchStartRef = useRef<{x: number; y: number} | null>(null);
 
   const [numPages, setNumPages] = useState(0);
+  const [baseSize, setBaseSize] = useState<{width: number; height: number}>({
+    width: 595,
+    height: 842,
+  });
   const [outlines, setOutlines] = useState<OutlineNode[]>([]);
   const [showOutline, setShowOutline] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<SearchHit[]>([]);
+  const [searchProgress, setSearchProgress] = useState<{
+    scanning: boolean;
+    scanned: number;
+  }>({scanning: false, scanned: 0});
+
   const [currentPage, setCurrentPage] = useState(() =>
     readSavedPage(storageKey, defaultPage),
   );
   const [pageInput, setPageInput] = useState(() =>
     String(readSavedPage(storageKey, defaultPage)),
   );
+  const [viewMode, setViewMode] = useState<ViewMode>('single');
   const [zoomMode, setZoomMode] = useState<ZoomMode>('fit-width');
   const [customScale, setCustomScale] = useState(1.2);
-  const [effectiveScale, setEffectiveScale] = useState(1.0);
   const [stageWidth, setStageWidth] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isInverted, setIsInverted] = useState(false);
+  const [fromCache, setFromCache] = useState(false);
 
   const [loading, setLoading] = useState(true);
-  const [rendering, setRendering] = useState(false);
   const [progress, setProgress] = useState<{loaded: number; total: number}>({
     loaded: 0,
     total: 0,
@@ -201,7 +228,7 @@ export default function PdfCanvasViewer({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
 
-  // Track stage container width so fit-width stays accurate on resize, outline toggle, and fullscreen.
+  // Track stage container width so fit-width stays accurate across layout changes.
   useEffect(() => {
     const el = stageRef.current;
     if (!el) {
@@ -221,7 +248,7 @@ export default function PdfCanvasViewer({
     const observer = new ResizeObserver(updateWidth);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [isFullscreen, showOutline]);
+  }, [isFullscreen, showOutline, showSearch, viewMode]);
 
   // Lock body scroll while fullscreen overlay is active.
   useEffect(() => {
@@ -235,9 +262,10 @@ export default function PdfCanvasViewer({
     };
   }, [isFullscreen]);
 
-  // Load PDF document and outline tree via pdfjs-dist on the client only.
+  // Load PDF document (with IndexedDB cache) and outline tree on client.
   useEffect(() => {
     let cancelled = false;
+    const abortController = new AbortController();
     let loadingTask: ReturnType<typeof import('pdfjs-dist')['getDocument']> | null =
       null;
 
@@ -245,6 +273,8 @@ export default function PdfCanvasViewer({
       setLoading(true);
       setErrorMsg(null);
       setOutlines([]);
+      setFromCache(false);
+      textCacheRef.current.clear();
       setProgress({loaded: 0, total: 0});
 
       try {
@@ -255,22 +285,53 @@ export default function PdfCanvasViewer({
         pdfjsRef.current = pdfjs;
         pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
-        loadingTask = pdfjs.getDocument({
-          url: pdfUrl,
-          cMapUrl,
-          cMapPacked: true,
-        });
-
-        loadingTask.onProgress = (data: OnProgressParameters) => {
-          if (!cancelled) {
-            setProgress({loaded: data.loaded, total: data.total || 0});
+        let loadedBytes: Uint8Array | null = null;
+        try {
+          const startedAt = performance.now();
+          loadedBytes = await fetchPdfWithProgress(
+            pdfUrl,
+            (loaded, total) => {
+              if (!cancelled) {
+                setProgress({loaded, total});
+              }
+            },
+            abortController.signal,
+          );
+          if (!cancelled && performance.now() - startedAt < 400 && loadedBytes.byteLength > 1024 * 1024) {
+            setFromCache(true);
           }
-        };
+        } catch {
+          loadedBytes = null;
+        }
+
+        if (cancelled) {
+          return;
+        }
+
+        loadingTask = pdfjs.getDocument(
+          loadedBytes
+            ? {data: loadedBytes, cMapUrl, cMapPacked: true}
+            : {url: pdfUrl, cMapUrl, cMapPacked: true},
+        );
+
+        if (!loadedBytes) {
+          loadingTask.onProgress = (data: {loaded: number; total?: number}) => {
+            if (!cancelled) {
+              setProgress({loaded: data.loaded, total: data.total || 0});
+            }
+          };
+        }
 
         const doc = await loadingTask.promise;
         if (cancelled) {
           await doc.cleanup();
           return;
+        }
+
+        const firstPage = await doc.getPage(1);
+        const firstViewport = firstPage.getViewport({scale: 1});
+        if (!cancelled) {
+          setBaseSize({width: firstViewport.width, height: firstViewport.height});
         }
 
         pdfDocRef.current = doc;
@@ -282,7 +343,6 @@ export default function PdfCanvasViewer({
         });
         setLoading(false);
 
-        // Parse document outline in background without blocking first page render.
         void doc
           .getOutline()
           .then(async (rawOutline) => {
@@ -294,9 +354,7 @@ export default function PdfCanvasViewer({
               setOutlines(tree);
             }
           })
-          .catch(() => {
-            // Outline is optional; ignore parse failures.
-          });
+          .catch(() => {});
       } catch (err) {
         if (cancelled) {
           return;
@@ -312,14 +370,8 @@ export default function PdfCanvasViewer({
 
     return () => {
       cancelled = true;
-      if (renderTaskRef.current) {
-        renderTaskRef.current.cancel();
-        renderTaskRef.current = null;
-      }
-      if (textTaskRef.current) {
-        textTaskRef.current.cancel();
-        textTaskRef.current = null;
-      }
+      abortController.abort();
+      searchCancelRef.current = true;
       if (loadingTask) {
         void loadingTask.destroy();
       }
@@ -330,133 +382,26 @@ export default function PdfCanvasViewer({
     };
   }, [pdfUrl, workerUrl, cMapUrl, reloadNonce]);
 
-  // Render active page canvas + selectable TextLayer, then preload next page.
-  useEffect(() => {
-    const doc = pdfDocRef.current;
-    const canvas = canvasRef.current;
-    const textLayerEl = textLayerRef.current;
-    const pdfjs = pdfjsRef.current;
-    if (!doc || !canvas || !textLayerEl || !pdfjs || loading || numPages === 0) {
+  const effectiveScale = useMemo(() => {
+    if (zoomMode === 'custom') {
+      return customScale;
+    }
+    const padding = typeof window !== 'undefined' && window.innerWidth <= 576 ? 16 : 32;
+    const rawWidth = Math.max(240, stageWidth - padding);
+    const targetWidth = viewMode === 'dual' ? Math.max(200, (rawWidth - 16) / 2) : rawWidth;
+    return Math.min(MAX_SCALE, Math.max(MIN_SCALE, targetWidth / baseSize.width));
+  }, [zoomMode, customScale, stageWidth, viewMode, baseSize.width]);
+
+  const scrollToPageInContinuous = useCallback((page: number) => {
+    const stage = stageRef.current;
+    if (!stage) {
       return;
     }
-    if (zoomMode === 'fit-width' && stageWidth <= 0) {
-      return;
+    const targetEl = stage.querySelector<HTMLElement>(`[data-page-number="${page}"]`);
+    if (targetEl) {
+      targetEl.scrollIntoView({block: 'start'});
     }
-
-    let cancelled = false;
-
-    async function renderPage() {
-      if (!doc || !canvas || !textLayerEl || !pdfjs) {
-        return;
-      }
-      if (renderTaskRef.current) {
-        renderTaskRef.current.cancel();
-        renderTaskRef.current = null;
-      }
-      if (textTaskRef.current) {
-        textTaskRef.current.cancel();
-        textTaskRef.current = null;
-      }
-
-      setRendering(true);
-      try {
-        const page = await doc.getPage(currentPage);
-        if (cancelled) {
-          return;
-        }
-
-        const baseViewport = page.getViewport({scale: 1});
-        const horizontalPadding = window.innerWidth <= 576 ? 16 : 32;
-        const availableWidth = Math.max(240, stageWidth - horizontalPadding);
-        const targetScale =
-          zoomMode === 'fit-width'
-            ? Math.min(MAX_SCALE, Math.max(MIN_SCALE, availableWidth / baseViewport.width))
-            : customScale;
-
-        setEffectiveScale(targetScale);
-
-        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-        const viewport = page.getViewport({scale: targetScale});
-        const widthPx = Math.floor(viewport.width);
-        const heightPx = Math.floor(viewport.height);
-
-        canvas.width = Math.floor(viewport.width * dpr);
-        canvas.height = Math.floor(viewport.height * dpr);
-        canvas.style.width = `${widthPx}px`;
-        canvas.style.height = `${heightPx}px`;
-
-        const ctx = canvas.getContext('2d');
-        if (!ctx) {
-          return;
-        }
-
-        const task = page.render({
-          canvas,
-          canvasContext: ctx,
-          viewport,
-          transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : undefined,
-        });
-        renderTaskRef.current = task;
-        await task.promise;
-
-        if (cancelled) {
-          return;
-        }
-
-        // Render selectable text overlay aligned with canvas viewport.
-        textLayerEl.innerHTML = '';
-        textLayerEl.style.width = `${widthPx}px`;
-        textLayerEl.style.height = `${heightPx}px`;
-        textLayerEl.style.setProperty('--total-scale-factor', String(targetScale));
-
-        const textLayer = new pdfjs.TextLayer({
-          textContentSource: page.streamTextContent(),
-          container: textLayerEl,
-          viewport,
-        });
-        textTaskRef.current = textLayer;
-        await textLayer.render();
-
-        if (!cancelled) {
-          savePage(storageKey, currentPage);
-          if (stageRef.current) {
-            stageRef.current.scrollTop = 0;
-          }
-          // Preload next page quietly so page flipping feels instant.
-          if (currentPage < numPages) {
-            void doc.getPage(currentPage + 1).catch(() => {});
-          }
-        }
-      } catch (err) {
-        const isCancelled =
-          err instanceof Error &&
-          (err.name === 'RenderingCancelledException' || err.name === 'AbortException');
-        if (!cancelled && !isCancelled) {
-          setErrorMsg(
-            err instanceof Error ? err.message : '当前页面渲染失败，请尝试翻页或下载。',
-          );
-        }
-      } finally {
-        if (!cancelled) {
-          setRendering(false);
-        }
-      }
-    }
-
-    void renderPage();
-
-    return () => {
-      cancelled = true;
-      if (renderTaskRef.current) {
-        renderTaskRef.current.cancel();
-        renderTaskRef.current = null;
-      }
-      if (textTaskRef.current) {
-        textTaskRef.current.cancel();
-        textTaskRef.current = null;
-      }
-    };
-  }, [currentPage, numPages, loading, zoomMode, customScale, stageWidth, storageKey]);
+  }, []);
 
   const goToPage = useCallback(
     (target: number) => {
@@ -466,11 +411,40 @@ export default function PdfCanvasViewer({
       const clamped = Math.min(Math.max(1, target), numPages);
       setCurrentPage(clamped);
       setPageInput(String(clamped));
+      savePage(storageKey, clamped);
+
+      if (viewMode === 'continuous') {
+        scrollToPageInContinuous(clamped);
+      } else if (stageRef.current) {
+        stageRef.current.scrollTop = 0;
+      }
     },
-    [numPages],
+    [numPages, storageKey, viewMode, scrollToPageInContinuous],
   );
 
-  // Keyboard shortcuts: Left/Right arrows to flip pages in fullscreen, Escape to exit.
+  // Preload next page quietly in single/dual modes.
+  useEffect(() => {
+    const doc = pdfDocRef.current;
+    if (!doc || loading || viewMode === 'continuous') {
+      return;
+    }
+    const nextPage = currentPage + (viewMode === 'dual' ? 2 : 1);
+    if (nextPage <= numPages) {
+      void doc.getPage(nextPage).catch(() => {});
+    }
+  }, [currentPage, numPages, loading, viewMode]);
+
+  // Persist current page whenever it updates via continuous scrolling.
+  const handleVisiblePage = useCallback(
+    (page: number) => {
+      setCurrentPage(page);
+      setPageInput(String(page));
+      savePage(storageKey, page);
+    },
+    [storageKey],
+  );
+
+  // Keyboard shortcuts in fullscreen mode.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && isFullscreen) {
@@ -481,21 +455,76 @@ export default function PdfCanvasViewer({
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
         return;
       }
-      if (!isFullscreen) {
+      if (!isFullscreen || viewMode === 'continuous') {
         return;
       }
+      const step = viewMode === 'dual' ? 2 : 1;
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
-        goToPage(currentPage - 1);
+        goToPage(currentPage - step);
       } else if (event.key === 'ArrowRight') {
         event.preventDefault();
-        goToPage(currentPage + 1);
+        goToPage(currentPage + step);
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isFullscreen, currentPage, goToPage]);
+  }, [isFullscreen, viewMode, currentPage, goToPage]);
+
+  const runSearch = useCallback(
+    async (queryRaw: string) => {
+      const doc = pdfDocRef.current;
+      const query = queryRaw.trim();
+      if (!doc || !query) {
+        setSearchResults([]);
+        setSearchProgress({scanning: false, scanned: 0});
+        return;
+      }
+
+      searchCancelRef.current = true;
+      await new Promise((r) => setTimeout(r, 0));
+      searchCancelRef.current = false;
+
+      const hits: SearchHit[] = [];
+      const lowerQuery = query.toLowerCase();
+      setSearchProgress({scanning: true, scanned: 0});
+
+      for (let start = 1; start <= doc.numPages; start += SEARCH_BATCH_SIZE) {
+        if (searchCancelRef.current) {
+          return;
+        }
+        const end = Math.min(doc.numPages, start + SEARCH_BATCH_SIZE - 1);
+        for (let p = start; p <= end; p++) {
+          if (searchCancelRef.current) {
+            return;
+          }
+          let text = textCacheRef.current.get(p);
+          if (text === undefined) {
+            const page = await doc.getPage(p);
+            const content = await page.getTextContent();
+            text = content.items
+              .map((item) => ('str' in item ? item.str : ''))
+              .join('')
+              .replace(/\s+/g, ' ');
+            textCacheRef.current.set(p, text);
+          }
+          if (text.toLowerCase().includes(lowerQuery)) {
+            hits.push({page: p, snippet: extractSnippet(text, query)});
+          }
+        }
+        setSearchResults([...hits]);
+        setSearchProgress({scanning: end < doc.numPages, scanned: end});
+        await new Promise((r) => setTimeout(r, 0));
+      }
+    },
+    [],
+  );
+
+  const handleSearchSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    void runSearch(searchQuery);
+  };
 
   const handlePageSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -515,7 +544,7 @@ export default function PdfCanvasViewer({
   };
 
   const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
-    if (event.touches.length !== 1) {
+    if (viewMode === 'continuous' || event.touches.length !== 1) {
       touchStartRef.current = null;
       return;
     }
@@ -524,7 +553,11 @@ export default function PdfCanvasViewer({
   };
 
   const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
-    if (!touchStartRef.current || event.changedTouches.length !== 1) {
+    if (
+      viewMode === 'continuous' ||
+      !touchStartRef.current ||
+      event.changedTouches.length !== 1
+    ) {
       return;
     }
     const selection = window.getSelection()?.toString();
@@ -538,11 +571,8 @@ export default function PdfCanvasViewer({
     touchStartRef.current = null;
 
     if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      if (dx < 0) {
-        goToPage(currentPage + 1);
-      } else {
-        goToPage(currentPage - 1);
-      }
+      const step = viewMode === 'dual' ? 2 : 1;
+      goToPage(dx < 0 ? currentPage + step : currentPage - step);
     }
   };
 
@@ -550,6 +580,15 @@ export default function PdfCanvasViewer({
     progress.total > 0
       ? Math.min(100, Math.round((progress.loaded / progress.total) * 100))
       : null;
+
+  const pageStep = viewMode === 'dual' ? 2 : 1;
+  const continuousPages = useMemo(
+    () => Array.from({length: numPages}, (_, i) => i + 1),
+    [numPages],
+  );
+
+  const doc = pdfDocRef.current;
+  const pdfjs = pdfjsRef.current;
 
   return (
     <div
@@ -571,8 +610,18 @@ export default function PdfCanvasViewer({
           )}
           <button
             type="button"
+            className={`${styles.toolButton} ${
+              showSearch ? styles.toolButtonActive : ''
+            }`}
+            disabled={loading || numPages === 0}
+            onClick={() => setShowSearch((prev) => !prev)}
+            title="全书关键词搜索">
+            搜索
+          </button>
+          <button
+            type="button"
             className={styles.toolButton}
-            onClick={() => goToPage(currentPage - 1)}
+            onClick={() => goToPage(currentPage - pageStep)}
             disabled={loading || currentPage <= 1}
             title="上一页">
             上一页
@@ -604,11 +653,33 @@ export default function PdfCanvasViewer({
           <button
             type="button"
             className={styles.toolButton}
-            onClick={() => goToPage(currentPage + 1)}
+            onClick={() => goToPage(currentPage + pageStep)}
             disabled={loading || numPages === 0 || currentPage >= numPages}
             title="下一页">
             下一页
           </button>
+        </div>
+
+        <div className={styles.toolbarGroup}>
+          {(['single', 'continuous', 'dual'] as const).map((mode) => {
+            const labels: Record<ViewMode, string> = {
+              single: '单页',
+              continuous: '连续',
+              dual: '双页',
+            };
+            return (
+              <button
+                key={mode}
+                type="button"
+                className={`${styles.toolButton} ${
+                  viewMode === mode ? styles.toolButtonActive : ''
+                }`}
+                disabled={loading}
+                onClick={() => setViewMode(mode)}>
+                {labels[mode]}
+              </button>
+            );
+          })}
         </div>
 
         <div className={styles.toolbarGroup}>
@@ -662,6 +733,48 @@ export default function PdfCanvasViewer({
         </div>
       </div>
 
+      {showSearch && !loading && numPages > 0 && (
+        <div className={styles.searchBar}>
+          <form className={styles.searchForm} onSubmit={handleSearchSubmit}>
+            <input
+              type="search"
+              className={styles.searchInput}
+              placeholder="输入成语或关键词全书检索（如：南辕北辙）..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            <button type="submit" className={styles.toolButton}>
+              检索
+            </button>
+            <span className={styles.searchMeta}>
+              {searchProgress.scanning
+                ? `检索中 (${searchProgress.scanned}/${numPages} 页)...`
+                : searchResults.length > 0
+                  ? `共匹配 ${searchResults.length} 页`
+                  : searchProgress.scanned > 0
+                    ? '未找到匹配内容'
+                    : ''}
+            </span>
+          </form>
+          {searchResults.length > 0 && (
+            <div className={styles.searchResults}>
+              {searchResults.slice(0, 50).map((hit) => (
+                <button
+                  key={hit.page}
+                  type="button"
+                  className={`${styles.searchResultItem} ${
+                    hit.page === currentPage ? styles.outlineItemActive : ''
+                  }`}
+                  onClick={() => goToPage(hit.page)}>
+                  <span className={styles.searchResultPage}>第 {hit.page} 页</span>
+                  <span className={styles.searchResultSnippet}>{hit.snippet}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
       <div className={styles.workspace}>
         {showOutline && outlines.length > 0 && (
           <aside className={styles.outlineDrawer} aria-label="PDF 书签目录">
@@ -692,7 +805,9 @@ export default function PdfCanvasViewer({
 
         <div
           ref={stageRef}
-          className={styles.canvasStage}
+          className={`${styles.canvasStage} ${
+            viewMode === 'continuous' ? styles.canvasStageContinuous : ''
+          }`}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}>
           {loading && (
@@ -736,17 +851,68 @@ export default function PdfCanvasViewer({
             </div>
           )}
 
-          {!loading && !errorMsg && (
-            <div className={styles.canvasWrapper}>
-              <canvas
-                ref={canvasRef}
-                className={`${styles.canvas} ${
-                  isInverted ? styles.canvasInverted : ''
-                }`}
-              />
-              <div ref={textLayerRef} className={styles.textLayer} />
-              {rendering && <div className={styles.renderingBadge}>渲染中...</div>}
-            </div>
+          {!loading && !errorMsg && doc && pdfjs && (
+            <>
+              {viewMode === 'single' && (
+                <PdfPageView
+                  doc={doc}
+                  pdfjs={pdfjs}
+                  pageNumber={currentPage}
+                  scale={effectiveScale}
+                  baseWidth={baseSize.width}
+                  baseHeight={baseSize.height}
+                  isInverted={isInverted}
+                  onRenderError={setErrorMsg}
+                />
+              )}
+
+              {viewMode === 'dual' && (
+                <div className={styles.dualSpread}>
+                  <PdfPageView
+                    doc={doc}
+                    pdfjs={pdfjs}
+                    pageNumber={currentPage}
+                    scale={effectiveScale}
+                    baseWidth={baseSize.width}
+                    baseHeight={baseSize.height}
+                    isInverted={isInverted}
+                    onRenderError={setErrorMsg}
+                  />
+                  {currentPage + 1 <= numPages && (
+                    <PdfPageView
+                      doc={doc}
+                      pdfjs={pdfjs}
+                      pageNumber={currentPage + 1}
+                      scale={effectiveScale}
+                      baseWidth={baseSize.width}
+                      baseHeight={baseSize.height}
+                      isInverted={isInverted}
+                      onRenderError={setErrorMsg}
+                    />
+                  )}
+                </div>
+              )}
+
+              {viewMode === 'continuous' && (
+                <div className={styles.continuousStack}>
+                  {continuousPages.map((page) => (
+                    <PdfPageView
+                      key={page}
+                      doc={doc}
+                      pdfjs={pdfjs}
+                      pageNumber={page}
+                      scale={effectiveScale}
+                      baseWidth={baseSize.width}
+                      baseHeight={baseSize.height}
+                      isInverted={isInverted}
+                      virtualized
+                      scrollRoot={stageRef.current}
+                      onBecomeVisible={handleVisiblePage}
+                    />
+                  ))}
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>
@@ -754,20 +920,21 @@ export default function PdfCanvasViewer({
       {!loading && !errorMsg && numPages > 0 && (
         <div className={styles.footerBar}>
           <span>
-            第 {currentPage} / {numPages} 页（支持划词复制与进度记忆）
+            第 {currentPage} / {numPages} 页（
+            {fromCache ? '已命中本地离线缓存 · ' : ''}支持划词复制与进度记忆）
           </span>
           <div className={styles.footerQuickNav}>
             <button
               type="button"
               className={styles.toolButton}
-              onClick={() => goToPage(currentPage - 1)}
+              onClick={() => goToPage(currentPage - pageStep)}
               disabled={currentPage <= 1}>
               ← 上一页
             </button>
             <button
               type="button"
               className={styles.toolButton}
-              onClick={() => goToPage(currentPage + 1)}
+              onClick={() => goToPage(currentPage + pageStep)}
               disabled={currentPage >= numPages}>
               下一页 →
             </button>
