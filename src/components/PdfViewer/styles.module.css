@@ -113,6 +113,8 @@
 
 .canvasStage {
   position: relative;
+  flex: 1;
+  min-width: 0;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -121,6 +123,109 @@
   min-height: 24rem;
   padding: 1rem;
   background: var(--ifm-color-emphasis-100);
+}
+
+.workspace {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.fullscreen .workspace {
+  flex: 1;
+  min-height: 0;
+}
+
+.outlineDrawer {
+  display: flex;
+  flex-direction: column;
+  width: 17rem;
+  flex-shrink: 0;
+  height: min(76vh, 62rem);
+  border-right: 1px solid var(--ifm-color-emphasis-200);
+  background: var(--ifm-background-surface-color);
+}
+
+.fullscreen .outlineDrawer {
+  height: auto;
+}
+
+.outlineHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.outlineClose {
+  border: none;
+  background: transparent;
+  color: var(--ifm-color-emphasis-700);
+  cursor: pointer;
+  padding: 0.15rem 0.35rem;
+  border-radius: var(--ifm-global-radius);
+}
+
+.outlineClose:hover {
+  background: var(--ifm-color-emphasis-100);
+}
+
+.outlineScroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.35rem 0;
+}
+
+.outlineList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.outlineItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.4rem 0.75rem;
+  border: none;
+  background: transparent;
+  color: var(--ifm-font-color-base);
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.outlineItem:hover:not(:disabled) {
+  background: var(--ifm-color-emphasis-100);
+}
+
+.outlineItem:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.outlineItemActive {
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+.outlineTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.outlinePage {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--ifm-color-emphasis-600);
 }
 
 .fullscreen .canvasStage {
@@ -144,6 +249,52 @@
 
 .canvasInverted {
   filter: invert(0.9) hue-rotate(180deg);
+}
+
+.textLayer {
+  color-scheme: only light;
+  position: absolute;
+  text-align: initial;
+  inset: 0;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-size-adjust: none;
+  transform-origin: 0 0;
+  z-index: 2;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor, 1) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+
+.textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  user-select: text;
+}
+
+.textLayer > :not(.markedContent),
+.textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x))
+    scale(var(--min-font-size-inv));
+}
+
+.textLayer .markedContent {
+  display: contents;
+}
+
+.textLayer ::selection {
+  background: rgba(0, 120, 215, 0.28);
 }
 
 .renderingBadge {
@@ -228,6 +379,19 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .outlineDrawer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    height: auto;
+    z-index: 20;
+    width: min(82vw, 18rem);
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.18);
+  }
 }
 
 @media (max-width: 576px) {
