@@ -1,0 +1,208 @@
+.mermaidWrapper {
+  position: relative;
+  margin-bottom: var(--ifm-leading);
+  border-radius: var(--ifm-global-radius);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.mermaidContent {
+  cursor: zoom-in;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.mermaidContent :global(.docusaurus-mermaid-container) {
+  margin-bottom: 0;
+}
+
+.zoomButton {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--ai-card-border, rgba(99, 102, 241, 0.2));
+  border-radius: 8px;
+  background: var(--ifm-background-surface-color, rgba(255, 255, 255, 0.92));
+  color: var(--ifm-font-color-base);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.mermaidWrapper:hover .zoomButton,
+.zoomButton:focus-visible {
+  opacity: 1;
+}
+
+.zoomButton:hover {
+  color: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+  transform: translateY(-1px);
+}
+
+@media (hover: none) {
+  .zoomButton {
+    opacity: 0.9;
+  }
+}
+
+/* ── Fullscreen Zoom Modal ── */
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: rgba(248, 250, 252, 0.92);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.16s ease-out;
+}
+
+:global([data-theme='dark']) .modalBackdrop {
+  background: rgba(9, 13, 22, 0.92);
+}
+
+.modalHeader {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--ai-code-border, rgba(0, 0, 0, 0.08));
+  background: rgba(255, 255, 255, 0.75);
+}
+
+:global([data-theme='dark']) .modalHeader {
+  background: rgba(17, 24, 39, 0.75);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.modalHint {
+  font-size: 0.82rem;
+  color: var(--ifm-color-emphasis-600);
+  user-select: none;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+.toolButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--ai-card-border, rgba(99, 102, 241, 0.2));
+  border-radius: 8px;
+  background: var(--ifm-background-surface-color, #ffffff);
+  color: var(--ifm-font-color-base);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.toolButton:hover:not(:disabled) {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.toolButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.scaleLabel {
+  min-width: 3.4rem;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ifm-font-color-base);
+  user-select: none;
+}
+
+.closeButton {
+  margin-left: 0.35rem;
+}
+
+.modalViewport {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.modalViewportDragging {
+  cursor: grabbing;
+}
+
+.modalDiagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.modalDiagram :global(.docusaurus-mermaid-container) {
+  max-width: none !important;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalDiagram :global(svg) {
+  width: min(88vw, 1280px) !important;
+  height: min(80vh, 860px) !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+@media (max-width: 768px) {
+  .modalHint {
+    display: none;
+  }
+
+  .modalHeader {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .modalDiagram :global(svg) {
+    width: 94vw !important;
+    height: 76vh !important;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
