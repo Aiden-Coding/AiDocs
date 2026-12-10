@@ -1,9 +1,9 @@
 ---
-title: 第三章 ABRX 常见题型
-sidebar_label: 第三章 ABRX 常见题型
+title: 第 03 讲 ABRX 常见题型
+sidebar_label: 第 03 讲 ABRX 常见题型
 ---
 
-# 第三章 ABRX 常见题型
+# 第 03 讲 ABRX 常见题型
 
 > 课程来源：四海公考·25 下半年资料分析第 03 讲（课件、随堂笔记及课堂转写）
 
