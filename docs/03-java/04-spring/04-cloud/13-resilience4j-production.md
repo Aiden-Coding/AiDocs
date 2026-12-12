@@ -2,12 +2,14 @@
 title: Java 容错模式与 Resilience4j
 hide_title: true
 sidebar_label: Resilience4j 容错
-sidebar_position: 12
+sidebar_position: 13
 ---
 
 ## Java 容错模式与 Resilience4j
 
 分布式调用会超时、失败和拥塞。容错应在调用边界设置超时、重试、断路、舱壁隔离和限流，并通过指标和告警观察恢复。
+
+相关：[Sentinel 流量治理](09-sentinel-governance.md)、[Gateway 容错](03-gateway-advanced.md)、[微服务可观测性](11-microservices-observability.md)、[Kafka 与 RabbitMQ](12-java-messaging-platforms.md)。
 
 ---
 
@@ -120,6 +122,8 @@ public class PaymentService {
 - 非幂等扣款或创建操作。
 - 已确认不可恢复的上游异常。
 
+注解顺序不会改变调用栈本身，实际包装顺序应通过集成测试验证。若一个方法同时启用 Retry、CircuitBreaker、TimeLimiter 和 Bulkhead，先确认超时预算是否覆盖所有重试，而不是让每次重试各自等待完整超时时间。
+
 ---
 
 ## 四、超时预算
@@ -208,3 +212,40 @@ Fallback 不能伪造成功。应明确返回：
 - 重试放大流量。
 - Bulkhead 或限流拒绝持续增长。
 - Fallback 结果影响用户价值。
+
+---
+
+## 九、Reactive 与异步调用
+
+响应式调用不要在订阅外阻塞等待结果。
+
+```java
+Mono<PaymentResult> result = paymentClient.pay(request)
+    .timeout(Duration.ofSeconds(1))
+    .retryWhen(Retry.backoff(2, Duration.ofMillis(200))
+        .filter(this::retryable))
+    .transformDeferred(CircuitBreakerOperator.of(paymentBreaker))
+    .onErrorResume(this::fallback);
+```
+
+异步调用应遵循相同预算：
+
+- 超时作用于最终结果，而非某一次内部调用。
+- 重试只作用于幂等或具备幂等键的操作。
+- 熔断器共享同一下游实例和业务语义。
+- 取消信号、响应式背压与线程隔离不能互相替代。
+
+---
+
+## 十、配置与发布检查
+
+上线前至少验证：
+
+- 超时小于上游剩余预算。
+- Retry 总耗时等于或小于接口 SLA。
+- 4xx 不进入重试和熔断失败统计。
+- 熔断恢复不会同时放量。
+- Bulkhead 宽度小于下游承载能力。
+- 降级不会伪造成功或重复扣款。
+- 熔断状态、重试次数和拒绝次数进入监控。
+- 压测覆盖慢下游、下游拒绝和局部实例故障。

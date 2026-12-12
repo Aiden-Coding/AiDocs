@@ -9,7 +9,7 @@ sidebar_position: 8
 
 Spring Boot “约定优于配置”的工程实现 = **候选自动配置类列表** + **`@Conditional` 过滤** + **`@Configuration` 注册 Bean**。本篇把条件体系、导入选择器、Starter 结构与排障一次讲清。
 
-相关：[Boot 启动](01-springboot-core.md)、[扩展机制](03-springboot-extension.md)、[SPI 扩展点](../01-core/11-extension-points-spi.md)。
+相关：[Boot 启动](01-springboot-core.md)、[扩展机制](03-springboot-extension.md)、[OAuth2/OIDC](09-oauth2-oidc-practice.md)、[Actuator 可观测性](10-actuator-observability.md)、[SPI 扩展点](../01-core/11-extension-points-spi.md)。
 
 ---
 

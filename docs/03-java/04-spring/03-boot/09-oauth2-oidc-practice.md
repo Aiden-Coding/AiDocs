@@ -2,12 +2,14 @@
 title: Spring OAuth2 与 OIDC 实战
 hide_title: true
 sidebar_label: OAuth2 与 OIDC 实战
-sidebar_position: 8
+sidebar_position: 9
 ---
 
 ## Spring OAuth2 与 OIDC 实战
 
 OAuth2 解决授权委托，OIDC 在 OAuth2 上增加身份信息和登录会话。Spring 应用应区分客户端应用、资源服务器和授权服务器，不要把密码、角色或业务权限放入不可控的自定义 Token。
+
+相关：[Security 架构](07-spring-security-architecture.md)、[条件装配](08-springboot-conditional-autoconfig.md)、[微服务可观测性](../04-cloud/11-microservices-observability.md)。
 
 ---
 

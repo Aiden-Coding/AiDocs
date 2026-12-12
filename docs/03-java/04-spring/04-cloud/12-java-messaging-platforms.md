@@ -2,7 +2,7 @@
 title: Java 消息中间件：Kafka 与 RabbitMQ 实战
 hide_title: true
 sidebar_label: Kafka 与 RabbitMQ 实战
-sidebar_position: 11
+sidebar_position: 12
 ---
 
 ## Java 消息中间件：Kafka 与 RabbitMQ 实战
