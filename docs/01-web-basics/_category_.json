@@ -3,6 +3,6 @@
   "position": 1,
   "link": {
     "type": "generated-index",
-    "description": "前端开发的四驾马车：HTML5 语义化与现代布局、现代 JavaScript (ES6+) 核心原理、现代网络协议与 Web 安全防护。"
+    "description": "现代前端核心基石：HTML5 语义化与现代 CSS 布局、现代 JavaScript (ES6+)、浏览器渲染与性能优化、网络协议与 Web 安全、DOM 事件与本地存储、TypeScript 核心类型系统。"
   }
 }

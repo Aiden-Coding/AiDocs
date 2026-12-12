@@ -2,6 +2,7 @@
 title: Spring Boot 扩展机制与企业级实践
 hide_title: true
 sidebar_label: Boot 扩展机制与 SPI
+sidebar_position: 3
 ---
 
 ## Spring Boot 扩展机制与企业级实践

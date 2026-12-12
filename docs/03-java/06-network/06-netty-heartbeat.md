@@ -2,6 +2,7 @@
 title: Netty 心跳保活与断线重连实战
 hide_title: true
 sidebar_label: 心跳与断线重连
+sidebar_position: 6
 ---
 
 ## Netty 心跳保活与断线重连实战

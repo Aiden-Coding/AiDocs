@@ -3,6 +3,6 @@
   "position": 2,
   "link": {
     "type": "generated-index",
-    "description": "I/O 模型、内存管理、进程调度与系统调用深度剖析。"
+    "description": "I/O 模型、内存管理、进程调度、系统调用、容器运行时、虚拟化、自定义内核与资源隔离。"
   }
 }

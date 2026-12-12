@@ -2,6 +2,7 @@
 title: 并发容器与同步工具源码精析
 hide_title: true
 sidebar_label: 并发容器与同步工具
+sidebar_position: 7
 ---
 
 ## 并发容器与同步工具源码精析

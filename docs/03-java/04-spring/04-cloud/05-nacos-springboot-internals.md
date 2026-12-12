@@ -2,6 +2,7 @@
 title: Nacos 与 Spring Boot 集成底层原理深度剖析
 hide_title: true
 sidebar_label: Nacos & Spring Boot 原理
+sidebar_position: 5
 ---
 
 ## Nacos 与 Spring Boot 集成底层原理深度剖析

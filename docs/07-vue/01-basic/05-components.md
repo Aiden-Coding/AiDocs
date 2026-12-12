@@ -123,6 +123,84 @@ const model = defineModel<string>({ required: true })
 
 对较早的 Vue 3 项目，可使用 `modelValue` Props 和 `update:modelValue` 事件实现相同约定。查看[官方组件 `v-model` 文档](https://vuejs.org/guide/components/v-model.html)了解更多。
 
+## 使用模板引用访问 DOM
+
+Vue 通常根据状态更新页面；只有在聚焦输入框、测量尺寸或接入需要真实 DOM 节点的第三方库时，才直接访问 DOM。模板引用要等元素挂载后才能使用：
+
+```vue
+<script setup lang="ts">
+import { onMounted, useTemplateRef } from 'vue'
+
+const searchInput = useTemplateRef<HTMLInputElement>('searchInput')
+
+onMounted(() => {
+  searchInput.value?.focus()
+})
+</script>
+
+<template>
+  <input ref="searchInput" type="search" aria-label="搜索">
+</template>
+```
+
+模板里的 `ref` 名称要和 `useTemplateRef()` 参数一致。Vue 3.5 及以上版本通常能根据模板推导元素类型；如果元素尚未挂载，或被 `v-if` 移除，引用值会是 `null`，所以访问时要检查它是否存在。
+
+Vue 3.4 及更早版本可以用普通 `ref`：
+
+```ts
+import { onMounted, ref } from 'vue'
+
+const searchInput = ref<HTMLInputElement | null>(null)
+
+onMounted(() => {
+  searchInput.value?.focus()
+})
+```
+
+## 有选择地公开子组件方法
+
+模板引用也可以指向子组件。`<script setup>` 组件默认不会把内部状态和方法公开给父组件；确实需要父组件调用的能力，可以用 `defineExpose()` 明确公开：
+
+```vue
+<!-- SearchBox.vue -->
+<script setup lang="ts">
+import { useTemplateRef } from 'vue'
+
+const input = useTemplateRef<HTMLInputElement>('input')
+
+function focus() {
+  input.value?.focus()
+}
+
+defineExpose({ focus })
+</script>
+
+<template>
+  <input ref="input" type="search" aria-label="搜索">
+</template>
+```
+
+父组件在挂载后可以调用公开的方法：
+
+```vue
+<script setup lang="ts">
+import { onMounted, useTemplateRef } from 'vue'
+import SearchBox from './SearchBox.vue'
+
+const searchBox = useTemplateRef('searchBox')
+
+onMounted(() => {
+  searchBox.value?.focus()
+})
+</script>
+
+<template>
+  <SearchBox ref="searchBox" />
+</template>
+```
+
+父子组件通信仍应优先使用 Props 和事件。模板引用适合聚焦、滚动等命令式操作；只公开少量稳定的方法，避免父组件依赖子组件内部状态。更多细节见 [Vue 模板引用指南](https://vuejs.org/guide/essentials/template-refs.html)和 [`<script setup>` 的 `defineExpose()`](https://vuejs.org/api/sfc-script-setup.html#defineexpose)。
+
 ## 什么时候拆组件
 
 - 一块 UI 有清楚的独立职责或需要在多处复用。

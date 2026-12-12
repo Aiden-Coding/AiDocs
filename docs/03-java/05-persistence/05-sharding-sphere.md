@@ -2,6 +2,7 @@
 title: 分布式架构：ShardingSphere 分库分表与读写分离内核机制精剖
 hide_title: true
 sidebar_label: ShardingSphere 与分库分表
+sidebar_position: 5
 ---
 
 ## ShardingSphere 分库分表与读写分离内核机制精剖

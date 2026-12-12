@@ -3,6 +3,6 @@
   "position": 4,
   "link": {
     "type": "generated-index",
-    "description": "微服务全家桶：Dubbo RPC、Gateway 流量入口、Nacos 配置、Seata 分布式事务、Sentinel 流量治理。"
+    "description": "微服务全家桶：RPC、Gateway、Nacos、Seata、Sentinel、可观测性、消息平台与容错。"
   }
 }

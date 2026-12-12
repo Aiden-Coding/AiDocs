@@ -2,6 +2,7 @@
 title: MyBatis 核心组件与 SQL 执行全流程
 hide_title: true
 sidebar_label: MyBatis 执行流程内核
+sidebar_position: 2
 ---
 
 ## MyBatis 核心组件与 SQL 执行全流程

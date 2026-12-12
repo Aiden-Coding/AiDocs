@@ -2,6 +2,7 @@
 title: 微服务可观测性：Spring Boot 3.x/Cloud Micrometer 与 OpenTelemetry 链路透传
 hide_title: true
 sidebar_label: 跨系统链路透传与可观测性
+sidebar_position: 11
 ---
 
 ## 微服务可观测性：Spring Boot 3.x/Cloud Micrometer 与 OpenTelemetry 链路透传

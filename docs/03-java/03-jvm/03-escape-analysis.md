@@ -2,6 +2,7 @@
 title: JVM 逃逸分析技术与 JIT 底层优化
 hide_title: true
 sidebar_label: 逃逸分析与 JIT 优化
+sidebar_position: 3
 ---
 
 ## JVM 逃逸分析技术与 JIT 底层优化

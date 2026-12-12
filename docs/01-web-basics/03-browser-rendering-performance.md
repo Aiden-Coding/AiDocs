@@ -1,7 +1,7 @@
 ---
 title: 浏览器渲染机制与关键渲染路径调优
 sidebar_label: 3. 浏览器渲染与性能
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 ## 浏览器渲染机制与关键渲染路径调优
@@ -43,7 +43,7 @@ flowchart TD
     CSS[CSS 字节] -->|Parse Style| CSSOM[CSSOM 树]
     DOM -->|Attachment| RenderTree["Render Tree / Layout Tree"]
     CSSOM -->|Attachment| RenderTree
-    RenderTree -->|"Layout / Reflow"| Layout["Layout / 几何几何计算"]
+    RenderTree -->|"Layout / Reflow"| Layout["Layout / 几何计算"]
     Layout -->|"Paint / Record"| Paint["Paint / 绘制记录与图层拆分"]
     Paint -->|"Raster / Tiles"| Raster["Rasterization / 栅格化"]
     Raster -->|GPU Composite| GPUFrames[屏幕像素输出]
@@ -60,6 +60,7 @@ flowchart TD
 ### 2.3 生成渲染树 (Render Tree / Layout Tree)
 
 DOM 与 CSSOM 两棵树在主线程中合并生成 **Render Tree**：
+
 1. 浏览器从 DOM 树的根节点开始遍历每个**可见**节点。
 2. 忽略不可见节点（如 `<head>`、`<script>` 以及被设为 `display: none` 的节点；注意 `visibility: hidden` 节点依然保留在树中，因为其占据空间）。
 3. 为每个可见节点匹配并应用对应的 CSSOM 规则。
@@ -75,10 +76,24 @@ DOM 与 CSSOM 两棵树在主线程中合并生成 **Render Tree**：
 ### 2.6 合成与栅格化 (Compositing & Rasterization)
 
 这是现代浏览器最关键的性能秘密：
+
 1. **主线程**将生成的图层信息与绘制指令提交（Commit）给**合成线程（Compositor）**。
 2. 合成线程将大图层剪切为适量的**瓦片/分块（Tiles）**。
 3. 合成线程调用 GPU 进程中的**栅格化线程池**，将这些 Tiles 转换成显卡内存中的位图，此过程称为**栅格化（Rasterization）**。
 4. 合成线程收集到全部物理位图后，向 GPU 发送 `DrawQuad` 指令，调用操作系统的底层图形 API（Skia / OpenGL）将各个图层混合拼装，最终刷新在显示器屏幕上。
+
+### 2.7 脚本加载阻塞与资源优先级提示
+
+HTML 解析器遇到同步 `<script>` 标签时会立即暂停 DOM 构建，直到脚本下载并执行完成。合理控制脚本与资源提示能大幅缩短首屏阻塞时间：
+
+| 标签 / 属性 | 下载时机 | 执行时机 | 适用场景 |
+| :--- | :--- | :--- | :--- |
+| `<script src="...">` | 同步阻塞 HTML 解析 | 下载完立即执行，阻塞解析 | 极少数必须阻塞首屏的初始化脚本 |
+| `<script defer src="...">` | 并行异步下载，不阻塞解析 | HTML 解析完成后、按声明顺序、`DOMContentLoaded` 前执行 | **业务主脚本首选**，依赖 DOM 结构且需保证顺序 |
+| `<script async src="...">` | 并行异步下载，不阻塞解析 | 下载完成即刻中断解析并执行，**不保证顺序** | 独立第三方统计、广告 SDK |
+| `<link rel="preload">` | 高优先级预加载当前页关键资源 | 仅加载不执行 | 首屏关键字体、首屏大图（LCP 元素） |
+| `<link rel="prefetch">` | 浏览器空闲时低优先级预取 | 仅缓存 | 预测用户下一步可能访问的路由资源 |
+| `<link rel="preconnect">` | 提前完成 DNS + TCP + TLS 握手 | — | 关键第三方 CDN 或 API 域名 |
 
 ---
 
@@ -111,7 +126,7 @@ el.style.margin = '10px';
 el.classList.add('active-layout');
 ```
 
-在追加大量子节点时，必须利于文档碎片（`DocumentFragment`）建立离线沙盒缓冲：
+在追加大量子节点时，必须利用文档碎片（`DocumentFragment`）建立离线沙盒缓冲：
 
 ```typescript
 const fragment = document.createDocumentFragment();
@@ -150,6 +165,30 @@ for (let i = 0; i < els.length; i++) {
 }
 ```
 
+### 3.3 高频交互优化：防抖、节流与 `requestAnimationFrame`
+
+面对 `scroll`、`resize`、`input`、`mousemove` 等高频触发事件，必须控制回调执行频率以保护主线程帧率（60fps 意味着每帧预算仅约 `16.6ms`）：
+
+- **防抖（Debounce）**：连续触发事件时，仅在最后一次触发后等待指定延迟再执行（如搜索框联想输入、窗口 `resize` 结束重算）。
+- **节流（Throttle）**：在固定时间窗口内最多执行一次（如滚动位置上报、按钮防连点）。
+- **`requestAnimationFrame`（rAF）**：将视觉动画更新对齐到浏览器的**下一次重绘前**执行，避免在单帧内重复无效计算或丢帧。
+
+```typescript
+// 轻量级防抖函数
+function debounce<T extends (...args: unknown[]) => void>(fn: T, delay = 200) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return (...args: Parameters<T>): void => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), delay);
+  };
+}
+```
+
+### 3.4 图片与懒加载优化
+
+- **原生懒加载**：为非首屏图片添加 `<img loading="lazy" width="..." height="..." />`，其中显式声明 `width` 与 `height`（或 `aspect-ratio`）可避免图片加载完成后的布局跳动（CLS）。
+- **视口交叉观察**：使用 `IntersectionObserver` 替代传统的 `scroll` 监听实现无限滚动、曝光埋点与组件懒加载，避免在主线程高频读取 `getBoundingClientRect()`。
+
 ---
 
 ## 四、 现代化前端性能指标 (Web Vitals)
@@ -168,13 +207,40 @@ Google 倡导并在现代 Lighthouse 中强制推行 **Core Web Vitals**（核�
    * **定义**：页面生命周期内所有意外布局移动的累计分数。
    * **极佳标准**：小于 $0.1$。
 
+### 4.2 指标优化对应关系
+
+| 指标 | 常见根因 | 优先优化手段 |
+| :--- | :--- | :--- |
+| LCP | 首屏图片或文本过慢、关键请求被阻塞、服务响应慢 | 提升服务响应、预加载关键资源、压缩首屏图片、避免阻塞首屏渲染 |
+| INP | 长任务、同步布局抖动、昂贵合成或过度状态更新 | 拆分任务、减少主线程工作、批量更新、延迟非关键计算 |
+| CLS | 无尺寸占位、动态插入顶部内容、字体加载变化、未预留异步区域 | 固定媒体尺寸、提前预留广告或通知区域、使用 `font-display` |
+
 ---
 
-## 五、 Docusaurus 静态站点生成 (SSG) 下的渲染防空设计
+## 五、 导航与资源加载生命周期
 
-在 Docusaurus 构建中，所有组件在 Node 编译期会被执行。因此在引用浏览器特有环境对象时，需要谨防 “ Hydration Mismatch ”，这是由于服务端与客户端初始渲染结构不一致导致的性能骤降与报错。
+浏览器不只执行一次首帧渲染。一次页面访问会经历导航、资源发现、请求、解析、渲染和交互阶段：
 
-### 5.1 实战组件：防空安全视口滚动测量器 (WindowScrollSpy)
+1. 浏览器解析 URL、检查缓存、执行 DNS/TCP/TLS 或复用现有连接。
+2. HTML 到达后按流式解析并不断发现样式、脚本、图片和字体等资源。
+3. 首屏关键资源完成后触发首次内容与最大内容绘制。
+4. JavaScript 完成初始化后，页面进入可交互与完整生命周期。
+5. SPA 路由切换可复用已加载资源，但仍需处理脚本分片、数据请求、滚动和页面标题。
+
+性能诊断应同时检查网络瀑布图、主线程任务、渲染帧、内存和用户交互：
+
+- 网络瀑布图定位延迟、重定向、缓存未命中和阻塞资源。
+- Performance 面板定位长任务、布局抖动和强制同步布局。
+- Lighthouse 或 PageSpeed Insights 区分实验室数据与真实用户数据。
+- React Profiler 或框架 DevTools 匹配昂贵组件与重复渲染，但不要只凭单次快照下结论。
+
+---
+
+## 六、 Docusaurus 静态站点生成 (SSG) 下的渲染防空设计
+
+在 Docusaurus 构建中，所有组件在 Node 编译期会被执行。因此在引用浏览器特有环境对象时，需要谨防“Hydration Mismatch”，这是由于服务端与客户端初始渲染结构不一致导致的性能骤降与报错。
+
+### 6.1 实战组件：防空安全视口滚动测量器 (WindowScrollSpy)
 
 这是一个安全的、支持服务器端渲染（SSR/SSG）的视口位置组件。非客户端环境下安全降级，并完美继承 Infima 主题系统的颜色。
 
@@ -246,5 +312,26 @@ export default function WindowScrollSpy(): React.JSX.Element {
 ```
 
 其样式文件可在对应组件目录下被注入。该组件完美适配：
+
 * [x] **SSG 安全性**：使用 `<BrowserOnly>` 包裹，将客户端特定的 API 完全封闭在客户端渲染生命周期。
-* [x] **性能考量**：注册 `scroll` 事件时开启 `{ passive: true }`，告知合并线程无需等待 JS 事件回调结果，直接进行流畅的合成滚动，极大提升了 INP 表现。
+* [x] **性能考量**：注册 `scroll` 事件时开启 `{ passive: true }`，告知合成线程无需等待 JS 事件回调结果，直接进行流畅的合成滚动，极大提升了 INP 表现。
+
+---
+
+## 七、 核心自检与常见误区
+
+### 7.1 核心自检清单
+
+- [ ] 能够完整复述浏览器从接收 HTML/CSS/JS 字节到 GPU 合成输出像素的每一步。
+- [ ] 能够清晰区分 `async` 与 `defer`、以及 `preload` 与 `prefetch` 的加载与执行时机。
+- [ ] 能够识别触发 Reflow、Repaint 与仅触发 GPU Composite 的 CSS 属性。
+- [ ] 理解 Core Web Vitals 三大指标（LCP、INP、CLS）的含义、达标阈值与优化手段。
+- [ ] 能够解释 Hydration Mismatch 的成因，并在 SSG/SSR 环境下安全隔离浏览器 API。
+
+### 7.2 常见误区与方案
+
+| 误区 | 错误做法导致的灾难 | 正确做法 |
+| :--- | :--- | :--- |
+| 用 `top` / `left` 做位移动画 | 每帧都触发 Layout（重排）与 Paint，导致动画掉帧卡顿。 | 使用 `transform: translate3d(...)` 与 `opacity`，走 GPU 合成层。 |
+| 图片未设置尺寸占位 | 图片异步加载完成后撑开下方文本，导致严重 CLS 偏移。 | 为 `<img>` 显式声明 `width` / `height` 或 CSS `aspect-ratio`。 |
+| 滥用 `will-change` | 对大量元素无脑开启 `will-change: transform`，导致 GPU 显存暴涨。 | 仅对即将发生复杂动画的关键元素按需开启，动画结束后移除。 |

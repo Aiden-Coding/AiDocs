@@ -2,6 +2,7 @@
 title: Spring Security 安全架构与过滤器链深度解析
 hide_title: true
 sidebar_label: Security 架构与过滤器链
+sidebar_position: 7
 ---
 
 ## Spring Security 安全架构与过滤器链深度解析

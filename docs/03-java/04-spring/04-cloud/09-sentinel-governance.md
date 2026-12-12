@@ -2,6 +2,7 @@
 title: Sentinel 核心原理：高可用流量治理与故障容错之道
 hide_title: true
 sidebar_label: Sentinel 流量治理
+sidebar_position: 9
 ---
 
 ## Sentinel 核心原理：高可用流量治理与故障容错之道

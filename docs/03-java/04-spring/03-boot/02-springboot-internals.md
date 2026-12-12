@@ -2,6 +2,7 @@
 title: Spring Boot 启动流程与内部机制深度剖析
 hide_title: true
 sidebar_label: Boot 内部运行机制
+sidebar_position: 2
 ---
 
 ## Spring Boot 启动流程与内部机制深度剖析

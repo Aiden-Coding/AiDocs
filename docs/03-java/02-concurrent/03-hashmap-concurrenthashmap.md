@@ -2,6 +2,7 @@
 title: HashMap 与 ConcurrentHashMap 源码级深度解析
 hide_title: true
 sidebar_label: HashMap/CHM 源码解析
+sidebar_position: 3
 ---
 
 ## HashMap 与 ConcurrentHashMap 源码级深度解析

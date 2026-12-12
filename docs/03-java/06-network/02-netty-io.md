@@ -2,6 +2,7 @@
 title: 高性能 Java I/O 与 Netty 核心原理
 hide_title: true
 sidebar_label: Netty 核心原理
+sidebar_position: 2
 ---
 
 ## 高性能 Java I/O 与 Netty 核心原理
@@ -62,7 +63,7 @@ sequenceDiagram
 
 ## 二、 JDK NIO 的 epoll 空轮询问题与 Netty 的规避方案
 
-虽然 JDK 提供了 `java.nio.channels.Selector` API 以便在底层直接调用操作系统的多路复用 API，但是在 Linux 环境下遭遇 JDK 精典的 **epoll 空轮询 Bug** 时会导致服务器某核 CPU 迅速飙高至 100%。
+虽然 JDK 提供了 `java.nio.channels.Selector` API 以便在底层直接调用操作系统的多路复用 API，但在 Linux 环境下，如果 Selector 遇到 epoll 空轮询问题，可能导致服务器某核 CPU 迅速飙高至 100%；现代 JDK 和 Netty 已提供相应规避和修复。
 
 ### 1. Bug 的成因机制
 

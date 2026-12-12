@@ -2,6 +2,7 @@
 title: Spring 配置类与 BeanDefinition 加载原理
 hide_title: true
 sidebar_label: BeanDefinition 加载原理
+sidebar_position: 3
 ---
 
 ## Spring 配置类与 BeanDefinition 加载原理

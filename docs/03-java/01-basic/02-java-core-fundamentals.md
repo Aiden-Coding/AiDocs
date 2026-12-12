@@ -2,6 +2,7 @@
 title: Java 核心基石:Object 方法、异常、反射、泛型与 SPI
 hide_title: true
 sidebar_label: 核心基石与语言机制
+sidebar_position: 2
 ---
 
 ## Java 核心基石:Object 方法、异常、反射、泛型与 SPI

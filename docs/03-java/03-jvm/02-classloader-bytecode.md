@@ -2,6 +2,7 @@
 title: 类加载机制与字节码技术
 hide_title: true
 sidebar_label: 类加载与字节码
+sidebar_position: 2
 ---
 
 ## 类加载机制与字节码技术

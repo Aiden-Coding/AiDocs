@@ -2,6 +2,7 @@
 title: JUC 深水区：AQS ConditionObject 挂起与节点迁移机制源码深剖
 hide_title: true
 sidebar_label: AQS ConditionObject 机制
+sidebar_position: 13
 ---
 
 ## JUC 深水区：AQS ConditionObject 挂起与节点迁移机制源码深剖

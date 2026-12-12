@@ -2,6 +2,7 @@
 title: 线程池深度解析与调优
 hide_title: true
 sidebar_label: 线程池深度指南
+sidebar_position: 5
 ---
 
 ## 线程池深度解析与调优

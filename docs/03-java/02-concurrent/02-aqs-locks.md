@@ -2,6 +2,7 @@
 title: AQS 机制与锁实现深度解析
 hide_title: true
 sidebar_label: AQS 与锁实现
+sidebar_position: 2
 ---
 
 ## AQS 机制与锁实现深度解析

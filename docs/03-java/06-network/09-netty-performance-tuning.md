@@ -2,6 +2,7 @@
 title: Netty 性能调优与生产最佳实践
 hide_title: true
 sidebar_label: Netty 性能调优
+sidebar_position: 9
 ---
 
 ## Netty 性能调优与生产最佳实践
@@ -54,10 +55,17 @@ pipeline.addLast(businessGroup, "businessHandler", new MyBusinessHandler());
 ```
 
 ```java
-// 方式 B：在 handler 内部提交至自定义线程池
+// 方式 B：在 handler 内部提交至显式配置的有界线程池
 public class MyBusinessHandler extends SimpleChannelInboundHandler<String> {
 
-    private static final ExecutorService BIZ_POOL = Executors.newFixedThreadPool(32);
+    private static final ExecutorService BIZ_POOL = new ThreadPoolExecutor(
+        16,
+        32,
+        60L,
+        TimeUnit.SECONDS,
+        new ArrayBlockingQueue<>(1024),
+        new ThreadPoolExecutor.CallerRunsPolicy()
+    );
 
     @Override
     protected void channelRead0(ChannelHandlerContext ctx, String msg) {
@@ -125,3 +133,53 @@ flowchart LR
 ```
 
 通过复用 `ByteBuf` 实例与底层 `Task` 对象，大幅减轻垃圾回收器的分配与回收负担。
+
+---
+
+## 六、 可度量的调优流程
+
+参数调整应从基线开始，每次只改变一个变量并保留回滚点。
+
+```mermaid
+flowchart LR
+    Base["建立基线"] --> Hypothesis["提出瓶颈假设"]
+    Hypothesis --> Change["只变更一个参数"]
+    Change --> Load["相同流量压测"]
+    Load --> Compare["对比延迟与资源"]
+    Compare -->|有效且稳定| Apply["灰度生产"]
+    Compare -->|无改善或恶化| Rollback["恢复基线"]
+```
+
+压测至少固定以下维度：
+
+- 并发连接数、请求速率、消息大小和长连接空闲时间。
+- CPU 核心数、容器内存上限、堆与直接内存参数。
+- JVM GC、Netty Allocator、EventLoop、业务线程池和连接池版本。
+- 测试时长应覆盖预热、稳定状态、流量突增和流量下降。
+
+指标应至少包括：
+
+|症状|优先指标|常见方向|
+|:---|:---|:---|
+|建立连接失败或请求排队|`SO_BACKLOG`，已完成握手数，拒绝连接数|核对系统 backlog 与服务端应用接收能力|
+|延迟抖动但吞吐稳定|P99/P999，GC pause，EventLoop task queue|隔离阻塞任务并检查串行热点|
+|主动发送被积压|Pending Write，Writable/Unwritable 事件，慢消费者速率|启用背压，限制队列或降速|
+|堆外内存持续增长|Direct Memory，RSS，活跃 ByteBuf，泄漏采样|检查 release 分支和出站缓冲|
+|CPU 高频增长|用户态 CPU，线程核实用率，epoll/read/write|检查空轮询、无效循环和热点编解码|
+|GC 频繁但吞吐下降|分配速率，Pooled Allocator 命中率，Survivor 数据|复用 ByteBuf、缩短对象生命周期并验证堆上限|
+
+任何参数只有在相同流量和相同版本下持续改善 P99 延迟、错误率或资源边界，才可进入下一轮灰度。若只改善平均延迟、以 P99 恶化为代价，或缺少内存和 GC 的反向指标，不能视为调优成功。
+
+---
+
+## 七、 回滚与生产检查清单
+
+上线前确认：
+
+- TCP backlog、线程池、泄漏检测、Native Transport 和内存参数都能按进程状态回滚。
+- 业务线程池队列和拒绝策略与下游超时保持一致。
+- 慢消费者、流量突增、Channel Close 和应用关闭都有压力测试。
+- 直接内存、RSS、GC、活跃连接、EventLoop 延迟和业务线程池指标已配置告警。
+- 采集日志不会泄漏消息内容、凭据或客户端敏感信息。
+
+回滚时先恢复容量、连接和限流边界，再恢复微调参数。不要在流量峰值中同时修改线程数、buffer 和 JVM 堆；一次同时变化多个变量无法判断真实收益。

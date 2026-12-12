@@ -2,6 +2,7 @@
 title: JVM 调优实战与 Arthas 工具使用
 hide_title: true
 sidebar_label: 调优实战与工具
+sidebar_position: 4
 ---
 
 ## JVM 调优实战与 Arthas 工具使用

@@ -1,12 +1,12 @@
 ---
-title: Vue 组件组合与依赖注入
-sidebar_label: 1. 组件组合模式
+title: Vue 组件组合、依赖注入与属性透传
+sidebar_label: 1. 组件组合与属性透传
 sidebar_position: 1
 ---
 
-# Vue 组件组合与依赖注入
+# Vue 组件组合、依赖注入与属性透传
 
-组件除了通过 Props 和事件传递数据，还可以用插槽组合内容，用 `provide` / `inject` 传递跨层级依赖。根据组件关系选择最简单、最清晰的通信方式。
+组件除了通过 Props 和事件传递数据，还可以用插槽组合内容，用 `provide` / `inject` 传递跨层级依赖。组件包装原生元素时，还要理解父组件传入的 `class`、`aria-*` 和事件监听器如何透传。根据组件关系选择最简单、最清晰的通信方式。
 
 ## 默认插槽与具名插槽
 
@@ -110,6 +110,57 @@ provide(themeKey, { theme, toggleTheme })
 
 后代组件使用 `inject(themeKey)` 获取上下文。通常由提供方保留状态写入权，后代通过函数请求修改，避免到处直接改变共享状态。
 
+## 组件透传属性
+
+传给组件、但没有声明为 Props 或组件事件的属性和监听器，称为透传属性。单根节点组件会默认把它们放到根节点上；常见例子有 `class`、`style`、`id`、`aria-*` 和原生事件监听器。
+
+```vue
+<!-- ActionButton.vue -->
+<script setup lang="ts">
+defineProps<{
+  disabled?: boolean
+}>()
+
+const emit = defineEmits<{
+  click: [event: MouseEvent]
+}>()
+</script>
+
+<template>
+  <button type="button" :disabled="disabled" @click="emit('click', $event)">
+    保存
+  </button>
+</template>
+```
+
+使用时，`disabled` 会作为组件 Prop 传入；`class` 和 `aria-label` 会落到根 `<button>` 上，父组件的 `class` 会与按钮自身的 class 合并。因为组件声明了 `click` 事件，父组件的 `@click` 会作为组件事件处理：
+
+```vue
+<ActionButton
+  class="primary-button"
+  aria-label="保存更改"
+  @click="save"
+/>
+```
+
+组件有多个根节点时，Vue 无法判断透传属性应放到哪个节点。可以关闭自动继承，再把 `$attrs` 显式绑定到目标元素：
+
+```vue
+<!-- SearchField.vue -->
+<script setup lang="ts">
+defineOptions({ inheritAttrs: false })
+</script>
+
+<template>
+  <label class="search-field">
+    <span>搜索</span>
+    <input v-bind="$attrs" type="search">
+  </label>
+</template>
+```
+
+这里调用方传入的 `class`、`aria-label` 和未声明的事件监听器都会绑定到 `<input>`，而不是外层 `<label>`。`defineOptions()` 从 Vue 3.3 起可在 `<script setup>` 中设置组件选项。若根节点只有一个，默认继承通常最简单；需要把属性转发到特定内部元素，或组件有多个根节点时，再显式控制继承行为。
+
 ## 通信方式怎么选
 
 | 场景 | 推荐方式 |
@@ -122,4 +173,4 @@ provide(themeKey, { theme, toggleTheme })
 
 依赖注入会降低中间层的传递负担，但也会让依赖不那么显眼。先从 Props、事件和插槽开始，在确实需要跨层共享时再使用 `provide` / `inject`。
 
-更多细节见 [Vue 插槽指南](https://vuejs.org/guide/components/slots.html) 和 [依赖注入指南](https://vuejs.org/guide/components/provide-inject.html)。
+更多细节见 [Vue 插槽指南](https://vuejs.org/guide/components/slots.html)、[依赖注入指南](https://vuejs.org/guide/components/provide-inject.html)和[透传属性指南](https://vuejs.org/guide/components/attrs.html)。

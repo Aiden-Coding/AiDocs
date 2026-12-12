@@ -2,6 +2,7 @@
 title: JDK NIO 核心三件套:Channel、Buffer 与 Selector
 hide_title: true
 sidebar_label: JDK NIO 核心原理
+sidebar_position: 1
 ---
 
 ## JDK NIO 核心三件套:Channel、Buffer 与 Selector

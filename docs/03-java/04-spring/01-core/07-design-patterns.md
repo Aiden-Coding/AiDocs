@@ -2,6 +2,7 @@
 title: Spring 常用设计模式源码级深度解析
 hide_title: true
 sidebar_label: 常用设计模式解析
+sidebar_position: 7
 ---
 
 ## Spring 常用设计模式源码级深度解析

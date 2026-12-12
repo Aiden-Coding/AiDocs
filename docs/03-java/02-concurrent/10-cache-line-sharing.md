@@ -2,6 +2,7 @@
 title: 缓存行伪共享与 @Contended 极致优化
 hide_title: true
 sidebar_label: 缓存行伪共享优化
+sidebar_position: 10
 ---
 
 ## 缓存行伪共享与 @Contended 极致优化

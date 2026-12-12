@@ -2,6 +2,7 @@
 title: Netty 实战：HTTP 服务与 WebSocket 长连接
 hide_title: true
 sidebar_label: HTTP 与 WebSocket
+sidebar_position: 7
 ---
 
 ## Netty 实战：HTTP 服务与 WebSocket 长连接

@@ -2,6 +2,7 @@
 title: Spring 循环依赖深度进阶解析
 hide_title: true
 sidebar_label: 循环依赖深度剖析
+sidebar_position: 10
 ---
 
 ## Spring 循环依赖深度进阶解析

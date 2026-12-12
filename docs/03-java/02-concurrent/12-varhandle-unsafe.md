@@ -2,6 +2,7 @@
 title: JVM 魔法：Unsafe 与 JDK 9+ VarHandle 内存访问深度演进
 hide_title: true
 sidebar_label: Unsafe 与 VarHandle 进阶
+sidebar_position: 12
 ---
 
 ## JVM 魔法：Unsafe 与 JDK 9+ VarHandle 内存访问深度演进

@@ -2,6 +2,7 @@
 title: Netty 零拷贝与 ByteBuf 内存管理机制深度解析
 hide_title: true
 sidebar_label: Netty 内存管理与零拷贝
+sidebar_position: 3
 ---
 
 ## Netty 零拷贝与 ByteBuf 内存管理机制深度解析

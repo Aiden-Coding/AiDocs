@@ -23,7 +23,7 @@ deploy:x:1001:1001::/home/deploy:/bin/bash
 │      │ │    │    └── 注释信息
 │      │ │    └── GID（主组 ID）
 │      │ └── UID（用户 ID）
-│      └── 密码占位（实际在 /etc/shadow）
+│      └── 密码字段（现代系统实际保存在 /etc/shadow）
 └── 用户名
 ```
 

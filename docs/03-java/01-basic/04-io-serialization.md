@@ -2,6 +2,7 @@
 title: Java I/O 体系与序列化深剖
 hide_title: true
 sidebar_label: I/O 与序列化
+sidebar_position: 4
 ---
 
 ## Java I/O 体系与序列化深剖

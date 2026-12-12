@@ -2,6 +2,7 @@
 title: Spring 核心扩展点与 SPI 机制深度剖析
 hide_title: true
 sidebar_label: 核心扩展点与 SPI
+sidebar_position: 11
 ---
 
 ## Spring 核心扩展点与 SPI 机制深度剖析

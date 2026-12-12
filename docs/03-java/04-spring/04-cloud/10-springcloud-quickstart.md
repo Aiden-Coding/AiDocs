@@ -2,6 +2,7 @@
 title: Spring Cloud 微服务起步：架构演进与全家桶协同实战
 hide_title: true
 sidebar_label: 微服务快速入门
+sidebar_position: 10
 ---
 
 ## Spring Cloud 微服务起步：架构演进与全家桶协同实战

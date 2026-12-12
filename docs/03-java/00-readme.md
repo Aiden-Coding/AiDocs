@@ -59,6 +59,7 @@ mindmap
 - [Java 引用体系与 Cleaner 机制](01-basic/05-references-cleaner.md)：全面梳理强软弱虚四级引用特性，详解 Cleaner 机制对废弃 `finalize` 析构方法的完美替代。
 - [Java 基础与集合核心面试真题](../14-interview/01-java/11-interview-basic.md)：深入底层剖析 `String` 不可变性、`HashMap` 与 `ConcurrentHashMap` 扩容演进机制。
 - [Java I/O 体系与序列化深剖](01-basic/04-io-serialization.md)：探究字节流与字符流关系、`BufferedInputStream` 内部缓冲区、装饰器模式应用，以及 Java 原生序列化和第三方协议对比。
+- [Java 模块与现代平台 API](01-basic/09-java-platform-modern-apis.md)：Java 模块系统、标准 HTTP Client、Process API、Foreign Function and Memory API 与结构化并发演进。
 
 ### 1.2 JUC 高并发深度实践 (Concurrency)
 
@@ -126,6 +127,7 @@ mindmap
 - [Spring Boot 条件装配与自动配置内核](04-spring/03-boot/08-springboot-conditional-autoconfig.md)：`@Conditional` 家族与 `AutoConfigurationImportSelector`。
 - [Spring Cache 缓存抽象与声明式缓存原理](04-spring/03-boot/06-spring-cache.md)：剖析 AOP 缓存拦截器、SpEL 键生成以及击穿/穿透/雪崩的生产级防护。
 - [Spring Security 安全架构与过滤器链](04-spring/03-boot/07-spring-security-architecture.md)：`SecurityFilterChain`、认证授权流程与 CSRF/JWT 避坑。
+- [Spring OAuth2 与 OIDC 实战](04-spring/03-boot/09-oauth2-oidc-practice.md)：Authorization Code、PKCE、资源服务器、JWT 权限映射、前后端分离与令牌撤销。
 
 ### 2.4 Spring Cloud 微服务与中间件
 
@@ -134,11 +136,14 @@ mindmap
 - [Dubbo 核心架构与高性能 RPC](04-spring/04-cloud/02-dubbo-rpc-kernel.md)：10 层架构、自适应 SPI 与 Netty 异步双工通信。
 - [Spring Cloud Gateway 流量入口](04-spring/04-cloud/03-gateway-advanced.md)：Route / Predicate / Filter 与令牌桶限流。
 - [Nacos 动态配置管理与多租户隔离](04-spring/04-cloud/04-nacos-config-advanced.md)：配置推送、命名空间隔离与热更新。
+- [Nacos 与 Spring Boot 集成底层原理](04-spring/04-cloud/05-nacos-springboot-internals.md)：Discovery 注册发现、Config 环境加载、动态刷新与服务生命周期协同。
 - [Seata AT 模式内核](04-spring/04-cloud/06-seata-at-kernel.md)：无锁化两阶段提交原理。
 - [Seata 分布式事务全解](04-spring/04-cloud/07-seata-distributed-transaction.md)：AT 模式深度剖析与实战。
 - [Sentinel 滑动窗口与限流算法](04-spring/04-cloud/08-sentinel-algorithm-core.md)：`LeapArray` 与高性能限流内核。
 - [Sentinel 流量治理与故障容错](04-spring/04-cloud/09-sentinel-governance.md)：熔断、降级与系统自适应保护。
 - [微服务可观测性：Spring Boot 3.x/Cloud Micrometer 与 OpenTelemetry 链路透传](04-spring/04-cloud/11-microservices-observability.md)：精剖三位一体可观测性设计，详解 W3C 跨网络连接拦截、Logback traceId MDC 持久化以及线程池自愈。
+- [Java 消息中间件：Kafka 与 RabbitMQ 实战](04-spring/04-cloud/12-java-messaging-platforms.md)：生产者确认、消费者确认、幂等消费、重试死信、顺序与数据回放。
+- [Java 容错模式与 Resilience4j](04-spring/04-cloud/13-resilience4j-production.md)：超时、重试、断路、舱壁、限流、Fallback、指标与告警。
 - [Spring 框架生态面试真题](../14-interview/01-java/14-interview-spring.md)：IoC、AOP、事务、Boot 与微服务高频考点。
 
 ### 2.5 持久层与连接池 (Persistence)
@@ -149,6 +154,8 @@ mindmap
 - [MyBatis 核心组件与 SQL 执行全流程](05-persistence/02-mybatis-core-flow.md)：从 `SqlSessionFactory` 到 `ResultSet` 映射的完整链路。
 - [MyBatis 插件原理与二级缓存](05-persistence/03-mybatis-cache-plugin.md)：拦截器责任链、一二级缓存与 Redis integration。
 - [MyBatis 与连接池面试真题](../14-interview/01-java/15-interview-mybatis.md)：Executor、缓存、插件与 HikariCP 高频考点。
+- [Spring Data JPA 与 Hibernate 实战](05-persistence/07-spring-data-jpa.md)：实体映射、Repository 查询、N+1、乐观锁、事务边界、Hibernate 监控与数据库迁移。
+- [Spring R2DBC 响应式持久化](05-persistence/08-spring-r2dbc-reactive.md)：响应式连接池、Entity 与 Repository、DatabaseClient、事务、游标分页、迁移与背压。
 
 ---
 
@@ -164,6 +171,10 @@ mindmap
 - [Netty 心跳保活与断线重连](06-network/06-netty-heartbeat.md)：IdleStateHandler 与客户端重连策略。
 - [Netty HTTP 与 WebSocket](06-network/07-netty-http-websocket.md)：HTTP 服务与长连接实战。
 - [Netty 简易 RPC 框架实战](06-network/08-netty-rpc-practice.md)：编解码 + 心跳 + 异步调用组装完整 RPC。
+- [Netty 性能调优与生产最佳实践](06-network/09-netty-performance-tuning.md)：TCP 参数、线程隔离、泄漏检测、Native Transport 与对象池。
+- [ChannelPipeline 与 EventLoop 事件驱动源码机制](06-network/10-netty-pipeline-eventloop-internals.md)：双向责任链传播、串行无锁调度与优雅停机。
+- [PooledByteBufAllocator 内存池设计剖析](06-network/11-netty-memory-pool-internals.md)：Arena、Chunk、Page、Subpage、线程缓存与堆外内存回收。
+- [Java gRPC 与 Protobuf 实战](06-network/12-java-grpc-practice.md)：HTTP/2、强类型协议、四种流式调用、拦截器、Deadline、重试与协议兼容。
 - [Netty 与 NIO 面试真题](../14-interview/01-java/16-interview-netty.md)：Reactor、ByteBuf、粘包拆包与 RPC 高频考点。
 
 ---

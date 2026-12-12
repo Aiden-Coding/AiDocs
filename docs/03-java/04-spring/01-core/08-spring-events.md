@@ -2,6 +2,7 @@
 title: Spring 事件驱动机制与业务解耦
 hide_title: true
 sidebar_label: 事件驱动与业务解耦
+sidebar_position: 8
 ---
 
 ## Spring 事件驱动机制与业务解耦

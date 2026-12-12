@@ -2,6 +2,7 @@
 title: JVM 生产参数配置与 GC 日志诊断实践
 hide_title: true
 sidebar_label: 生产参数与 GC 诊断
+sidebar_position: 6
 ---
 
 ## JVM 生产参数配置与 GC 日志诊断实践

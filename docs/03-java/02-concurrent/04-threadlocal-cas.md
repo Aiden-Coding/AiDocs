@@ -2,6 +2,7 @@
 title: ThreadLocal 与 CAS 原理
 hide_title: true
 sidebar_label: ThreadLocal 与 CAS 解析
+sidebar_position: 4
 ---
 
 ## ThreadLocal 与 CAS 原理

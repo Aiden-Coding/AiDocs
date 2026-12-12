@@ -2,6 +2,7 @@
 title: Netty 快速起步：从 Hello World 走进高性能网络编程
 hide_title: true
 sidebar_label: Netty 快速入门
+sidebar_position: 4
 ---
 
 ## Netty 快速起步：从 Hello World 走进高性能网络编程

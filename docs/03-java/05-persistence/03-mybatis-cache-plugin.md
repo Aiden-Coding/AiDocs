@@ -2,6 +2,7 @@
 title: MyBatis 插件原理与二级缓存深度剖析
 hide_title: true
 sidebar_label: 插件原理与二级缓存
+sidebar_position: 3
 ---
 
 ## MyBatis 插件原理与二级缓存深度剖析

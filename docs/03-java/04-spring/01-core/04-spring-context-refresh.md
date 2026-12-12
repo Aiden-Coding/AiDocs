@@ -2,6 +2,7 @@
 title: Spring Context 刷新流程深度解析
 hide_title: true
 sidebar_label: Context 刷新流程解析
+sidebar_position: 4
 ---
 
 ## Spring Context 刷新流程深度解析

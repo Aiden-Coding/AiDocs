@@ -2,6 +2,7 @@
 title: Nacos 动态配置管理与多租户隔离实践
 hide_title: true
 sidebar_label: Nacos 配置中心
+sidebar_position: 4
 ---
 
 ## Nacos 动态配置管理与多租户隔离实践

@@ -2,6 +2,7 @@
 title: CompletableFuture 异步编排与底层原理
 hide_title: true
 sidebar_label: CompletableFuture 异步编排
+sidebar_position: 6
 ---
 
 ## CompletableFuture 异步编排与底层原理

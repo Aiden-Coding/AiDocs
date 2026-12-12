@@ -2,6 +2,7 @@
 title: Java 内存模型与 happens-before 原理
 hide_title: true
 sidebar_label: JMM 内存模型
+sidebar_position: 1
 ---
 
 ## Java 内存模型与 happens-before 原理

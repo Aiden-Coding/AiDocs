@@ -2,6 +2,7 @@
 title: JVM 经典生产故障排障案例复盘
 hide_title: true
 sidebar_label: 生产故障排障案例
+sidebar_position: 5
 ---
 
 ## JVM 经典生产故障排障案例复盘

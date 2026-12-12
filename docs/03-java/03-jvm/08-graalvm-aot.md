@@ -2,6 +2,7 @@
 title: JVM 演进：GraalVM AOT（提前编译）与云原生静态编译
 hide_title: true
 sidebar_label: GraalVM AOT 与静态编译
+sidebar_position: 8
 ---
 
 ## JVM 演进：GraalVM AOT（提前编译）与云原生静态编译

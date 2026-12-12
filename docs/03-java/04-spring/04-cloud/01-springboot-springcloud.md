@@ -2,6 +2,7 @@
 title: Spring Boot 自动装配与微服务组件原理
 hide_title: true
 sidebar_label: 自动装配与微服务组件
+sidebar_position: 1
 ---
 
 ## Spring Boot 自动装配与微服务组件原理

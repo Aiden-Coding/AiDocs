@@ -2,6 +2,7 @@
 title: Spring Boot 高级原理深度解析
 hide_title: true
 sidebar_label: Boot 高级特性原理
+sidebar_position: 5
 ---
 
 ## Spring Boot 高级原理深度解析

@@ -2,6 +2,7 @@
 title: Seata AT 模式无锁化两阶段提交原理
 hide_title: true
 sidebar_label: Seata AT 事务内核
+sidebar_position: 6
 ---
 
 ## Seata AT 模式无锁化两阶段提交原理

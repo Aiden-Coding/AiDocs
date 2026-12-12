@@ -2,6 +2,7 @@
 title: Java 引用体系与 Cleaner 机制
 hide_title: true
 sidebar_label: 引用体系与 Cleaner 机制
+sidebar_position: 5
 ---
 
 ## Java 引用体系与 Cleaner 机制

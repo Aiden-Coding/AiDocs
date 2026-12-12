@@ -2,6 +2,7 @@
 title: Dubbo 核心架构与高性能 RPC 通信原理
 hide_title: true
 sidebar_label: Dubbo 架构与 RPC 原理
+sidebar_position: 2
 ---
 
 ## Dubbo 核心架构与高性能 RPC 通信原理

@@ -2,6 +2,7 @@
 title: Netty 高性能协议编解码：解决粘包拆包与实战私有协议
 hide_title: true
 sidebar_label: Netty 编解码实战
+sidebar_position: 5
 ---
 
 ## Netty 高性能协议编解码：解决粘包拆包与实战私有协议

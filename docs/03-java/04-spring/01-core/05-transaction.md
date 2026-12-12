@@ -2,6 +2,7 @@
 title: Spring 事务传播与失效场景
 hide_title: true
 sidebar_label: 事务传播与失效深度解析
+sidebar_position: 5
 ---
 
 ## Spring 事务传播与失效场景

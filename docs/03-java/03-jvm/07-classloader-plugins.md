@@ -2,6 +2,7 @@
 title: Tomcat & OSGi 类加载器隔离与打破双亲委派实战
 hide_title: true
 sidebar_label: 类加载器隔离与热插拔
+sidebar_position: 7
 ---
 
 ## Tomcat & OSGi 类加载器隔离与打破双亲委派实战

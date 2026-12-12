@@ -2,6 +2,7 @@
 title: Spring IoC 与 AOP 源码级解析
 hide_title: true
 sidebar_label: IoC 与 AOP 深度解析
+sidebar_position: 2
 ---
 
 ## Spring IoC 与 AOP 源码级解析

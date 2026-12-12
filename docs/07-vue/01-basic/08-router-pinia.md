@@ -113,3 +113,5 @@ Pinia Store 通常以业务领域拆分。局部交互状态仍留在组件里�
 ## 学完之后
 
 现在你已经串起了 Vue 应用从模板、响应式状态、组件复用到路由和共享状态的基本开发流程。可继续学习 [Vue 官方指南](https://vuejs.org/guide/)、TypeScript 进阶、测试和服务端渲染等主题。
+
+继续阅读 [组件组合与属性透传](../02-advanced/01-component-patterns.md)，进一步组织多组件页面和跨组件通信方式。维护已有 Options API 项目时，也可以对照阅读 [Options API 对照指南](09-options-api.md)。

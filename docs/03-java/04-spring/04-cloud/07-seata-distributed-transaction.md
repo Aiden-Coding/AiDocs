@@ -2,6 +2,7 @@
 title: Seata 分布式事务全解：AT 模式深度剖析与实战
 hide_title: true
 sidebar_label: Seata 分布式事务
+sidebar_position: 7
 ---
 
 ## Seata 分布式事务全解：AT 模式深度剖析与实战

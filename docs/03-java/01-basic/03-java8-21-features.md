@@ -2,6 +2,7 @@
 title: Java 新特性演进与核心底层原理（JDK 8 - 21）
 hide_title: true
 sidebar_label: Java 8-21 新特性演进
+sidebar_position: 3
 ---
 
 ## Java 新特性演进与核心底层原理（JDK 8 - 21）

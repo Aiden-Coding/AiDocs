@@ -2,6 +2,7 @@
 title: Netty 实战：构建高性能 RPC 框架
 hide_title: true
 sidebar_label: 简易 RPC 实战
+sidebar_position: 8
 ---
 
 ## Netty 实战：构建高性能 RPC 框架

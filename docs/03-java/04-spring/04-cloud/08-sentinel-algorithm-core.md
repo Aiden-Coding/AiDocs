@@ -2,6 +2,7 @@
 title: Sentinel 滑动窗口与高性能限流算法深度内核
 hide_title: true
 sidebar_label: Sentinel 限流算法内核
+sidebar_position: 8
 ---
 
 ## Sentinel 滑动窗口与高性能限流算法深度内核

@@ -2,6 +2,7 @@
 title: Spring Boot 条件装配与自动配置深度内核
 hide_title: true
 sidebar_label: 条件装配与自动配置
+sidebar_position: 8
 ---
 
 ## Spring Boot 条件装配与自动配置深度内核

@@ -2,6 +2,7 @@
 title: Druid 连接池内核机制精剖与 HikariCP 对比调优
 hide_title: true
 sidebar_label: Druid 与 HikariCP 对比调优
+sidebar_position: 4
 ---
 
 ## Druid 连接池内核机制精剖与 HikariCP 对比调优

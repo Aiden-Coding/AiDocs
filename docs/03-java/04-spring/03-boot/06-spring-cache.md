@@ -2,6 +2,7 @@
 title: Spring Cache 缓存抽象与声明式缓存原理
 hide_title: true
 sidebar_label: 缓存抽象与原理
+sidebar_position: 6
 ---
 
 ## Spring Cache 缓存抽象与声明式缓存原理

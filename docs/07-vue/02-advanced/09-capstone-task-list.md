@@ -203,3 +203,5 @@ createApp(App).use(createPinia()).mount('#app')
 - 添加 Router 页面，分别展示“今天”和“已归档”任务。
 - 用 `<TransitionGroup>` 为新增、删除和排序添加过渡。
 - 为列表补充空状态、加载状态和失败提示。
+
+完成后可继续 [Vue 代码实战案例](../03-practice/00-readme.md)，按难度练习商品筛选、文章异步加载和购物车持久化。

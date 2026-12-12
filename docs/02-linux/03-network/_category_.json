@@ -3,6 +3,6 @@
   "position": 3,
   "link": {
     "type": "generated-index",
-    "description": "TCP/IP 协议栈、Linux 网络子系统与 tcpdump/netstat/ss 实战。"
+    "description": "基础网络、DNS/DHCP、VPN、TCP/IP 协议栈、网络工具、防火墙与流量诊断。"
   }
 }

@@ -2,6 +2,7 @@
 title: LMAX Disruptor 极致无锁环形队列架构
 hide_title: true
 sidebar_label: Disruptor 无锁队列
+sidebar_position: 9
 ---
 
 ## LMAX Disruptor 极致无锁环形队列架构

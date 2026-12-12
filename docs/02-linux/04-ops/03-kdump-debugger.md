@@ -42,7 +42,7 @@ sidebar_position: 2
     kernel.core_uses_pid = 1
     ```
 
-    *注意：目录 `/var/crash` 必须被预先创建，并确保有全用户写权限（例如 `chmod 1777 /var/crash`）。*
+    *注意：目录 `/var/crash` 应由 root 创建，使用专用用户或组管理写入权限。不要为该目录设置 `777`，以免普通用户读取其他进程的内存转储。*
 
 3. **立即加载刷新生效**：
 
@@ -89,9 +89,11 @@ gdb ./bad_program /var/crash/core-bad_program-12345
 (gdb) bt
 # 看到详细调用堆栈 (Call Stack) 类似：
 # #0  0x00000000004005b4 in main (argc=1, argv=0x7fffffffe058) at main.c:12
-# 此时，第 12 行 main.c 即被内核牢牢抓获为破坏元凶。```
+# 此时，第 12 行 main.c 即被内核牢牢抓获为破坏元凶。
+```
 
 #### 3. 溯源变量内部取值状态
+
 ```bash
 # 切换堆栈至对应受害Frame层次中（例如 #0 是第0层执行栈）
 (gdb) frame 0
@@ -99,16 +101,22 @@ gdb ./bad_program /var/crash/core-bad_program-12345
 # 打印致命参数及其当时内部的内存数值：
 (gdb) print ptr
 # 输出：$1 = (int *) 0x0
-# 彻底真相大白：发现 ptr 内部的确等于 NULL！```
+# 彻底真相大白：发现 ptr 内部的确等于 NULL！
+```
 
 #### 4. 查看发生异常指令处的汇编还原（如果源码不在场时可用）
+
 ```bash
 (gdb) disassemble
-# 发现箭头指向： movl $0x64, (%rax)  # 即：试图往寄存器 rax 保存的地址（0x00）写入值(100) 导致物理缺页出错，芯片产生硬件软硬件中断保护```
+# 发现箭头指向： movl $0x64, (%rax)
+# 即：试图往寄存器 rax 保存的地址（0x00）写入值（100），触发段错误
+```
 
 #### 5. 优雅退出 GDB
+
 ```bash
-(gdb) quit```
+(gdb) quit
+```
 
 ---
 
@@ -117,8 +125,7 @@ gdb ./bad_program /var/crash/core-bad_program-12345
 在一些极端由于内核模块、内存保护机制不一致或者底层磁盘驱动产生故障时，整个宿主机内核可能立即发生 `Kernel Panic`，甚至锁死中断。由于整个当前内核协议栈已发生重创，系统无法指望其运行当前内核的文件系统进行 I/O 保存 Core，因为底层写可能触发更大规模的数据损坏。
 
 为了实现零风险的内核 Panic 转储，Linux 独创了 **`KDUMP`** 崩溃双内核保护技术机制。
-``
-`mermaid
+```mermaid
 graph TD
     subgraph RAM [Physical System RAM]
         subgraph Normal_Kernel [1. Primary Production Kernel]
@@ -133,7 +140,8 @@ graph TD
 
     Normal_Kernel -->|System Panic / Death| Crash_Event[CPU executing kexec_crash]
     Crash_Event -->|Instant takeover without HW reset| Reserved_RAM
-    Reserved_RAM -->|Write Raw Image| Disk_Crash[Write /var/crash/vmcore]```
+    Reserved_RAM -->|Write Raw Image| Disk_Crash[Write /var/crash/vmcore]
+```
 
 ### 3.1 kdump 核心组件构成
 - **生产主执行内核 (Production Kernel)**：正常的 CentOS / Ubuntu 的业务运转系统的当前内核。
@@ -178,7 +186,7 @@ graph TD
     systemctl enable kdump.service
     ```
 
-5. **严禁在生产中执行：强制手段，检验一键触发崩溃**
+5. **危险演练：不要在生产中直接触发内核崩溃**
 
     一旦确认部署完毕且需要真实检验捕获配置是否正常：
 
@@ -186,7 +194,7 @@ graph TD
     # 通过 Linux 魔术键 SysRq，直接在物理层面朝内核注入 Null 指针崩坏：
     echo 1 > /proc/sys/kernel/sysrq
     echo c > /proc/sysrq-trigger
-    # 此时，系统控制台可能卡顿，随后主板不灭，直接跳出 Kdump 的 Kexec 打印，并在 /var/crash 下落出一个 `vmcore` 精典镜像并成功自动重启。
+    # 此时，系统控制台可能卡顿，随后主板重启后，在 /var/crash 下应保存一份 `vmcore` 镜像。
     ```
 
 ---

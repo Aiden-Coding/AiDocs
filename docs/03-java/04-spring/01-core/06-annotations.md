@@ -2,11 +2,12 @@
 title: Spring 常用注解及其底层原理解析
 hide_title: true
 sidebar_label: 常用注解底层解析
+sidebar_position: 6
 ---
 
 ## Spring 常用注解及其底层原理解析
 
-在现代 Spring/Spring Boot 开发中，基于注解的声明式配置已成为绝对的主流。理解这些常用注解的底层工作机制，能够帮助我们更好地排查依赖注入、单例失效等日常开发中的棘手问题。
+在现代 Spring/Spring Boot 开发中，基于注解的声明式配置非常常见。理解这些常用注解的底层工作机制，能够帮助我们排查依赖注入、代理失效和循环依赖等问题。
 
 ---
 

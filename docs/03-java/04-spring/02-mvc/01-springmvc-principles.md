@@ -2,6 +2,7 @@
 title: Spring MVC 核心原理与请求处理流程
 hide_title: true
 sidebar_label: MVC 核心原理流程
+sidebar_position: 1
 ---
 
 ## Spring MVC 核心原理与请求处理流程

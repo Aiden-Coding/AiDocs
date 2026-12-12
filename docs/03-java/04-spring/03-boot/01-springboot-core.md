@@ -2,6 +2,7 @@
 title: Spring Boot 核心运行原理与启动加载机制
 hide_title: true
 sidebar_label: 核心原理与启动加载
+sidebar_position: 1
 ---
 
 ## Spring Boot 核心运行原理与启动加载机制

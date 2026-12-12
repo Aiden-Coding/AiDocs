@@ -108,4 +108,37 @@ const showDetails = ref(false)
 
 切换标签时，`KeepAlive` 会缓存已停用组件实例，让它再次出现时保留内部状态。缓存组件使用 `onActivated` 和 `onDeactivated` 处理激活与停用；它们与组件真正挂载、卸载的生命周期不同。谨慎设置缓存范围和数量，避免缓存不再需要的页面。
 
-更多示例见 Vue 官方的 [Transition](https://vuejs.org/guide/built-ins/transition.html)、[TransitionGroup](https://vuejs.org/guide/built-ins/transition-group.html)、[Teleport](https://vuejs.org/guide/built-ins/teleport.html) 和 [KeepAlive](https://vuejs.org/guide/built-ins/keep-alive.html) 文档。
+## 实验性：用 `<Suspense>` 协调异步依赖
+
+`Suspense` 可以等待组件树中的异步依赖，并在等待期间显示统一的后备界面。依赖包括带顶层 `await` 的 `<script setup>` 组件和异步组件：
+
+```vue
+<!-- ProfilePanel.vue：演示一个异步依赖 -->
+<script setup lang="ts">
+const profile = await new Promise<{ name: string }>((resolve) => {
+  setTimeout(() => resolve({ name: '小林' }), 300)
+})
+</script>
+
+<template>
+  <p>你好，{{ profile.name }}</p>
+</template>
+```
+
+```vue
+<Suspense>
+  <template #default>
+    <ProfilePanel />
+  </template>
+
+  <template #fallback>
+    <p role="status">正在载入个人资料…</p>
+  </template>
+</Suspense>
+```
+
+初次渲染遇到异步依赖时，`fallback` 会显示；依赖全部完成后，Vue 显示默认内容。真实项目可将示例中的 Promise 换成数据请求。`Suspense` 自身不提供错误界面，异步失败仍需在父级用 `onErrorCaptured()` 等方式处理，可参考[异步组件与错误处理](14-async-and-errors.md)。
+
+截至本教程核对的 Vue 官方文档，`Suspense` 仍标记为**实验性功能**，尚未承诺稳定，API 也可能变化。简单组件的独立加载状态优先考虑 `defineAsyncComponent`；路由页面使用 Vue Router 的懒加载；只有需要协调组件树中的多个异步依赖时，再评估 `Suspense`。使用前请确认目标 Vue 版本和官方说明。
+
+更多示例见 Vue 官方的 [Transition](https://vuejs.org/guide/built-ins/transition.html)、[TransitionGroup](https://vuejs.org/guide/built-ins/transition-group.html)、[Teleport](https://vuejs.org/guide/built-ins/teleport.html)、[KeepAlive](https://vuejs.org/guide/built-ins/keep-alive.html) 和 [Suspense](https://vuejs.org/guide/built-ins/suspense.html) 文档。

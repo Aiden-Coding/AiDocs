@@ -2,6 +2,7 @@
 title: Spring Cloud Gateway 流量入口与安全网关实战
 hide_title: true
 sidebar_label: Gateway 统一网关
+sidebar_position: 3
 ---
 
 ## Spring Cloud Gateway 流量入口与安全网关实战

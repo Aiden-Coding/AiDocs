@@ -370,4 +370,5 @@ const [AuthProvider, useAuth] = createSafeContext<AuthContextValue>(
 );
 
 export { AuthProvider, useAuth };
+```
 

@@ -2,6 +2,7 @@
 title: JVM 内存模型与垃圾回收机制
 hide_title: true
 sidebar_label: 内存模型与 GC
+sidebar_position: 1
 ---
 
 ## JVM 内存模型与垃圾回收机制

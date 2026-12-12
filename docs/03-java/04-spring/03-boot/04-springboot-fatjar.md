@@ -2,6 +2,7 @@
 title: Spring Boot Fat Jar 启动原理深度解析
 hide_title: true
 sidebar_label: Fat Jar 启动原理
+sidebar_position: 4
 ---
 
 ## Spring Boot Fat Jar 启动原理深度解析

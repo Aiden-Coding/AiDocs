@@ -2,6 +2,7 @@
 title: Spring Bean 生命周期完整解析
 hide_title: true
 sidebar_label: Bean 生命周期解析
+sidebar_position: 1
 ---
 
 ## Spring Bean 生命周期完整解析
