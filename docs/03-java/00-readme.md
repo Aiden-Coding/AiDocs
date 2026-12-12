@@ -10,6 +10,14 @@ slug: /java/
 
 欢迎来到 Java 深度探索之旅。本体系旨在为追求极致性能、渴望洞察底层原理的工程师提供一套 **系统化、源码级** 的知识图谱。
 
+## 学习路线与版本约定
+
+截至 **2026 年 12 月**，从语言基础到服务部署的连续练习统一采用 **JDK 25、Spring Boot 4.2.x 和 Maven Wrapper**；需要练习 Spring Cloud 时，使用与 Boot 4.2 对齐的 **Spring Cloud 2026.0.x**。课程项目以 Spring Boot 4.2.0 为起始版本，Spring Boot 管理的依赖不单独覆盖版本；后续可在 4.2.x 范围内升级补丁版本。Maven 由 Wrapper 固定，最低版本遵循所用 Spring Boot 版本的系统要求。
+
+这条版本基线用于[Java 后端课程项目](01-basic/10-java-backend-course-project.md)，不代表所有源码专题使用同一版本。源码专题会保留其讨论对象对应的历史版本，例如 JDK 8、17、21 和 Spring Boot 2.x/3.x。阅读时以文章标题、代码注释和版本说明为准；分析旧版本源码时应使用对应版本的源码，不能把内部实现细节直接当作新版本保证。
+
+版本依据： [Java SE 25 长期支持版本](https://www.oracle.com/java/technologies/downloads/)、[Spring Boot 4.2 系统要求](https://docs.spring.io/spring-boot/system-requirements.html)、[Spring Cloud 版本兼容表](https://spring.io/projects/spring-cloud)。
+
 ---
 
 ## 工程师进阶路线图
@@ -49,6 +57,7 @@ mindmap
 
 - [Java 日常开发语言基础](01-basic/07-java-everyday-development.md)：类型与对象设计、异常和资源管理、字符串、日期时间、正则、集合与 Optional 的常用实践。
 - [Java 构建与测试实践](01-basic/08-java-build-and-testing.md)：Maven 项目结构、依赖管理、构建生命周期、JUnit/Mockito 测试分层与 CI 基础。
+- [Java 后端课程项目：从领域模型到部署](01-basic/10-java-backend-course-project.md)：用一个订单服务贯穿领域建模、构建测试、数据库、REST API、安全和容器部署。
 - [Java 后端数据库基础](05-persistence/06-database-fundamentals.md)：SQL、索引与执行计划、事务并发控制及 JDBC 资源管理基础。
 - [Java 服务端通用设计实践](04-spring/02-mvc/05-backend-service-practices.md)：API 契约、参数校验、错误响应、幂等重试、日志、缓存与消息队列边界。
 - [Java 服务部署与运行基础](03-jvm/09-java-deployment-operations.md)：Linux 运行排障、Docker 容器、健康检查、JVM 资源和发布回滚。
