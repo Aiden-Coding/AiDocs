@@ -160,6 +160,12 @@ const config: Config = {
         },
         {
           type: 'docSidebar',
+          sidebarId: 'vueSidebar',
+          position: 'left',
+          label: 'Vue',
+        },
+        {
+          type: 'docSidebar',
           sidebarId: 'webBasicsSidebar',
           position: 'left',
           label: 'Web 基础',
