@@ -33,6 +33,45 @@ sidebar_position: 4
 - **亲和性**：希望某些 Pod 部署在同一个拓扑域（如同一个 Node 甚至机架），减少网络延迟。
 - **反亲和性**：希望某些同类 Pod 分散部署在不同节点，以达到高可用、容灾的目的。
 
+## 拓扑分布约束
+
+`topologySpreadConstraints` 用于将一组 Pod 均匀分布到节点、可用区等拓扑域。与反亲和性相比，拓扑分布约束可以直接表达允许的最大分布偏差：
+
+```yaml
+topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: topology.kubernetes.io/zone
+    whenUnsatisfiable: DoNotSchedule
+    labelSelector:
+      matchLabels:
+        app: web
+```
+
+`DoNotSchedule` 是硬约束；若没有满足条件的拓扑域，Pod 会保持 Pending。多可用区部署时还应检查节点标签、可用区容量和副本数。
+
+## PriorityClass 与抢占
+
+PriorityClass 为 Pod 指定调度优先级。高优先级 Pod 无法调度时，调度器可能驱逐低优先级 Pod 以释放资源：
+
+```yaml
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: business-critical
+value: 100000
+globalDefault: false
+description: "优先保障关键业务工作负载"
+```
+
+Pod 使用该级别：
+
+```yaml
+spec:
+  priorityClassName: business-critical
+```
+
+抢占会影响被驱逐的工作负载，不等于资源扩容或高可用。使用前应配合 PDB、资源请求和容量预留；不要随意设置 `system-cluster-critical` 等系统保留优先级。
+
 ## 弹性伸缩 HPA
 
 ### 什么是 HPA

@@ -19,18 +19,23 @@ sidebar_position: 7
 
 Deployment 并不直接管理 Pod，而是管理 ReplicaSet。在滚动更新时，Deployment 会新建一个带有新版本 Image 的 ReplicaSet 叫 RS-new，原来的叫 RS-old，然后在增加 RS-new 的副本数的同时，逐渐减少 RS-old 的副本数，最终达到完全更新。在此过程中，旧版的 Pod 只会在新的 Pod 就绪后才会被终结，从而保障服务不中断。
 
+**修正说明**：上文“旧版 Pod 只会在新 Pod 就绪后才终结、从而保障服务不中断”的说法不适用于所有滚动更新参数。Deployment 依据 `maxSurge` 和 `maxUnavailable` 控制新旧 ReplicaSet 的扩缩；是否先缩减旧副本取决于可用副本数和发布进度。滚动更新不自动保证零中断，应用仍需正确配置 Readiness Probe 和优雅终止。
+
 ## 3. Kube-proxy 的几种工作模式有何区别
 
-- **UserSpace（已淘汰）**：请求经过内核空间再进入用户空间的 kube-proxy 进行转发，性能损耗大。
-- **iptables（默认/常用模式）**：kube-proxy 监控 Service 和 Endpoints 变化，将负载均衡与地址转换规则写入 Linux iptables 中。由于 iptables 规则是顺序匹配，当服务量极大时会有性能瓶颈。
-- **IPVS（高性能模式）**：同样也是利用宿主机的网络特性，但底层数据结构为哈希表，相比 iptables 查询极快，支持更多的调度算法，非常适合大型 K8s 集群。
+- **iptables**：kube-proxy 将 Service 和 EndpointSlice 状态同步为 Linux netfilter 规则。规则更新和转发成本受集群规模、规则后端与内核实现影响，不宜简单归纳为固定性能瓶颈。
+- **IPVS**：使用 Linux IPVS 配置 Service 转发，同时仍依赖相关 netfilter 规则。它曾作为大型集群的替代模式，但不能仅凭查找数据结构推断端到端性能更优。
+- **nftables**：较新的 Linux 代理模式，使用 nftables 同步 Service 规则；支持情况和默认模式取决于 Kubernetes 版本及发行版配置。
+- **Userspace**：旧代理模式，已不属于现代 Kubernetes Linux 集群的可选模式。
+
+Linux 节点常见模式为 `iptables`、`ipvs` 和 `nftables`；Windows 节点使用 `kernelspace`。模式默认值会随 Kubernetes 版本变化，升级前应检查 kube-proxy 配置和[官方代理模式文档](https://kubernetes.io/docs/reference/networking/virtual-ips/)。
 
 ## 4. 什么是 StatefulSet 及其与 Deployment 的区别
 
 StatefulSet 主要用于管理有状态应用（如 MySQL集群、ZooKeeper 等），有三大特性：
 
 1. **稳定的网络标识**：Pod 名称不变，可以通过 Headless Service 为每个 Pod 分配固定域名。
-2. **稳定的本地存储**：每个 Pod 都可以有独立绑定的 PV。当 Pod 重启/重建时依然能绑定原来的 PV。
+2. **稳定的持久化存储**：每个 Pod 都可以通过 `volumeClaimTemplates` 申请独立 PVC。当 Pod 重建时仍可重新挂载对应的持久卷，具体能力取决于 StorageClass 和存储驱动。
 3. **有序的部署和扩展**：按编号顺序启动与停止，前面的就绪后才启动下一个。
 
 ## 5. 简述 LivenessProbe 和 ReadinessProbe

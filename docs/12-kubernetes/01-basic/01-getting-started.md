@@ -100,3 +100,58 @@ helm list
 # 卸载应用
 helm uninstall my-release
 ```
+
+## 声明式部署示例
+
+生产工作负载应使用 YAML 或 Helm 管理，并保存到版本控制：
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: demo
+  template:
+    metadata:
+      labels:
+        app: demo
+    spec:
+      containers:
+        - name: demo
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+```
+
+应用清单可以通过以下命令预览、应用和删除：
+
+```bash
+kubectl apply --dry-run=client -f deployment.yaml
+kubectl apply -f deployment.yaml
+kubectl get deploy demo -w
+kubectl rollout status deployment/demo
+kubectl delete -f deployment.yaml
+```
+
+## 常用排查入口
+
+遇到 Pod 异常时，优先按以下顺序收集信息：
+
+```bash
+kubectl get pod pod-name -o wide
+kubectl describe pod pod-name
+kubectl logs pod-name --all-containers
+kubectl get events --field-selector involvedObject.name=pod-name
+kubectl get endpoints,service pod-name
+```

@@ -41,3 +41,49 @@ Kubernetes 集群主要由**控制平面 (Control Plane)** 和 **数据平面 / 
 
 3. **容器运行时 (Container Runtime)**
    - 负责运行容器的软件。常见的包块 containerd、CRI-O 等（Docker shim 已经被弃用并移除）。
+
+## Pod 创建与调度链路
+
+```mermaid
+sequenceDiagram
+    participant U as 用户/kubectl
+    participant A as kube-apiserver
+    participant E as etcd
+    participant S as kube-scheduler
+    participant K as kubelet
+    participant R as 容器运行时
+
+    U->>A: 提交 Pod 或控制器资源
+    A->>E: 写入期望状态
+    S->>A: Watch 未调度 Pod
+    S->>S: 过滤节点并计算得分
+    S->>A: 写入 Pod 节点绑定
+    K->>A: Watch 已绑定 Pod
+    K->>R: 通过 CRI 创建容器
+    K->>A: 汇报容器与 Pod 状态
+```
+
+创建请求经过认证、授权和准入控制后才会持久化到 etcd。Scheduler 不负责启动容器，只负责选择节点并写回绑定关系。kubelet 负责拉取镜像、调用运行时、管理生命周期并持续汇报状态。
+
+## 控制器循环
+
+Deployment、ReplicaSet、StatefulSet 等控制器都遵循相同模型：
+
+1. 读取期望状态。
+2. 通过 API Watch 观察实际状态。
+3. 对比期望与实际。
+4. 创建、更新或删除资源。
+5. 循环等待下一次变化。
+
+这种不断对比和修正的机制称为声明式调度与状态调和。
+
+## 关键通信关系
+
+- 所有组件主要通过 kube-apiserver 读取或写入状态，不直接依赖其他组件的数据。
+- kubelet 与容器运行时通过 CRI 通信。
+- kube-proxy 或 CNI 实现 Service 和 Pod 网络。
+- 云平台控制器负责创建负载均衡器、磁盘等基础设施资源。
+
+## 高可用控制平面
+
+生产集群通常运行多实例 kube-apiserver、kube-scheduler 和 kube-controller-manager，并通过负载均衡器统一暴露 APIServer。etcd 建议使用奇数节点以保证多数派一致性。任意单个控制平面组件故障都不应影响既有工作负载，但新的变更和调度能力可能受影响。

@@ -37,3 +37,57 @@ PVC 是用户对存储的请求。Pod 像消耗 Node 节点资源一样消耗 PV
 ### StorageClass
 
 用于动态提供存储。当用户创建 PVC 并指定 StorageClass 时，K8s 会通过对应的存储插件（Provisioner）自动创建 PV，无需管理员人工介入。
+
+## Service 与 EndpointSlice
+
+Service 为一组具有相同标签的 Pod 提供稳定访问入口。Pod IP 会随着重建变化，但 Service 的 ClusterIP 或 DNS 名称保持稳定。
+
+- `selector` 控制 Service 管理哪些 Pod。
+- EndpointSlice 保存后端 Pod 地址。
+- kube-proxy 或 CNI 负责实现 Service 数据面。
+- Headless Service 不分配 ClusterIP，常用于 StatefulSet 的稳定 DNS。
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  selector:
+    app: web
+  ports:
+    - port: 80
+      targetPort: 8080
+```
+
+集群内部可通过 `web.default.svc.cluster.local` 访问该 Service。
+
+## Ingress 与 Gateway API
+
+Ingress 用于将 HTTP/HTTPS 流量路由到集群内 Service。Ingress 资源不直接处理流量，需要 Ingress Controller 实现。
+
+Gateway API 是新一代网关 API，可以将基础设施配置与应用路由拆分：
+
+- `GatewayClass`：描述控制器实现。
+- `Gateway`：描述监听器、端口和证书。
+- `HTTPRoute`、`TCPRoute` 等：描述流量路由规则。
+
+生产环境应根据团队分权和网络能力选择 Ingress 或 Gateway API。
+
+## PV 生命周期
+
+PVC 创建后会经历申请、绑定、使用和释放：
+
+1. PVC 声明容量和访问模式。
+2. 静态或动态 Provisioner 提供或绑定 PV。
+3. Pod 挂载 PVC。
+4. PVC 删除后，PV 根据 `persistentVolumeReclaimPolicy` 执行 `Retain` 或 `Delete`。`Recycle` 已弃用，不应作为新集群的回收方案。
+
+常见访问模式：
+
+- `ReadWriteOnce`：允许单个节点上的多个 Pod 读写。
+- `ReadOnlyMany`：允许多个节点只读。
+- `ReadWriteMany`：允许多个节点读写。
+- `ReadWriteOncePod`：限制为单个 Pod 读写（需存储驱动支持）。
+
+文件系统只读与存储访问模式是两类不同限制，不应混用。

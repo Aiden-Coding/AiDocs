@@ -10,11 +10,25 @@ sidebar_position: 0
 
 ## 目录导读
 
-1. **基础入门**：带你了解 K8s 的基本概念（Pod、Deployment、Service等）以及快速上手。
-2. **核心架构**：深入理解 K8s 的控制平面组件与工作节点组件，以及它们是如何协同工作的。
-3. **网络与存储**：剖析 K8s 的网络通信原理（CNI、Ingress）及持久化存储方案（PV/PVC/StorageClass）。
-4. **高级调度**：探索 Taint、Toleration、NodeAffinity、PodAffinity 等复杂场景下的集群调度策略。
-5. **安全与权限**：K8s 安全防线建设，包括 RBAC 鉴权、NetworkPolicy 及 SecurityContext 设置。
-6. **常见排障与最佳实践**：生产环境中的各种奇葩问题及排查思路，集群的高效运维指南。
-7. **eBPF 与 Cilium 网络内核**：[eBPF 技术与 Cilium 极速容器网络内核架构](02-advanced/04-ebpf-cilium-networking.md)：精剖 Linux 内核态 Sockmap 零复制、XDP 驱动层 $O(1)$ Hash 负载均衡和 Hubble 无侵入 7 层服务可观测性底座。
-8. **高频面试题**：整理 K8s 领域的高频核心面试题及参考答案，助你从容应对云原生岗位面试。
+1. **集群安装**：[Minikube 本地学习环境](01-basic/00-cluster-installation.md)和 [kubeadm 自管集群](01-basic/00-cluster-installation.md)安装流程。
+2. **应用部署**：[镜像准备、清单部署、Service 访问、滚动发布和回滚](01-basic/06-application-deployment.md)。
+3. **基础入门**：了解 K8s 基本概念、Pod、Deployment、Service 和常用 `kubectl` 命令。
+4. **核心架构**：理解控制平面、工作节点、调度链路、控制器和容器运行时。
+5. **配置与健康检查**：掌握 ConfigMap、Secret、环境变量、探针和优雅终止。
+6. **常用工作负载**：区分 Deployment、StatefulSet、DaemonSet、Job 和 CronJob。
+7. **网络与存储**：理解 CNI、Service、Ingress、Gateway API、PV/PVC 和 StorageClass；按[网络与存储实操排障](02-advanced/09-network-storage-runbooks.md)检查 DNS、Service、NetworkPolicy 和 CSI。
+8. **高级调度**：掌握 Taint、Toleration、亲和性、拓扑约束和资源扩缩。
+9. **资源与弹性**：理解 requests、limits、QoS、HPA、VPA、配额和中断预算。
+10. **安全与权限**：建设 RBAC、Pod Security、准入控制、网络隔离和密钥管理。
+11. **可观测性**：使用指标、日志、事件、审计和告警定位集群及应用问题。
+12. **部署交付**：掌握 Helm、Kustomize、GitOps 和滚动发布。
+13. **集群运维**：掌握升级、备份恢复、节点维护、证书和容量规划。
+14. **排障与最佳实践**：按应用、工作负载、网络、存储、节点和控制平面分层诊断。
+15. **eBPF 与 Cilium**：[eBPF 技术与 Cilium 网络内核架构](02-advanced/04-ebpf-cilium-networking.md)。
+16. **高频面试题**：查看 [Kubernetes 高频面试题](../14-interview/04-kubernetes/01-interview-k8s.md)。
+
+## 推荐学习路径
+
+- **入门**：集群安装 → 基础概念 → 核心架构 → 应用部署 → 配置与健康检查 → 常用工作负载。
+- **网络存储**：网络与存储 → 高级调度 → 安全与权限。
+- **生产运维**：资源与弹性 → 可观测性 → 部署交付 → 集群运维 → 排障。
