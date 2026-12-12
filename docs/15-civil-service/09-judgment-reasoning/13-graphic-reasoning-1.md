@@ -75,7 +75,7 @@ sidebar_label: 第 13 讲 图推定性定量
 3. ①②③，④⑤⑥
 4. ①④⑥，②③⑤
 
-![例题 1 题图](./assets/graphic-reasoning-1/fig-01-1.png)
+![例题 1 题图](./01-assets/13-graphic-reasoning-1/fig-01-1.png)
 
 **答案：1**
 
@@ -85,8 +85,8 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 2 题图](./assets/graphic-reasoning-1/fig-02-1.png)
-![例题 2 选项图](./assets/graphic-reasoning-1/fig-02-2.png)
+![例题 2 题图](./01-assets/13-graphic-reasoning-1/fig-02-1.png)
+![例题 2 选项图](./01-assets/13-graphic-reasoning-1/fig-02-2.png)
 
 **答案：4**
 
@@ -140,8 +140,8 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 3 题图](./assets/graphic-reasoning-1/fig-03-1.png)
-![例题 3 选项图](./assets/graphic-reasoning-1/fig-03-2.png)
+![例题 3 题图](./01-assets/13-graphic-reasoning-1/fig-03-1.png)
+![例题 3 选项图](./01-assets/13-graphic-reasoning-1/fig-03-2.png)
 
 **答案：1**
 
@@ -151,7 +151,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 4 题图](./assets/graphic-reasoning-1/fig-04-1.png)
+![例题 4 题图](./01-assets/13-graphic-reasoning-1/fig-04-1.png)
 
 **答案：3**
 
@@ -161,7 +161,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 5 题图](./assets/graphic-reasoning-1/fig-05-1.png)
+![例题 5 题图](./01-assets/13-graphic-reasoning-1/fig-05-1.png)
 
 **答案：4**
 
@@ -185,7 +185,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 6 题图](./assets/graphic-reasoning-1/fig-06-1.png)
+![例题 6 题图](./01-assets/13-graphic-reasoning-1/fig-06-1.png)
 
 **答案：2**
 
@@ -195,7 +195,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 7 题图](./assets/graphic-reasoning-1/fig-07-1.png)
+![例题 7 题图](./01-assets/13-graphic-reasoning-1/fig-07-1.png)
 
 **答案：2**
 
@@ -210,7 +210,7 @@ sidebar_label: 第 13 讲 图推定性定量
 3. ①③⑤，②④⑥
 4. ①④⑥，②③⑤
 
-![例题 8 题图](./assets/graphic-reasoning-1/fig-08-1.png)
+![例题 8 题图](./01-assets/13-graphic-reasoning-1/fig-08-1.png)
 
 **答案：3**
 
@@ -220,7 +220,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 9 题图](./assets/graphic-reasoning-1/fig-09-1.png)
+![例题 9 题图](./01-assets/13-graphic-reasoning-1/fig-09-1.png)
 
 **答案：1**
 
@@ -230,7 +230,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 10 题图](./assets/graphic-reasoning-1/fig-10-1.png)
+![例题 10 题图](./01-assets/13-graphic-reasoning-1/fig-10-1.png)
 
 **答案：4**
 
@@ -252,7 +252,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 11 题图](./assets/graphic-reasoning-1/fig-11-1.png)
+![例题 11 题图](./01-assets/13-graphic-reasoning-1/fig-11-1.png)
 
 **答案：1**
 
@@ -262,7 +262,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 12 题图](./assets/graphic-reasoning-1/fig-12-1.png)
+![例题 12 题图](./01-assets/13-graphic-reasoning-1/fig-12-1.png)
 
 **答案：2**
 
@@ -293,7 +293,7 @@ sidebar_label: 第 13 讲 图推定性定量
 3. ①③⑤，②④⑥
 4. ①②④，③⑤⑥
 
-![例题 13 题图](./assets/graphic-reasoning-1/fig-13-1.png)
+![例题 13 题图](./01-assets/13-graphic-reasoning-1/fig-13-1.png)
 
 **答案：1**
 
@@ -308,7 +308,7 @@ sidebar_label: 第 13 讲 图推定性定量
 3. ①②⑥，③④⑤
 4. ①③④，②⑤⑥
 
-![例题 14 题图](./assets/graphic-reasoning-1/fig-14-1.png)
+![例题 14 题图](./01-assets/13-graphic-reasoning-1/fig-14-1.png)
 
 **答案：3**
 
@@ -322,8 +322,8 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 15 题图](./assets/graphic-reasoning-1/fig-15-1.png)
-![例题 15 选项图](./assets/graphic-reasoning-1/fig-15-2.png)
+![例题 15 题图](./01-assets/13-graphic-reasoning-1/fig-15-1.png)
+![例题 15 选项图](./01-assets/13-graphic-reasoning-1/fig-15-2.png)
 
 **答案：1**
 
@@ -338,7 +338,7 @@ sidebar_label: 第 13 讲 图推定性定量
 3. ①②④，③⑤⑥
 4. ①②⑥，③④⑤
 
-![例题 16 题图](./assets/graphic-reasoning-1/fig-16-1.png)
+![例题 16 题图](./01-assets/13-graphic-reasoning-1/fig-16-1.png)
 
 **答案：2**
 
@@ -385,8 +385,8 @@ sidebar_label: 第 13 讲 图推定性定量
 3. ①②⑥，③④⑤
 4. ①④⑥，②③⑤
 
-![例题 17 题图](./assets/graphic-reasoning-1/fig-17-1.png)
-![例题 17 题图续](./assets/graphic-reasoning-1/fig-17-2.png)
+![例题 17 题图](./01-assets/13-graphic-reasoning-1/fig-17-1.png)
+![例题 17 题图续](./01-assets/13-graphic-reasoning-1/fig-17-2.png)
 
 **答案：1**
 
@@ -396,7 +396,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 18 题图](./assets/graphic-reasoning-1/fig-18-1.png)
+![例题 18 题图](./01-assets/13-graphic-reasoning-1/fig-18-1.png)
 
 **答案：4**
 
@@ -406,7 +406,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 19 题图](./assets/graphic-reasoning-1/fig-19-1.png)
+![例题 19 题图](./01-assets/13-graphic-reasoning-1/fig-19-1.png)
 
 **答案：2**
 
@@ -416,7 +416,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 20 题图](./assets/graphic-reasoning-1/fig-20-1.png)
+![例题 20 题图](./01-assets/13-graphic-reasoning-1/fig-20-1.png)
 
 **答案：3**
 
@@ -426,7 +426,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 21 题图](./assets/graphic-reasoning-1/fig-21-1.png)
+![例题 21 题图](./01-assets/13-graphic-reasoning-1/fig-21-1.png)
 
 **答案：1**
 
@@ -469,7 +469,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 22 题图](./assets/graphic-reasoning-1/fig-22-1.png)
+![例题 22 题图](./01-assets/13-graphic-reasoning-1/fig-22-1.png)
 
 **答案：3**
 
@@ -479,7 +479,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 23 题图](./assets/graphic-reasoning-1/fig-23-1.png)
+![例题 23 题图](./01-assets/13-graphic-reasoning-1/fig-23-1.png)
 
 **答案：3**
 
@@ -489,7 +489,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 24 题图](./assets/graphic-reasoning-1/fig-24-1.png)
+![例题 24 题图](./01-assets/13-graphic-reasoning-1/fig-24-1.png)
 
 **答案：3**
 
@@ -499,7 +499,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 25 题图](./assets/graphic-reasoning-1/fig-25-1.png)
+![例题 25 题图](./01-assets/13-graphic-reasoning-1/fig-25-1.png)
 
 **答案：3**
 
@@ -509,7 +509,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 26 题图](./assets/graphic-reasoning-1/fig-26-1.png)
+![例题 26 题图](./01-assets/13-graphic-reasoning-1/fig-26-1.png)
 
 **答案：3**
 
@@ -519,7 +519,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 27 题图](./assets/graphic-reasoning-1/fig-27-1.png)
+![例题 27 题图](./01-assets/13-graphic-reasoning-1/fig-27-1.png)
 
 **答案：4**
 
@@ -529,7 +529,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 28 题图](./assets/graphic-reasoning-1/fig-28-1.png)
+![例题 28 题图](./01-assets/13-graphic-reasoning-1/fig-28-1.png)
 
 **答案：4**
 
@@ -552,7 +552,7 @@ sidebar_label: 第 13 讲 图推定性定量
 3. ①③⑤，②④⑥
 4. ①④⑤，②③⑥
 
-![例题 29 题图](./assets/graphic-reasoning-1/fig-29-1.png)
+![例题 29 题图](./01-assets/13-graphic-reasoning-1/fig-29-1.png)
 
 **答案：4**
 
@@ -578,7 +578,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 30 题图](./assets/graphic-reasoning-1/fig-30-1.png)
+![例题 30 题图](./01-assets/13-graphic-reasoning-1/fig-30-1.png)
 
 **答案：3**
 
@@ -588,8 +588,8 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 31 题图](./assets/graphic-reasoning-1/fig-31-1.png)
-![例题 31 选项图](./assets/graphic-reasoning-1/fig-31-2.png)
+![例题 31 题图](./01-assets/13-graphic-reasoning-1/fig-31-1.png)
+![例题 31 选项图](./01-assets/13-graphic-reasoning-1/fig-31-2.png)
 
 **答案：1**
 
@@ -599,7 +599,7 @@ sidebar_label: 第 13 讲 图推定性定量
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 32 题图](./assets/graphic-reasoning-1/fig-32-1.png)
+![例题 32 题图](./01-assets/13-graphic-reasoning-1/fig-32-1.png)
 
 **答案：4**
 
@@ -614,7 +614,7 @@ sidebar_label: 第 13 讲 图推定性定量
 3. ①③⑤，②④⑥
 4. ①④⑥，②③⑤
 
-![例题 33 题图](./assets/graphic-reasoning-1/fig-33-1.png)
+![例题 33 题图](./01-assets/13-graphic-reasoning-1/fig-33-1.png)
 
 **答案：2**
 

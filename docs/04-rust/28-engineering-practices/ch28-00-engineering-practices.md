@@ -13,4 +13,4 @@ sidebar_position: 0
 2. [CI、MSRV 与依赖安全](ch28-02-ci-msrv-and-dependency-security.md)：自动验证、最低 Rust 版本及依赖审查。
 3. [FFI 安全边界](ch28-03-ffi-safety.md)：将外部 ABI 的不安全约束收敛到小型安全封装。
 
-这些内容衔接 [Cargo 与 Crates.io](../14-cargo-crates/ch14-00-more-about-cargo.md)、[不安全 Rust](../19-advanced-features/ch19-01-unsafe-rust.md) 和[实用开发工具](../appendix/appendix-04-useful-development-tools.md)。
+这些内容衔接 [Cargo 与 Crates.io](../14-cargo-crates/ch14-00-more-about-cargo.md)、[不安全 Rust](../19-advanced-features/ch19-01-unsafe-rust.md) 和[实用开发工具](../29-appendix/appendix-04-useful-development-tools.md)。

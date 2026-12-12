@@ -50,14 +50,14 @@ graph TD
 
 ## 📂 核心技术专栏导航
 
-### ☕ [Java Core 深度探索](03-java/0-readme.md)
+### ☕ [Java Core 深度探索](03-java/00-readme.md)
 
 从基础容器到 Linux 底层网络，全面打通 Java 专家的技术栈。
-- **第一阶段 (基础与并发)**：[Java 集合框架底层源码](03-java/basic/0-collection-framework.md) | [AQS 机制与显式锁](03-java/concurrent/1-aqs-locks.md) | [线程池 ThreadPoolExecutor 全解](03-java/concurrent/4-threadpool.md)
-- **第二阶段 (JVM 与调优)**：[内存模型与垃圾回收 (GC)](03-java/jvm/0-memory-gc.md) | [类加载体系与字节码强化](03-java/jvm/1-classloader-bytecode.md) | [JIT 之逃逸分析](03-java/jvm/2-escape-analysis.md)
-- **第三阶段 (框架生态)**：[Spring Bean 生命周期与三级缓存](03-java/spring/core/0-bean-lifecycle.md) | [Spring Boot 扩展机制与 SPI](03-java/spring/boot/12-springboot-extension.md) | [MyBatis 持久层原理与 SQL 调优](03-java/persistence/0-mybatis-hikaricp.md)
-- **第四阶段 (高性能与实战)**：[Netty 高性能网络编程](03-java/network/1-netty-io.md) | [Arthas 实战与 FGC 救火排查](03-java/jvm/3-tuning-tools.md) | [Java 核心面试真题专题](03-java/0-readme.md)
-- **🚀 2026 特别策划**：**[2026 Java 后端核心考点突击指南](14-interview/java/0-intro.md)** (全新 70 题大航海，直击 Java 21/25、Spring Boot 4.0、虚拟线程及 AI 结合工程)
+- **第一阶段 (基础与并发)**：[Java 集合框架底层源码](03-java/01-basic/01-collection-framework.md) | [AQS 机制与显式锁](03-java/02-concurrent/02-aqs-locks.md) | [线程池 ThreadPoolExecutor 全解](03-java/02-concurrent/05-threadpool.md)
+- **第二阶段 (JVM 与调优)**：[内存模型与垃圾回收 (GC)](03-java/03-jvm/01-memory-gc.md) | [类加载体系与字节码强化](03-java/03-jvm/02-classloader-bytecode.md) | [JIT 之逃逸分析](03-java/03-jvm/03-escape-analysis.md)
+- **第三阶段 (框架生态)**：[Spring Bean 生命周期与三级缓存](03-java/04-spring/01-core/01-bean-lifecycle.md) | [Spring Boot 扩展机制与 SPI](03-java/04-spring/03-boot/03-springboot-extension.md) | [MyBatis 持久层原理与 SQL 调优](03-java/05-persistence/01-mybatis-hikaricp.md)
+- **第四阶段 (高性能与实战)**：[Netty 高性能网络编程](03-java/06-network/02-netty-io.md) | [Arthas 实战与 FGC 救火排查](03-java/03-jvm/04-tuning-tools.md) | [Java 核心面试真题专题](03-java/00-readme.md)
+- **🚀 2026 特别策划**：**[2026 Java 后端核心考点突击指南](14-interview/01-java/00-intro.md)** (全新 70 题大航海，直击 Java 21/25、Spring Boot 4.0、虚拟线程及 AI 结合工程)
 
 ---
 
@@ -65,25 +65,25 @@ graph TD
 
 在海量高吞吐系统中，数据存储与一致性是系统最脆弱也是最核心的地方。
 - **MySQL 关系型数据库**：
-  - [InnoDB 索引物理结构与 B+ 树路由](09-database/mysql/0-core/2-index-engine.md)
-  - [InnoDB MVCC 多版本链与 Read View 隔离算法](09-database/mysql/0-core/4-mvcc-locks.md)
-  - [物理回滚日志 (Undo) 与主从复制机制](09-database/mysql/0-core/5-logs-replication.md)
-  - [MySQL 慢查询调优与高性能开发规约](09-database/mysql/1-tuning/7-optimization.md)
+  - [InnoDB 索引物理结构与 B+ 树路由](09-database/01-mysql/01-core/02-index-engine.md)
+  - [InnoDB MVCC 多版本链与 Read View 隔离算法](09-database/01-mysql/01-core/04-mvcc-locks.md)
+  - [物理回滚日志 (Undo) 与主从复制机制](09-database/01-mysql/01-core/05-logs-replication.md)
+  - [MySQL 慢查询调优与高性能开发规约](09-database/01-mysql/02-tuning/02-optimization.md)
 - **Redis 高性能缓存**：
-  - [自研多路复用 I/O 线程模型与核心数据结构](10-cache/redis/1-datastructures-io.md)
-  - [Redis 哨兵与 Cluster 集群高可用构筑](10-cache/redis/3-highavailability.md)
-  - [缓存与 MySQL 数据双写强一致性方案](10-cache/redis/2-consistency-eviction.md)
-  - [击穿、穿透、雪崩工业级防御 (Redisson DCL / 布隆过滤器)](14-interview/cache/6-interview-redis.md)
+  - [自研多路复用 I/O 线程模型与核心数据结构](10-cache/01-redis/01-datastructures-io.md)
+  - [Redis 哨兵与 Cluster 集群高可用构筑](10-cache/01-redis/04-highavailability.md)
+  - [缓存与 MySQL 数据双写强一致性方案](10-cache/01-redis/02-consistency-eviction.md)
+  - [击穿、穿透、雪崩工业级防御 (Redisson DCL / 布隆过滤器)](14-interview/03-cache/01-interview-redis.md)
 
 ---
 
-### 🌐 [分布式系统核心底盘](11-distributed/system/1-lock-zookeeper.md)
+### 🌐 [分布式系统核心底盘](11-distributed/01-system/01-lock-zookeeper.md)
 
 探究跨物理机器如何保持协同、数据一致及网络容错。
-- **一致性协议**：[Paxos 与 Raft 强一致性共识算法](11-distributed/system/2-consensus.md)
-- **分布式锁**：[基于 ZooKeeper / Curator 临时顺序节点的排他锁实现](11-distributed/system/1-lock-zookeeper.md)
-- **分布式事务**：[2PC, 3PC 及 TCC 补偿事务模型底层设计](11-distributed/system/3-transactions.md)
-- **消息队列**：[高吞吐 RocketMQ / Kafka 零拷贝与 ACK 可靠性模型](11-distributed/system/4-message-queue.md)
+- **一致性协议**：[Paxos 与 Raft 强一致性共识算法](11-distributed/01-system/02-consensus.md)
+- **分布式锁**：[基于 ZooKeeper / Curator 临时顺序节点的排他锁实现](11-distributed/01-system/01-lock-zookeeper.md)
+- **分布式事务**：[2PC, 3PC 及 TCC 补偿事务模型底层设计](11-distributed/01-system/03-transactions.md)
+- **消息队列**：[高吞吐 RocketMQ / Kafka 零拷贝与 ACK 可靠性模型](11-distributed/01-system/04-message-queue.md)
 
 ---
 
@@ -96,12 +96,12 @@ graph TD
 
 ---
 
-### 🔧 [硬件工程师成长路线](13-hardware/0-readme.md)
+### 🔧 [硬件工程师成长路线](13-hardware/00-readme.md)
 
 从零基础到高级工程师，打通电子电路、器件选型、功率设计、PCB 布局和可靠性工程的完整学习路径。
-- **基础阶段**：[电路基础入门](13-hardware/basic/01-electronics-foundations.md) | [无源器件与数字基础](13-hardware/basic/02-passive-components-and-digital-foundations.md)
-- **进阶阶段**：[半导体器件与电源设计](13-hardware/advanced/03-semiconductor-and-power-design.md) | [模拟信号链与 ADC/DAC](13-hardware/advanced/04-analog-signal-chain-and-adc-dac.md)
-- **高级阶段**：[原理图与 PCB 布局](13-hardware/advanced/05-schematic-and-pcb-layout.md) | [EMC/ESD/可靠性与量产](13-hardware/advanced/06-emc-esd-reliability-and-production.md)
+- **基础阶段**：[电路基础入门](13-hardware/01-basic/01-electronics-foundations.md) | [无源器件与数字基础](13-hardware/01-basic/02-passive-components-and-digital-foundations.md)
+- **进阶阶段**：[半导体器件与电源设计](13-hardware/02-advanced/01-semiconductor-and-power-design.md) | [模拟信号链与 ADC/DAC](13-hardware/02-advanced/02-analog-signal-chain-and-adc-dac.md)
+- **高级阶段**：[原理图与 PCB 布局](13-hardware/02-advanced/03-schematic-and-pcb-layout.md) | [EMC/ESD/可靠性与量产](13-hardware/02-advanced/04-emc-esd-reliability-and-production.md)
 
 ---
 

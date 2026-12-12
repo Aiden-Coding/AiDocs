@@ -48,7 +48,7 @@ sidebar_label: 判断推理总结课
 
 一级辨析时，应注意题干和选项关系的方向、层级及范围是否一致。
 
-![类比推理一级、二级辨析关系图](./assets/judgment-reasoning-review/analogy-relations.jpg)
+![类比推理一级、二级辨析关系图](./01-assets/18-judgment-reasoning-review/analogy-relations.jpg)
 
 ### 1.2 二级辨析
 
@@ -87,7 +87,7 @@ sidebar_label: 判断推理总结课
 
 专业背景只用于理解定义，最终仍以题干给出的定义为准。
 
-![定义判断阅读与专业定义提示](./assets/judgment-reasoning-review/definition-judgment.jpg)
+![定义判断阅读与专业定义提示](./01-assets/18-judgment-reasoning-review/definition-judgment.jpg)
 
 ## 3. 图形推理整体框架
 
@@ -100,7 +100,7 @@ sidebar_label: 判断推理总结课
 | 分割图类 | 连续变化的对象及其分割、组合规律 |
 | 汉字类 | 字典检索、拼音、笔画数或第一笔、偏旁部首、结构 |
 
-![图形推理类别与六类提示](./assets/judgment-reasoning-review/graphic-clues.jpg)
+![图形推理类别与六类提示](./01-assets/18-judgment-reasoning-review/graphic-clues.jpg)
 
 ### 3.1 汉字与字母图形
 
@@ -179,7 +179,7 @@ sidebar_label: 判断推理总结课
 - 相同或相似元素。
 - 元素种类和数量。
 
-![图形推理定性分析与“点线面角素”清单](./assets/judgment-reasoning-review/qualitative-quantitative-analysis.png)
+![图形推理定性分析与“点线面角素”清单](./01-assets/18-judgment-reasoning-review/qualitative-quantitative-analysis.png)
 
 ## 7. 立体图形
 
@@ -217,7 +217,7 @@ sidebar_label: 判断推理总结课
 3. 观察剩余空位的形状和数量。
 4. 注意题干标记的点、颜色或方向，排除位置不符的选项。
 
-![立体展开、截面、视图和拼合方法总览](./assets/judgment-reasoning-review/solid-geometry-review.jpg)
+![立体展开、截面、视图和拼合方法总览](./01-assets/18-judgment-reasoning-review/solid-geometry-review.jpg)
 
 ## 8. 综合解题顺序
 

@@ -21,8 +21,8 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 11 题图](./assets/graphic-reasoning-3/ex-011-1.png)
-![例题 11 选项图](./assets/graphic-reasoning-3/ex-011-2.png)
+![例题 11 题图](./01-assets/15-graphic-reasoning-3/ex-011-1.png)
+![例题 11 选项图](./01-assets/15-graphic-reasoning-3/ex-011-2.png)
 
 **答案：4**
 
@@ -36,7 +36,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 12 题图](./assets/graphic-reasoning-3/ex-012-1.png)
+![例题 12 题图](./01-assets/15-graphic-reasoning-3/ex-012-1.png)
 
 **答案：3**
 
@@ -48,7 +48,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 13 题图](./assets/graphic-reasoning-3/ex-013-1.png)
+![例题 13 题图](./01-assets/15-graphic-reasoning-3/ex-013-1.png)
 
 **答案：1**
 
@@ -64,8 +64,8 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 14 题图](./assets/graphic-reasoning-3/ex-014-1.png)
-![例题 14 选项图](./assets/graphic-reasoning-3/ex-014-2.png)
+![例题 14 题图](./01-assets/15-graphic-reasoning-3/ex-014-1.png)
+![例题 14 选项图](./01-assets/15-graphic-reasoning-3/ex-014-2.png)
 
 **答案：2**
 
@@ -79,7 +79,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 15 题图](./assets/graphic-reasoning-3/ex-015-1.png)
+![例题 15 题图](./01-assets/15-graphic-reasoning-3/ex-015-1.png)
 
 **答案：4**
 
@@ -89,7 +89,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 16 题图](./assets/graphic-reasoning-3/ex-016-1.png)
+![例题 16 题图](./01-assets/15-graphic-reasoning-3/ex-016-1.png)
 
 **答案：3**
 
@@ -110,7 +110,7 @@ sidebar_label: 第 15 讲 图推专项类型
 3. ①②⑥，③④⑤
 4. ①④⑥，②③⑤
 
-![例题 17 题图](./assets/graphic-reasoning-3/ex-017-1.png)
+![例题 17 题图](./01-assets/15-graphic-reasoning-3/ex-017-1.png)
 
 **答案：3**
 
@@ -120,7 +120,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 选择与所给图形规律相同的选项。
 
-![例题 18 题图](./assets/graphic-reasoning-3/ex-018-1.png)
+![例题 18 题图](./01-assets/15-graphic-reasoning-3/ex-018-1.png)
 
 **答案：3**
 
@@ -143,8 +143,8 @@ sidebar_label: 第 15 讲 图推专项类型
 3. ①③⑤，②④⑥
 4. ①④⑤，②③⑥
 
-![例题 19 题图（一）](./assets/graphic-reasoning-3/ex-019-1.png)
-![例题 19 题图（二）](./assets/graphic-reasoning-3/ex-019-2.png)
+![例题 19 题图（一）](./01-assets/15-graphic-reasoning-3/ex-019-1.png)
+![例题 19 题图（二）](./01-assets/15-graphic-reasoning-3/ex-019-2.png)
 
 **答案：4**
 
@@ -161,8 +161,8 @@ sidebar_label: 第 15 讲 图推专项类型
 3. ①③⑥，②④⑤
 4. ①④⑥，②③⑤
 
-![例题 20 题图](./assets/graphic-reasoning-3/ex-020-1.png)
-![例题 20 选项图](./assets/graphic-reasoning-3/ex-020-2.png)
+![例题 20 题图](./01-assets/15-graphic-reasoning-3/ex-020-1.png)
+![例题 20 选项图](./01-assets/15-graphic-reasoning-3/ex-020-2.png)
 
 **答案：2**
 
@@ -176,7 +176,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 21 题图](./assets/graphic-reasoning-3/ex-021-1.png)
+![例题 21 题图](./01-assets/15-graphic-reasoning-3/ex-021-1.png)
 
 **答案：3**
 
@@ -190,7 +190,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 22 题图](./assets/graphic-reasoning-3/ex-022-1.png)
+![例题 22 题图](./01-assets/15-graphic-reasoning-3/ex-022-1.png)
 
 **答案：3**
 
@@ -207,8 +207,8 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 23 题图](./assets/graphic-reasoning-3/ex-023-2.png)
-![例题 23 选项图](./assets/graphic-reasoning-3/ex-023-1.png)
+![例题 23 题图](./01-assets/15-graphic-reasoning-3/ex-023-2.png)
+![例题 23 选项图](./01-assets/15-graphic-reasoning-3/ex-023-1.png)
 
 **答案：1**
 
@@ -218,8 +218,8 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 24 题图](./assets/graphic-reasoning-3/ex-024-1.png)
-![例题 24 选项图](./assets/graphic-reasoning-3/ex-024-2.png)
+![例题 24 题图](./01-assets/15-graphic-reasoning-3/ex-024-1.png)
+![例题 24 选项图](./01-assets/15-graphic-reasoning-3/ex-024-2.png)
 
 **答案：3**
 
@@ -233,7 +233,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 25 题图](./assets/graphic-reasoning-3/ex-025-1.png)
+![例题 25 题图](./01-assets/15-graphic-reasoning-3/ex-025-1.png)
 
 **答案：2**
 
@@ -247,7 +247,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 26 题图](./assets/graphic-reasoning-3/ex-026-1.png)
+![例题 26 题图](./01-assets/15-graphic-reasoning-3/ex-026-1.png)
 
 **答案：4**
 
@@ -261,7 +261,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 27 题图](./assets/graphic-reasoning-3/ex-027-1.png)
+![例题 27 题图](./01-assets/15-graphic-reasoning-3/ex-027-1.png)
 
 **答案：1**
 
@@ -276,7 +276,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 28 题图](./assets/graphic-reasoning-3/ex-028-1.png)
+![例题 28 题图](./01-assets/15-graphic-reasoning-3/ex-028-1.png)
 
 **答案：3**
 
@@ -303,8 +303,8 @@ sidebar_label: 第 15 讲 图推专项类型
 3. ①③⑥，②④⑤
 4. ①③⑤，②④⑥
 
-![例题 29 题图（一）](./assets/graphic-reasoning-3/ex-029-1.png)
-![例题 29 题图（二）](./assets/graphic-reasoning-3/ex-029-2.png)
+![例题 29 题图（一）](./01-assets/15-graphic-reasoning-3/ex-029-1.png)
+![例题 29 题图（二）](./01-assets/15-graphic-reasoning-3/ex-029-2.png)
 
 **答案：3**
 
@@ -314,7 +314,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 30 题图](./assets/graphic-reasoning-3/ex-030-1.png)
+![例题 30 题图](./01-assets/15-graphic-reasoning-3/ex-030-1.png)
 
 **答案：3**
 
@@ -328,7 +328,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 31 题图](./assets/graphic-reasoning-3/ex-031-1.png)
+![例题 31 题图](./01-assets/15-graphic-reasoning-3/ex-031-1.png)
 
 **答案：3**
 
@@ -349,7 +349,7 @@ sidebar_label: 第 15 讲 图推专项类型
 3. ①③⑤，②④⑥
 4. ①④⑥，②③⑤
 
-![例题 32 题图](./assets/graphic-reasoning-3/ex-032-1.png)
+![例题 32 题图](./01-assets/15-graphic-reasoning-3/ex-032-1.png)
 
 **答案：2**
 
@@ -366,7 +366,7 @@ sidebar_label: 第 15 讲 图推专项类型
 3. ①②④，③⑤⑥
 4. ①③⑤，②④⑥
 
-![例题 33 题图](./assets/graphic-reasoning-3/ex-033-1.png)
+![例题 33 题图](./01-assets/15-graphic-reasoning-3/ex-033-1.png)
 
 **答案：4**
 
@@ -380,7 +380,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 34 题图](./assets/graphic-reasoning-3/ex-034-1.png)
+![例题 34 题图](./01-assets/15-graphic-reasoning-3/ex-034-1.png)
 
 **答案：3**
 
@@ -390,7 +390,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 35 题图](./assets/graphic-reasoning-3/ex-035-1.png)
+![例题 35 题图](./01-assets/15-graphic-reasoning-3/ex-035-1.png)
 
 **答案：4**
 
@@ -400,7 +400,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 36 题图](./assets/graphic-reasoning-3/ex-036-1.png)
+![例题 36 题图](./01-assets/15-graphic-reasoning-3/ex-036-1.png)
 
 **答案：4**
 
@@ -421,8 +421,8 @@ sidebar_label: 第 15 讲 图推专项类型
 3. ①⑤⑥，②③④
 4. ①④⑥，②③⑤
 
-![例题 37 题图](./assets/graphic-reasoning-3/ex-037-1.png)
-![例题 37 选项图](./assets/graphic-reasoning-3/ex-037-2.png)
+![例题 37 题图](./01-assets/15-graphic-reasoning-3/ex-037-1.png)
+![例题 37 选项图](./01-assets/15-graphic-reasoning-3/ex-037-2.png)
 
 **答案：3**
 
@@ -439,7 +439,7 @@ sidebar_label: 第 15 讲 图推专项类型
 3. ①②③，④⑤⑥
 4. ①④⑤，②③⑥
 
-![例题 38 题图](./assets/graphic-reasoning-3/ex-038-1.png)
+![例题 38 题图](./01-assets/15-graphic-reasoning-3/ex-038-1.png)
 
 **答案：4**
 
@@ -460,7 +460,7 @@ sidebar_label: 第 15 讲 图推专项类型
 3. ①②⑥，③④⑤
 4. ①④⑥，②③⑤
 
-![例题 39 题图](./assets/graphic-reasoning-3/ex-039-1.png)
+![例题 39 题图](./01-assets/15-graphic-reasoning-3/ex-039-1.png)
 
 **答案：4**
 
@@ -470,7 +470,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 40 题图](./assets/graphic-reasoning-3/ex-040-1.png)
+![例题 40 题图](./01-assets/15-graphic-reasoning-3/ex-040-1.png)
 
 **答案：2**
 
@@ -484,7 +484,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 41 题图](./assets/graphic-reasoning-3/ex-041-1.png)
+![例题 41 题图](./01-assets/15-graphic-reasoning-3/ex-041-1.png)
 
 **答案：2**
 
@@ -494,7 +494,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 42 题图](./assets/graphic-reasoning-3/ex-042-1.png)
+![例题 42 题图](./01-assets/15-graphic-reasoning-3/ex-042-1.png)
 
 **答案：1**
 
@@ -506,7 +506,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 43 题图](./assets/graphic-reasoning-3/ex-043-1.png)
+![例题 43 题图](./01-assets/15-graphic-reasoning-3/ex-043-1.png)
 
 **答案：4**
 
@@ -516,7 +516,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 44 题图](./assets/graphic-reasoning-3/ex-044-1.png)
+![例题 44 题图](./01-assets/15-graphic-reasoning-3/ex-044-1.png)
 
 **答案：3**
 
@@ -526,8 +526,8 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 45 题图](./assets/graphic-reasoning-3/ex-045-1.png)
-![例题 45 选项图](./assets/graphic-reasoning-3/ex-045-2.png)
+![例题 45 题图](./01-assets/15-graphic-reasoning-3/ex-045-1.png)
+![例题 45 选项图](./01-assets/15-graphic-reasoning-3/ex-045-2.png)
 
 **答案：3**
 
@@ -555,7 +555,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 47 题图](./assets/graphic-reasoning-3/ex-047-1.png)
+![例题 47 题图](./01-assets/15-graphic-reasoning-3/ex-047-1.png)
 
 **答案：4**
 
@@ -583,7 +583,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 49 题图](./assets/graphic-reasoning-3/ex-049-1.png)
+![例题 49 题图](./01-assets/15-graphic-reasoning-3/ex-049-1.png)
 
 **答案：2**
 
@@ -602,8 +602,8 @@ sidebar_label: 第 15 讲 图推专项类型
 3. ①③⑥，②④⑤
 4. ①④⑤，②③⑥
 
-![例题 50 题图](./assets/graphic-reasoning-3/ex-050-1.png)
-![例题 50 选项图](./assets/graphic-reasoning-3/ex-050-2.png)
+![例题 50 题图](./01-assets/15-graphic-reasoning-3/ex-050-1.png)
+![例题 50 选项图](./01-assets/15-graphic-reasoning-3/ex-050-2.png)
 
 **答案：1**
 
@@ -613,7 +613,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 51 题图](./assets/graphic-reasoning-3/ex-051-1.png)
+![例题 51 题图](./01-assets/15-graphic-reasoning-3/ex-051-1.png)
 
 **答案：4**
 
@@ -623,7 +623,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 52 题图](./assets/graphic-reasoning-3/ex-052-1.png)
+![例题 52 题图](./01-assets/15-graphic-reasoning-3/ex-052-1.png)
 
 **答案：3**
 
@@ -635,7 +635,7 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 53 题图](./assets/graphic-reasoning-3/ex-053-1.png)
+![例题 53 题图](./01-assets/15-graphic-reasoning-3/ex-053-1.png)
 
 **答案：3**
 
@@ -645,8 +645,8 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 54 题图](./assets/graphic-reasoning-3/ex-054-1.png)
-![例题 54 选项图](./assets/graphic-reasoning-3/ex-054-2.png)
+![例题 54 题图](./01-assets/15-graphic-reasoning-3/ex-054-1.png)
+![例题 54 选项图](./01-assets/15-graphic-reasoning-3/ex-054-2.png)
 
 **答案：4**
 
@@ -656,8 +656,8 @@ sidebar_label: 第 15 讲 图推专项类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 55 题图](./assets/graphic-reasoning-3/ex-055-1.png)
-![例题 55 选项图](./assets/graphic-reasoning-3/ex-055-2.png)
+![例题 55 题图](./01-assets/15-graphic-reasoning-3/ex-055-1.png)
+![例题 55 选项图](./01-assets/15-graphic-reasoning-3/ex-055-2.png)
 
 **答案：3**
 

@@ -108,9 +108,9 @@ flowchart TD
 | 直角 | 垂线、直角三角形、矩形和电话卡等规则图形中的直角数 |
 | 数量加减 | 外部轮廓规整、元素种类较少或出现“十”字结构时，考察内外点线面数量的和差 |
 
-![平行、圆与一笔画的题型提示](./assets/judgment-reasoning-review-add-on/graphic-cues-1.jpg)
+![平行、圆与一笔画的题型提示](./01-assets/19-judgment-reasoning-review-add-on/graphic-cues-1.jpg)
 
-![连接、直角与数量加减的题型提示](./assets/judgment-reasoning-review-add-on/graphic-cues-2.jpg)
+![连接、直角与数量加减的题型提示](./01-assets/19-judgment-reasoning-review-add-on/graphic-cues-2.jpg)
 
 ### 2.6 立体图形
 
@@ -121,7 +121,7 @@ flowchart TD
 - 第 5、6 面若为中心对称图形，平移两格时方向不变；若不是中心对称图形，平移后需旋转 `180°`。
 - 四面体题可沿三角形顶点旋转，重点看两面公共边的顶点和底点。
 
-![六面体与四面体展开图的还原方法](./assets/judgment-reasoning-review-add-on/solid-unfolding.jpg)
+![六面体与四面体展开图的还原方法](./01-assets/19-judgment-reasoning-review-add-on/solid-unfolding.jpg)
 
 #### 截面图
 
@@ -133,7 +133,7 @@ flowchart TD
 | 圆柱 | 可截出圆形、椭圆形、椭圆的一部分和长方形；是否能截出正方形取决于圆柱的高与直径 |
 | 圆锥 | 可截出圆形、椭圆形、椭圆的一部分和等腰三角形；不能截出一般的非等腰三角形 |
 
-![常见立体截面及其切法](./assets/judgment-reasoning-review-add-on/solid-sections.jpg)
+![常见立体截面及其切法](./01-assets/19-judgment-reasoning-review-add-on/solid-sections.jpg)
 
 #### 视图与拼合
 
@@ -153,7 +153,7 @@ flowchart TD
 
 法律类定义要区分主体、行为、结果和责任；医学定义关注持续性等专业条件；经济、科学和教育类定义还要留意背景范围，以及论据或人物是否具备相应专业性、权威性。最终判断仍以题干给出的标准为准。
 
-![定义判断的整体阅读与专业定义提醒](./assets/judgment-reasoning-review-add-on/definition-review.jpg)
+![定义判断的整体阅读与专业定义提醒](./01-assets/19-judgment-reasoning-review-add-on/definition-review.jpg)
 
 ## 4. 类比推理
 
@@ -179,7 +179,7 @@ flowchart TD
 - 结构，如主谓、动宾、偏正和并列。
 - 色彩、程度及词语在句子中的作用。
 
-![类比推理语义、语法、范畴与对应关系](./assets/judgment-reasoning-review-add-on/analogy-review.jpg)
+![类比推理语义、语法、范畴与对应关系](./01-assets/19-judgment-reasoning-review-add-on/analogy-review.jpg)
 
 ## 5. 逻辑基础
 
@@ -201,7 +201,7 @@ flowchart TD
 
 在 `A→B` 中，A 是 B 的充分条件，B 是 A 的必要条件。
 
-![条件命题的形式与真假判断](./assets/judgment-reasoning-review-add-on/conditional-propositions.jpg)
+![条件命题的形式与真假判断](./01-assets/19-judgment-reasoning-review-add-on/conditional-propositions.jpg)
 
 ### 5.2 命题推理
 
@@ -217,7 +217,7 @@ flowchart TD
 - **归纳推理**：由个别事实概括一般规律。完全归纳在范围有限且穷尽无误时检查全部对象，结论由逐一考察保证；不完全归纳依据部分对象概括，结论具有或然性。
 - **类比推理**：根据两个对象在已知方面相似，推测其在其他方面也可能相似；结论仍需证据验证。
 
-![演绎、归纳与类比三种推理](./assets/judgment-reasoning-review-add-on/inference-types.jpg)
+![演绎、归纳与类比三种推理](./01-assets/19-judgment-reasoning-review-add-on/inference-types.jpg)
 
 ### 5.3 范畴与集合关系
 
@@ -235,7 +235,7 @@ flowchart TD
 - 课程题目按对象存在的约定使用“所有”推出“有些”；若题干未保证对象存在，先检查题目默认前提。
 - 集合题可将 B 与非 B 分成两侧，再放入已知集合，判断包含、交叉或分离。
 
-![直言命题与集合关系示意](./assets/judgment-reasoning-review-add-on/categorical-set-example.jpg)
+![直言命题与集合关系示意](./01-assets/19-judgment-reasoning-review-add-on/categorical-set-example.jpg)
 
 常见逻辑关系可按“或且、范畴、模态、矛盾”梳理：
 
@@ -244,11 +244,11 @@ flowchart TD
 - **模态**：区分“可能”与“必然”，不能把可能性当成必然性。
 - **矛盾**：识别 `A` 与 `非 A` 等互相否定的命题，二者必有一真一假。
 
-![或且、范畴、模态与矛盾关系](./assets/judgment-reasoning-review-add-on/logical-relations.jpg)
+![或且、范畴、模态与矛盾关系](./01-assets/19-judgment-reasoning-review-add-on/logical-relations.jpg)
 
 “要么 A，要么 B”表示恰有一个为真，因此否定其中一个即可推出另一个；“A、B 至多有一个”只表示二者不能同时为真，不能单凭否定其中一个推出另一个。
 
-![常见命题形式与选言关系](./assets/judgment-reasoning-review-add-on/proposition-forms.jpg)
+![常见命题形式与选言关系](./01-assets/19-judgment-reasoning-review-add-on/proposition-forms.jpg)
 
 ## 6. 逻辑推理题型
 
@@ -300,7 +300,7 @@ flowchart TD
 
 质疑论证时可分别检查论据、论证过程和结论：论据是否可靠且有代表性，论据能否推出结论，结论是否超出论据支持的范围或存在反例。
 
-![论证中的支持、必要条件与搭桥思路](./assets/judgment-reasoning-review-add-on/argument-support.jpg)
+![论证中的支持、必要条件与搭桥思路](./01-assets/19-judgment-reasoning-review-add-on/argument-support.jpg)
 
 ### 7.2 因果论证
 

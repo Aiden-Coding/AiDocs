@@ -339,4 +339,4 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 [vectors]: ../08-common-collections/ch08-01-vectors.md
 [unrecoverable-errors-with-panic]: ../09-error-handling/ch09-01-unrecoverable-errors-with-panic.md
 [wrapping]: ../std/num/struct.Wrapping
-[appendix_b]: ../appendix/appendix-02-operators.md
+[appendix_b]: ../29-appendix/appendix-02-operators.md

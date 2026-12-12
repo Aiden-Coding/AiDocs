@@ -21,7 +21,7 @@ sidebar_label: 第 17 讲 立体专项
 
 以下除哪项外，都是同一正方体纸盒的外表面展开图。
 
-![例题 11 题图](./assets/graphic-reasoning-5/ex-11-1.png)
+![例题 11 题图](./01-assets/17-graphic-reasoning-5/ex-11-1.png)
 
 **答案：4**
 
@@ -37,7 +37,7 @@ sidebar_label: 第 17 讲 立体专项
 
 以下除哪项外，都是同一正方体纸盒的外表面展开图。
 
-![例题 12 题图](./assets/graphic-reasoning-5/ex-12-1.png)
+![例题 12 题图](./01-assets/17-graphic-reasoning-5/ex-12-1.png)
 
 **答案：4**
 
@@ -64,7 +64,7 @@ sidebar_label: 第 17 讲 立体专项
 
 左边给定纸盒外表面，选择能由它折叠而成的选项。
 
-![例题 13 题图](./assets/graphic-reasoning-5/ex-13-1.png)
+![例题 13 题图](./01-assets/17-graphic-reasoning-5/ex-13-1.png)
 
 **答案：2**
 
@@ -78,7 +78,7 @@ sidebar_label: 第 17 讲 立体专项
 
 左边给定纸盒外表面展开图，选择能由它折叠而成的选项。
 
-![例题 14 题图](./assets/graphic-reasoning-5/ex-14-1.png)
+![例题 14 题图](./01-assets/17-graphic-reasoning-5/ex-14-1.png)
 
 **答案：3**
 
@@ -91,7 +91,7 @@ sidebar_label: 第 17 讲 立体专项
 
 左图为给定四面体外表面展开图，选择能由它折叠而成的选项。
 
-![例题 15 题图](./assets/graphic-reasoning-5/ex-15-1.png)
+![例题 15 题图](./01-assets/17-graphic-reasoning-5/ex-15-1.png)
 
 **答案：2**
 
@@ -140,7 +140,7 @@ sidebar_label: 第 17 讲 立体专项
 
 左图为边长为 L 的立体图形，选择不可能是该立体图形截面的选项。
 
-![例题 16 题图](./assets/graphic-reasoning-5/ex-16-1.png)
+![例题 16 题图](./01-assets/17-graphic-reasoning-5/ex-16-1.png)
 
 **答案：4**
 
@@ -153,7 +153,7 @@ sidebar_label: 第 17 讲 立体专项
 
 左图为给定多面体，选择不可能是该多面体截面的选项。
 
-![例题 17 题图](./assets/graphic-reasoning-5/ex-17-1.png)
+![例题 17 题图](./01-assets/17-graphic-reasoning-5/ex-17-1.png)
 
 **答案：4**
 
@@ -165,7 +165,7 @@ sidebar_label: 第 17 讲 立体专项
 
 左图为空心立体图形，选择可能是该立体图形截面的选项。
 
-![例题 18 题图](./assets/graphic-reasoning-5/ex-18-1.png)
+![例题 18 题图](./01-assets/17-graphic-reasoning-5/ex-18-1.png)
 
 **答案：2**
 
@@ -177,7 +177,7 @@ sidebar_label: 第 17 讲 立体专项
 
 大圆柱内的虚线部分为挖空部分，选择不可能是该立体图形截面的选项。
 
-![例题 19 题图](./assets/graphic-reasoning-5/ex-19-1.png)
+![例题 19 题图](./01-assets/17-graphic-reasoning-5/ex-19-1.png)
 
 **答案：1**
 
@@ -189,7 +189,7 @@ sidebar_label: 第 17 讲 立体专项
 
 三棱台中挖去一个圆柱，选择不可能是该立体图形截面的选项。
 
-![例题 20 题图](./assets/graphic-reasoning-5/ex-20-1.png)
+![例题 20 题图](./01-assets/17-graphic-reasoning-5/ex-20-1.png)
 
 **答案：2**
 
@@ -202,7 +202,7 @@ sidebar_label: 第 17 讲 立体专项
 
 正方体中间挖去一个圆柱，选择不可能是该立体图形截面的选项。
 
-![例题 21 题图](./assets/graphic-reasoning-5/ex-21-1.png)
+![例题 21 题图](./01-assets/17-graphic-reasoning-5/ex-21-1.png)
 
 **答案：2**
 
@@ -217,7 +217,7 @@ sidebar_label: 第 17 讲 立体专项
 
 15 个白色正方体和 5 个灰色正方体组成多面体，经过 A、B、C 三个顶点切开，选择正确截面。
 
-![例题 22 题图](./assets/graphic-reasoning-5/ex-22-1.png)
+![例题 22 题图](./01-assets/17-graphic-reasoning-5/ex-22-1.png)
 
 **答案：3**
 
@@ -227,7 +227,7 @@ sidebar_label: 第 17 讲 立体专项
 
 13 个白色正方体和 5 个灰色正方体组成多面体，用经过 A、B、C 三个顶点的平面切割，选择正确截面。
 
-![例题 23 题图](./assets/graphic-reasoning-5/ex-23-1.png)
+![例题 23 题图](./01-assets/17-graphic-reasoning-5/ex-23-1.png)
 
 **答案：2**
 
@@ -253,8 +253,8 @@ sidebar_label: 第 17 讲 立体专项
 
 上图为给定多面体，选择可能是该多面体视图的选项。
 
-![例题 24 题干图](./assets/graphic-reasoning-5/ex-24-1.png)
-![例题 24 选项图](./assets/graphic-reasoning-5/ex-24-2.png)
+![例题 24 题干图](./01-assets/17-graphic-reasoning-5/ex-24-1.png)
+![例题 24 选项图](./01-assets/17-graphic-reasoning-5/ex-24-2.png)
 
 **答案：2**
 
@@ -267,7 +267,7 @@ sidebar_label: 第 17 讲 立体专项
 
 选择不可能是所给立体图形视图的选项。
 
-![例题 25 题图](./assets/graphic-reasoning-5/ex-25-1.png)
+![例题 25 题图](./01-assets/17-graphic-reasoning-5/ex-25-1.png)
 
 **答案：1**
 
@@ -280,7 +280,7 @@ sidebar_label: 第 17 讲 立体专项
 
 从所给选项中选择最合适的一项填入问号处。
 
-![例题 26 题图](./assets/graphic-reasoning-5/ex-26-1.png)
+![例题 26 题图](./01-assets/17-graphic-reasoning-5/ex-26-1.png)
 
 **答案：1**
 
@@ -294,7 +294,7 @@ sidebar_label: 第 17 讲 立体专项
 
 3 个灰色正方体和 15 个白色正方体组成多面体，可切割为 ①、②、③ 三个小多面体，选择③对应的多面体。
 
-![例题 27 题图](./assets/graphic-reasoning-5/ex-27-1.png)
+![例题 27 题图](./01-assets/17-graphic-reasoning-5/ex-27-1.png)
 
 **答案：1**
 
@@ -308,8 +308,8 @@ sidebar_label: 第 17 讲 立体专项
 
 左边立体图形由 ①、②、③组成，选择能填入问号处的选项。
 
-![例题 28 题干图](./assets/graphic-reasoning-5/ex-28-1.png)
-![例题 28 选项图](./assets/graphic-reasoning-5/ex-28-2.png)
+![例题 28 题干图](./01-assets/17-graphic-reasoning-5/ex-28-1.png)
+![例题 28 选项图](./01-assets/17-graphic-reasoning-5/ex-28-2.png)
 
 **答案：1**
 
@@ -321,7 +321,7 @@ sidebar_label: 第 17 讲 立体专项
 
 同样大小的正方体堆叠成多面体，给出正视图和后视图，选择能填入问号处的选项。
 
-![例题 29 题图](./assets/graphic-reasoning-5/ex-29-1.png)
+![例题 29 题图](./01-assets/17-graphic-reasoning-5/ex-29-1.png)
 
 **答案：3**
 
@@ -337,7 +337,7 @@ sidebar_label: 第 17 讲 立体专项
 
 15 个白色和 3 个灰色正方体组成多面体，可由 ①、②、③ 三个多面体组合而成，选择能填入问号处的选项。
 
-![例题 30 题图](./assets/graphic-reasoning-5/ex-30-1.png)
+![例题 30 题图](./01-assets/17-graphic-reasoning-5/ex-30-1.png)
 
 **答案：1**
 
@@ -353,7 +353,7 @@ sidebar_label: 第 17 讲 立体专项
 
 15 个白色和 3 个灰色正方体组成多面体，可由 ①、②、③ 三个多面体组合而成，选择能填入问号处的选项。
 
-![例题 31 题图](./assets/graphic-reasoning-5/ex-31-1.png)
+![例题 31 题图](./01-assets/17-graphic-reasoning-5/ex-31-1.png)
 
 **答案：1**
 

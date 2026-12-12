@@ -19,7 +19,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 34：2017 河南
 
-![例题 34 题图](./assets/graphic-reasoning-2/ex-034-1.png)
+![例题 34 题图](./01-assets/14-graphic-reasoning-2/ex-034-1.png)
 
 **答案：3**
 
@@ -27,7 +27,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 35：2020 山东
 
-![例题 35 题图](./assets/graphic-reasoning-2/ex-035-1.png)
+![例题 35 题图](./01-assets/14-graphic-reasoning-2/ex-035-1.png)
 
 **答案：4**
 
@@ -42,7 +42,7 @@ sidebar_label: 第 14 讲 图推常见类型
 3. ①④⑥，②③⑤
 4. ①③⑥，②④⑤
 
-![例题 36 题图](./assets/graphic-reasoning-2/ex-036-1.png)
+![例题 36 题图](./01-assets/14-graphic-reasoning-2/ex-036-1.png)
 
 **答案：2**
 
@@ -50,8 +50,8 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 37：2018 广州
 
-![例题 37 题图](./assets/graphic-reasoning-2/ex-037-1.png)
-![例题 37 选项图](./assets/graphic-reasoning-2/ex-037-2.png)
+![例题 37 题图](./01-assets/14-graphic-reasoning-2/ex-037-1.png)
+![例题 37 选项图](./01-assets/14-graphic-reasoning-2/ex-037-2.png)
 
 **答案：1**
 
@@ -63,7 +63,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 38：2020 上海事业单位
 
-![例题 38 题图](./assets/graphic-reasoning-2/ex-038-1.png)
+![例题 38 题图](./01-assets/14-graphic-reasoning-2/ex-038-1.png)
 
 **答案：1**
 
@@ -71,7 +71,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 39：2021 河南事业单位
 
-![例题 39 题图](./assets/graphic-reasoning-2/ex-039-1.png)
+![例题 39 题图](./01-assets/14-graphic-reasoning-2/ex-039-1.png)
 
 **答案：3**
 
@@ -86,7 +86,7 @@ sidebar_label: 第 14 讲 图推常见类型
 3. ①④⑤，②③⑥
 4. ①⑤⑥，②③④
 
-![例题 40 题图](./assets/graphic-reasoning-2/ex-040-1.png)
+![例题 40 题图](./01-assets/14-graphic-reasoning-2/ex-040-1.png)
 
 **答案：3**
 
@@ -94,7 +94,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 41：2022 江苏事业单位
 
-![例题 41 题图](./assets/graphic-reasoning-2/ex-041-1.png)
+![例题 41 题图](./01-assets/14-graphic-reasoning-2/ex-041-1.png)
 
 **答案：1**
 
@@ -102,7 +102,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 42：2022 辽宁事业单位
 
-![例题 42 题图](./assets/graphic-reasoning-2/ex-042-1.png)
+![例题 42 题图](./01-assets/14-graphic-reasoning-2/ex-042-1.png)
 
 **答案：3**
 
@@ -110,8 +110,8 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 43：2021 新疆
 
-![例题 43 题图](./assets/graphic-reasoning-2/ex-043-1.png)
-![例题 43 选项图](./assets/graphic-reasoning-2/ex-043-2.png)
+![例题 43 题图](./01-assets/14-graphic-reasoning-2/ex-043-1.png)
+![例题 43 选项图](./01-assets/14-graphic-reasoning-2/ex-043-2.png)
 
 **答案：1**
 
@@ -125,7 +125,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 44：2019 湖北事业单位
 
-![例题 44 题图](./assets/graphic-reasoning-2/ex-044-1.png)
+![例题 44 题图](./01-assets/14-graphic-reasoning-2/ex-044-1.png)
 
 **答案：3**
 
@@ -140,7 +140,7 @@ sidebar_label: 第 14 讲 图推常见类型
 3. ①⑤⑥，②③④
 4. ①③④，②⑤⑥
 
-![例题 45 题图](./assets/graphic-reasoning-2/ex-045-1.png)
+![例题 45 题图](./01-assets/14-graphic-reasoning-2/ex-045-1.png)
 
 **答案：2**
 
@@ -159,7 +159,7 @@ sidebar_label: 第 14 讲 图推常见类型
 3. ①⑤⑥，②③④
 4. ①③⑤，②④⑥
 
-![例题 46 题图](./assets/graphic-reasoning-2/ex-046-1.png)
+![例题 46 题图](./01-assets/14-graphic-reasoning-2/ex-046-1.png)
 
 **答案：4**
 
@@ -174,7 +174,7 @@ sidebar_label: 第 14 讲 图推常见类型
 3. ①④⑤，②③⑥
 4. ①④⑥，②③⑤
 
-![例题 47 题图](./assets/graphic-reasoning-2/ex-047-1.png)
+![例题 47 题图](./01-assets/14-graphic-reasoning-2/ex-047-1.png)
 
 **答案：1**
 
@@ -189,7 +189,7 @@ sidebar_label: 第 14 讲 图推常见类型
 3. ①②⑥，③④⑤
 4. ①③④，②⑤⑥
 
-![例题 48 题图](./assets/graphic-reasoning-2/ex-048-1.png)
+![例题 48 题图](./01-assets/14-graphic-reasoning-2/ex-048-1.png)
 
 **答案：1**
 
@@ -197,7 +197,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 49：2017 重庆选调
 
-![例题 49 题图](./assets/graphic-reasoning-2/ex-049-1.png)
+![例题 49 题图](./01-assets/14-graphic-reasoning-2/ex-049-1.png)
 
 **答案：4**
 
@@ -209,8 +209,8 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 50：2024 事业单位联考
 
-![例题 50 题图](./assets/graphic-reasoning-2/ex-050-1.png)
-![例题 50 选项图](./assets/graphic-reasoning-2/ex-050-2.png)
+![例题 50 题图](./01-assets/14-graphic-reasoning-2/ex-050-1.png)
+![例题 50 选项图](./01-assets/14-graphic-reasoning-2/ex-050-2.png)
 
 **答案：1**
 
@@ -218,7 +218,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 51：2023 江苏
 
-![例题 51 题图](./assets/graphic-reasoning-2/ex-051-1.png)
+![例题 51 题图](./01-assets/14-graphic-reasoning-2/ex-051-1.png)
 
 **答案：2**
 
@@ -233,7 +233,7 @@ sidebar_label: 第 14 讲 图推常见类型
 3. ①③④，②⑤⑥
 4. ①②⑥，③④⑤
 
-![例题 52 题图](./assets/graphic-reasoning-2/ex-052-1.png)
+![例题 52 题图](./01-assets/14-graphic-reasoning-2/ex-052-1.png)
 
 **答案：3**
 
@@ -248,7 +248,7 @@ sidebar_label: 第 14 讲 图推常见类型
 3. ①②⑥，③④⑤
 4. ①③⑥，②④⑤
 
-![例题 53 题图](./assets/graphic-reasoning-2/ex-053-1.png)
+![例题 53 题图](./01-assets/14-graphic-reasoning-2/ex-053-1.png)
 
 **答案：4**
 
@@ -267,7 +267,7 @@ sidebar_label: 第 14 讲 图推常见类型
 3. ①②④，③⑤⑥
 4. ①③④，②⑤⑥
 
-![例题 54 题图](./assets/graphic-reasoning-2/ex-054-1.png)
+![例题 54 题图](./01-assets/14-graphic-reasoning-2/ex-054-1.png)
 
 **答案：4**
 
@@ -275,7 +275,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 55：2024 江苏
 
-![例题 55 题图](./assets/graphic-reasoning-2/ex-055-1.png)
+![例题 55 题图](./01-assets/14-graphic-reasoning-2/ex-055-1.png)
 
 **答案：2**
 
@@ -283,7 +283,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 56：2023 深圳
 
-![例题 56 题图](./assets/graphic-reasoning-2/ex-056-1.png)
+![例题 56 题图](./01-assets/14-graphic-reasoning-2/ex-056-1.png)
 
 **答案：1**
 
@@ -291,7 +291,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 57：2024 广东事业单位
 
-![例题 57 题图](./assets/graphic-reasoning-2/ex-057-1.png)
+![例题 57 题图](./01-assets/14-graphic-reasoning-2/ex-057-1.png)
 
 **答案：2**
 
@@ -303,7 +303,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 58：2023 福建事业单位
 
-![例题 58 题图](./assets/graphic-reasoning-2/ex-058-1.png)
+![例题 58 题图](./01-assets/14-graphic-reasoning-2/ex-058-1.png)
 
 **答案：2**
 
@@ -311,7 +311,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 59：2024 天津事业单位
 
-![例题 59 题图](./assets/graphic-reasoning-2/ex-059-1.png)
+![例题 59 题图](./01-assets/14-graphic-reasoning-2/ex-059-1.png)
 
 **答案：1**
 
@@ -319,7 +319,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 60：2022 广东
 
-![例题 60 题图](./assets/graphic-reasoning-2/ex-060-1.png)
+![例题 60 题图](./01-assets/14-graphic-reasoning-2/ex-060-1.png)
 
 **答案：4**
 
@@ -327,7 +327,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 61：2022 国考
 
-![例题 61 题图](./assets/graphic-reasoning-2/ex-061-1.png)
+![例题 61 题图](./01-assets/14-graphic-reasoning-2/ex-061-1.png)
 
 **答案：1**
 
@@ -335,8 +335,8 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 62：2021 广东
 
-![例题 62 题图](./assets/graphic-reasoning-2/ex-062-1.png)
-![例题 62 选项图](./assets/graphic-reasoning-2/ex-062-2.png)
+![例题 62 题图](./01-assets/14-graphic-reasoning-2/ex-062-1.png)
+![例题 62 选项图](./01-assets/14-graphic-reasoning-2/ex-062-2.png)
 
 **答案：2**
 
@@ -344,7 +344,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 63：2020 北京
 
-![例题 63 题图](./assets/graphic-reasoning-2/ex-063-1.png)
+![例题 63 题图](./01-assets/14-graphic-reasoning-2/ex-063-1.png)
 
 **答案：1**
 
@@ -352,7 +352,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 64：2024 广东
 
-![例题 64 题图](./assets/graphic-reasoning-2/ex-064-1.png)
+![例题 64 题图](./01-assets/14-graphic-reasoning-2/ex-064-1.png)
 
 **答案：2**
 
@@ -360,7 +360,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 #### 例题 65：2018 江苏
 
-![例题 65 题图](./assets/graphic-reasoning-2/ex-065-1.png)
+![例题 65 题图](./01-assets/14-graphic-reasoning-2/ex-065-1.png)
 
 **答案：4**
 
@@ -378,7 +378,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 1 题图](./assets/graphic-reasoning-2/ex-001-1.png)
+![例题 1 题图](./01-assets/14-graphic-reasoning-2/ex-001-1.png)
 
 **答案：2**
 
@@ -388,8 +388,8 @@ sidebar_label: 第 14 讲 图推常见类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 2 题图](./assets/graphic-reasoning-2/ex-002-1.png)
-![例题 2 选项图](./assets/graphic-reasoning-2/ex-002-2.png)
+![例题 2 题图](./01-assets/14-graphic-reasoning-2/ex-002-1.png)
+![例题 2 选项图](./01-assets/14-graphic-reasoning-2/ex-002-2.png)
 
 **答案：1**
 
@@ -403,7 +403,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 把 6 个图形分为两类。
 
-![例题 3 题图](./assets/graphic-reasoning-2/ex-003-1.png)
+![例题 3 题图](./01-assets/14-graphic-reasoning-2/ex-003-1.png)
 
 **答案：4**
 
@@ -413,7 +413,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 4 题图](./assets/graphic-reasoning-2/ex-004-1.png)
+![例题 4 题图](./01-assets/14-graphic-reasoning-2/ex-004-1.png)
 
 **答案：2**
 
@@ -427,7 +427,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 5 题图](./assets/graphic-reasoning-2/ex-005-1.png)
+![例题 5 题图](./01-assets/14-graphic-reasoning-2/ex-005-1.png)
 
 **答案：4**
 
@@ -441,8 +441,8 @@ sidebar_label: 第 14 讲 图推常见类型
 
 把 6 个图形分为两类。
 
-![例题 6 题图](./assets/graphic-reasoning-2/ex-006-1.png)
-![例题 6 选项图](./assets/graphic-reasoning-2/ex-006-2.png)
+![例题 6 题图](./01-assets/14-graphic-reasoning-2/ex-006-1.png)
+![例题 6 选项图](./01-assets/14-graphic-reasoning-2/ex-006-2.png)
 
 **答案：4**
 
@@ -452,7 +452,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 把 6 个图形分为两类。
 
-![例题 7 题图](./assets/graphic-reasoning-2/ex-007-1.png)
+![例题 7 题图](./01-assets/14-graphic-reasoning-2/ex-007-1.png)
 
 **答案：1**
 
@@ -466,7 +466,7 @@ sidebar_label: 第 14 讲 图推常见类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 8 题图](./assets/graphic-reasoning-2/ex-008-1.png)
+![例题 8 题图](./01-assets/14-graphic-reasoning-2/ex-008-1.png)
 
 **答案：2**
 
@@ -476,8 +476,8 @@ sidebar_label: 第 14 讲 图推常见类型
 
 把 6 个图形分为两类。
 
-![例题 9 题图](./assets/graphic-reasoning-2/ex-009-1.png)
-![例题 9 选项图](./assets/graphic-reasoning-2/ex-009-2.png)
+![例题 9 题图](./01-assets/14-graphic-reasoning-2/ex-009-1.png)
+![例题 9 选项图](./01-assets/14-graphic-reasoning-2/ex-009-2.png)
 
 **答案：1**
 
@@ -491,8 +491,8 @@ sidebar_label: 第 14 讲 图推常见类型
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 10 题图](./assets/graphic-reasoning-2/ex-010-1.png)
-![例题 10 选项图](./assets/graphic-reasoning-2/ex-010-2.png)
+![例题 10 题图](./01-assets/14-graphic-reasoning-2/ex-010-1.png)
+![例题 10 选项图](./01-assets/14-graphic-reasoning-2/ex-010-2.png)
 
 **答案：2**
 

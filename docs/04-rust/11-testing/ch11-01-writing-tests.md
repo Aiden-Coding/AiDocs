@@ -640,6 +640,6 @@ mod tests {
 ../08-common-collections/ch08-02-strings.md#使用--运算符或-format-宏拼接字符串
 [controlling-how-tests-are-run]:
 ch11-02-running-tests.md#控制测试如何运行
-[derivable-traits]: ../appendix/appendix-03-derivable-traits.md
+[derivable-traits]: ../29-appendix/appendix-03-derivable-traits.md
 [doc-comments]: ../14-cargo-crates/ch14-02-publishing-to-crates-io.md#文档注释作为测试
 [paths-for-referring-to-an-item-in-the-module-tree]: ../07-packages-crates-modules/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md

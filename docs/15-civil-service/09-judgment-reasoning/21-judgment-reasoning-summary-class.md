@@ -46,13 +46,13 @@ flowchart TD
 | 分割图 | 连续变化时“连打三遍对象” | 连接方式、大小、边数、对称性、相同或相似；课件另列“三不沾”提示，做题时结合原图判断其对应对象 |
 | 文字图 | “话术不够拼” | 笔画数、横竖线、第一笔、偏旁部首、部分数、结构、拼音、空间数、直曲性 |
 
-![对称图观察例](./assets/judgment-reasoning-summary-class/symmetry-examples.png)
+![对称图观察例](./01-assets/21-judgment-reasoning-summary-class/symmetry-examples.png)
 
-![背景图观察例](./assets/judgment-reasoning-summary-class/background-examples.png)
+![背景图观察例](./01-assets/21-judgment-reasoning-summary-class/background-examples.png)
 
-![分割图观察例](./assets/judgment-reasoning-summary-class/segmentation-examples.png)
+![分割图观察例](./01-assets/21-judgment-reasoning-summary-class/segmentation-examples.png)
 
-![文字图观察例](./assets/judgment-reasoning-summary-class/character-examples.png)
+![文字图观察例](./01-assets/21-judgment-reasoning-summary-class/character-examples.png)
 
 ### 2.3 六个快速提示
 
@@ -67,9 +67,9 @@ flowchart TD
 
 这六项是快速提示，不是固定解题顺序。先看图形共性，再挑能区分选项的特征验证。
 
-![图形观察快速提示一](./assets/judgment-reasoning-summary-class/quick-prompts-1.png)
+![图形观察快速提示一](./01-assets/21-judgment-reasoning-summary-class/quick-prompts-1.png)
 
-![图形观察快速提示二](./assets/judgment-reasoning-summary-class/quick-prompts-2.png)
+![图形观察快速提示二](./01-assets/21-judgment-reasoning-summary-class/quick-prompts-2.png)
 
 ### 2.4 立体图形
 
@@ -81,15 +81,15 @@ flowchart TD
 2. 处理母图时，可将 1 号面平移到 4 号面的右侧，也可反向平移；5、6 号面可随 1、4 号面一起平移。
 3. 若 5、6 号面为中心对称图形，可直接平移两格；若不是中心对称图形，平移时还需旋转 180°。
 
-![展开图面移动示意](./assets/judgment-reasoning-summary-class/unfolding-example.png)
+![展开图面移动示意](./01-assets/21-judgment-reasoning-summary-class/unfolding-example.png)
 
-![展开图平移与方向示意](./assets/judgment-reasoning-summary-class/unfolding-translation.png)
+![展开图平移与方向示意](./01-assets/21-judgment-reasoning-summary-class/unfolding-translation.png)
 
 课件还列出截面图、视图和拼合题型。截面题要判断截面与立体表面的交线形状；视图题根据指定观察方向判断投影轮廓；拼合题核对各部分的数量、朝向和相对位置。
 
-![截面图观察例](./assets/judgment-reasoning-summary-class/cross-section-examples.png)
+![截面图观察例](./01-assets/21-judgment-reasoning-summary-class/cross-section-examples.png)
 
-![立体拼合观察例](./assets/judgment-reasoning-summary-class/solid-combination-example.png)
+![立体拼合观察例](./01-assets/21-judgment-reasoning-summary-class/solid-combination-example.png)
 
 ## 3. 定义判断
 

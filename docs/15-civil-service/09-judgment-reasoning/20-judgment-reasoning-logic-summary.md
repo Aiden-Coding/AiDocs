@@ -32,7 +32,7 @@ flowchart TD
 | “A 是 B 的必要条件”“B 必须以 A 为前提”“没有 A 就没有 B” | 必要条件 | “A 是 B 的必要条件”写作 `B→A` |
 | “A 是 B 的充分条件”“只要 A，就 B”“如果 A，那么 B” | 充分条件 | “A 是 B 的充分条件”写作 `A→B` |
 
-![条件命题与充分必要条件板书](./assets/logic-summary/conditional-proposition.jpg)
+![条件命题与充分必要条件板书](./01-assets/20-logic-summary/conditional-proposition.jpg)
 
 | 题干表达 | 逻辑形式 |
 | :--- | :--- |
@@ -90,7 +90,7 @@ flowchart TD
 | A、B 至少一个成立 | `A 或 B` |
 | A 至多一个成立 | `非 A 或非 B` |
 
-![逻辑关联词、否定及推理关系板书](./assets/logic-summary/logical-connectives.jpg)
+![逻辑关联词、否定及推理关系板书](./01-assets/20-logic-summary/logical-connectives.jpg)
 
 ### 1.4 矛盾关系
 
@@ -106,7 +106,7 @@ flowchart TD
 
 真假话题优先寻找矛盾命题，再结合题干给出的真假数量判断。
 
-![推理方式与相对关系板书](./assets/logic-summary/reasoning-and-relations.jpg)
+![推理方式与相对关系板书](./01-assets/20-logic-summary/reasoning-and-relations.jpg)
 
 ## 2. 推理方式
 
@@ -154,7 +154,7 @@ flowchart TD
 
 对比实验题重点核对实验组与对照组是否分组合理、其他条件是否一致。若题干只有前后变化，补充横向对照能增强归因；若题干已有横向比较，则应关注是否存在伪他因或未控制变量。在其他条件具有可比性的前提下，“异因同果”可用于质疑因果联系，“同因异果”可用于质疑因果稳定性；支持时可用“异因异果”等材料排除替代解释，但要确认差异确实对应题干所说的原因。
 
-![因果归因与质疑支持思路板书](./assets/logic-summary/causal-argument.jpg)
+![因果归因与质疑支持思路板书](./01-assets/20-logic-summary/causal-argument.jpg)
 
 直接原因与根本原因也要区分：直接原因是直接作用于结果的因素，根本原因是更深层的来源。题目若问“根本原因”，仅指出伴随出现或紧邻结果的现象还不够。
 
@@ -176,7 +176,7 @@ flowchart TD
 
 若结论与论据相矛盾，可直接指出矛盾；若结论引入了新内容，应检查论据是否能推出这部分内容。比例论证应选用与结论对应的分母，且比较口径、时间范围和统计对象要一致。
 
-![一般质疑与论证结构板书](./assets/logic-summary/general-criticism.jpg)
+![一般质疑与论证结构板书](./01-assets/20-logic-summary/general-criticism.jpg)
 
 ## 5. 支持、假设与解释
 
@@ -212,7 +212,7 @@ flowchart TD
 
 支持、假设、解释的识别：支持题问“哪项最能支持”，着眼于增强论据到结论的连接；假设题问“必须补充什么”，着眼于论证不可缺少的条件；解释题通常给出看似矛盾或反常的事实，要求说明这些事实为何能够同时出现。解释变化时要交代变化前后的差别，不能只重复变化后的现象。
 
-![支持、前提假设与解释说明关系图](./assets/logic-summary/support-assumption-explanation.jpg)
+![支持、前提假设与解释说明关系图](./01-assets/20-logic-summary/support-assumption-explanation.jpg)
 
 ## 6. 推出类
 
@@ -239,7 +239,7 @@ flowchart TD
 
 集合关系常考“有些”：所有 A 都是 B，只能说明 A 被包含在 B 中；若另有“A 存在”，才可推出有些 B 是 A。范畴推理中，“所有 A 都是 B”与“所有 B 都是 A”方向不同；“有些 A 是 B”可以换位为“有些 B 是 A”。可用“一分为二”画图法把全集按 B/非 B 划分，再将其他集合放入图中。
 
-![推出类题型与集合关系板书](./assets/logic-summary/deductive-reasoning.png)
+![推出类题型与集合关系板书](./01-assets/20-logic-summary/deductive-reasoning.png)
 
 ## 7. 分析类
 
@@ -270,7 +270,7 @@ flowchart TD
 
 日常分析题优先把对象、属性和限制关系落到表格中；分类交叉时分别标出维度，避免把“中文/英文”和“借阅/自购”混成同一分类。包含模型用集合关系表达上下位；多重身份题逐项核对互斥条件；数独类题从信息最多、限制最强的位置入手；冠军或预测题则把“恰有一项正确”等数量条件用于筛选。
 
-![分析类题型与常用模型板书](./assets/logic-summary/analysis-reasoning.jpg)
+![分析类题型与常用模型板书](./01-assets/20-logic-summary/analysis-reasoning.jpg)
 
 ## 8. 解题流程
 

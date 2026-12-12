@@ -25,7 +25,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 56 题图](./assets/graphic-reasoning-4/ex-056-1.png)
+![例题 56 题图](./01-assets/16-graphic-reasoning-4/ex-056-1.png)
 
 **答案：1**
 
@@ -35,7 +35,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 57 题图](./assets/graphic-reasoning-4/ex-057-1.png)
+![例题 57 题图](./01-assets/16-graphic-reasoning-4/ex-057-1.png)
 
 **答案：1**
 
@@ -52,7 +52,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 3. ①④⑥，②③⑤
 4. ①②④，③⑤⑥
 
-![例题 58 题图](./assets/graphic-reasoning-4/ex-058-1.png)
+![例题 58 题图](./01-assets/16-graphic-reasoning-4/ex-058-1.png)
 
 **答案：1**
 
@@ -76,7 +76,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 59 题图](./assets/graphic-reasoning-4/ex-059-1.png)
+![例题 59 题图](./01-assets/16-graphic-reasoning-4/ex-059-1.png)
 
 **答案：3**
 
@@ -86,7 +86,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 60 题图](./assets/graphic-reasoning-4/ex-060-1.png)
+![例题 60 题图](./01-assets/16-graphic-reasoning-4/ex-060-1.png)
 
 **答案：3**
 
@@ -96,7 +96,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 61 题图](./assets/graphic-reasoning-4/ex-061-1.png)
+![例题 61 题图](./01-assets/16-graphic-reasoning-4/ex-061-1.png)
 
 **答案：1**
 
@@ -106,7 +106,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 62 题图](./assets/graphic-reasoning-4/ex-062-1.png)
+![例题 62 题图](./01-assets/16-graphic-reasoning-4/ex-062-1.png)
 
 **答案：1**
 
@@ -123,7 +123,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 3. ①②⑥，③④⑤
 4. ①④⑥，②③⑤
 
-![例题 63 题图](./assets/graphic-reasoning-4/ex-063-1.png)
+![例题 63 题图](./01-assets/16-graphic-reasoning-4/ex-063-1.png)
 
 **答案：4**
 
@@ -158,7 +158,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 3. ①②⑥，③④⑤
 4. ①④⑥，②③⑤
 
-![例题 64 题图](./assets/graphic-reasoning-4/ex-064-1.png)
+![例题 64 题图](./01-assets/16-graphic-reasoning-4/ex-064-1.png)
 
 **答案：2**
 
@@ -171,7 +171,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 65 题图](./assets/graphic-reasoning-4/ex-065-1.png)
+![例题 65 题图](./01-assets/16-graphic-reasoning-4/ex-065-1.png)
 
 **答案：1**
 
@@ -188,8 +188,8 @@ sidebar_label: 第 16 讲 六提示与立体展开
 3. ①⑤⑥，②③④
 4. ①②⑥，③④⑤
 
-![例题 66 题图（1）](./assets/graphic-reasoning-4/ex-066-1.png)
-![例题 66 题图（2）](./assets/graphic-reasoning-4/ex-066-2.png)
+![例题 66 题图（1）](./01-assets/16-graphic-reasoning-4/ex-066-1.png)
+![例题 66 题图（2）](./01-assets/16-graphic-reasoning-4/ex-066-2.png)
 
 **答案：4**
 
@@ -207,7 +207,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 3. ①④⑤，②③⑥
 4. ①②⑤，③④⑥
 
-![例题 67 题图](./assets/graphic-reasoning-4/ex-067-1.png)
+![例题 67 题图](./01-assets/16-graphic-reasoning-4/ex-067-1.png)
 
 **答案：3**
 
@@ -231,7 +231,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 3. ①②⑤，③④⑥
 4. ①④⑤，②③⑥
 
-![例题 68 题图](./assets/graphic-reasoning-4/ex-068-1.png)
+![例题 68 题图](./01-assets/16-graphic-reasoning-4/ex-068-1.png)
 
 **答案：3**
 
@@ -251,7 +251,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 3. ①③⑥，②④⑤
 4. ①④⑥，②③⑤
 
-![例题 69 题图](./assets/graphic-reasoning-4/ex-069-1.png)
+![例题 69 题图](./01-assets/16-graphic-reasoning-4/ex-069-1.png)
 
 **答案：3**
 
@@ -278,7 +278,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 70 题图](./assets/graphic-reasoning-4/ex-070-1.png)
+![例题 70 题图](./01-assets/16-graphic-reasoning-4/ex-070-1.png)
 
 **答案：3**
 
@@ -288,7 +288,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 71 题图](./assets/graphic-reasoning-4/ex-071-1.png)
+![例题 71 题图](./01-assets/16-graphic-reasoning-4/ex-071-1.png)
 
 **答案：2**
 
@@ -305,7 +305,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 3. ①③⑤，②④⑥
 4. ①②⑥，③④⑤
 
-![例题 72 题图](./assets/graphic-reasoning-4/ex-072-1.png)
+![例题 72 题图](./01-assets/16-graphic-reasoning-4/ex-072-1.png)
 
 **答案：3**
 
@@ -316,7 +316,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 73 题图](./assets/graphic-reasoning-4/ex-073-1.png)
+![例题 73 题图](./01-assets/16-graphic-reasoning-4/ex-073-1.png)
 
 **答案：2**
 
@@ -335,7 +335,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 74 题图](./assets/graphic-reasoning-4/ex-074-1.png)
+![例题 74 题图](./01-assets/16-graphic-reasoning-4/ex-074-1.png)
 
 **答案：2**
 
@@ -345,7 +345,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 75 题图](./assets/graphic-reasoning-4/ex-075-1.png)
+![例题 75 题图](./01-assets/16-graphic-reasoning-4/ex-075-1.png)
 
 **答案：2**
 
@@ -355,7 +355,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 76 题图](./assets/graphic-reasoning-4/ex-076-1.png)
+![例题 76 题图](./01-assets/16-graphic-reasoning-4/ex-076-1.png)
 
 **答案：3**
 
@@ -365,7 +365,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 77 题图](./assets/graphic-reasoning-4/ex-077-1.png)
+![例题 77 题图](./01-assets/16-graphic-reasoning-4/ex-077-1.png)
 
 **答案：3**
 
@@ -382,8 +382,8 @@ sidebar_label: 第 16 讲 六提示与立体展开
 3. ①④⑤，②③⑥
 4. ①③⑤，②④⑥
 
-![例题 78 题图（1）](./assets/graphic-reasoning-4/ex-078-1.png)
-![例题 78 题图（2）](./assets/graphic-reasoning-4/ex-078-2.png)
+![例题 78 题图（1）](./01-assets/16-graphic-reasoning-4/ex-078-1.png)
+![例题 78 题图（2）](./01-assets/16-graphic-reasoning-4/ex-078-2.png)
 
 **答案：3**
 
@@ -394,7 +394,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 79 题图](./assets/graphic-reasoning-4/ex-079-1.png)
+![例题 79 题图](./01-assets/16-graphic-reasoning-4/ex-079-1.png)
 
 **答案：4**
 
@@ -404,7 +404,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 从所给四个选项中选择最合适的一项填入问号处。
 
-![例题 80 题图](./assets/graphic-reasoning-4/ex-080-1.png)
+![例题 80 题图](./01-assets/16-graphic-reasoning-4/ex-080-1.png)
 
 **答案：1**
 
@@ -437,19 +437,19 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 #### 母图
 
-![六面体母图](./assets/graphic-reasoning-4/cube-net-mother.png)
+![六面体母图](./01-assets/16-graphic-reasoning-4/cube-net-mother.png)
 
 点连接面为 5-2、3-6；线连接面为 2-3、4-6；对立面为 1-3、2-4、5-6。
 
 #### 变种 1
 
-![六面体展开图变种一](./assets/graphic-reasoning-4/cube-net-variant-1.png)
+![六面体展开图变种一](./01-assets/16-graphic-reasoning-4/cube-net-variant-1.png)
 
 点连接面为 1-3、4-6；线连接面为 2-3、4-5；对立面为 1-4、2-5、3-6。
 
 #### 变种 2
 
-![六面体展开图变种二](./assets/graphic-reasoning-4/cube-net-variant-2.png)
+![六面体展开图变种二](./01-assets/16-graphic-reasoning-4/cube-net-variant-2.png)
 
 点连接面为 3-5、3-6；线连接面为 1-2、3-4、5-6；对立面为 1-3、4-6、2-5。
 
@@ -467,7 +467,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 左边给定纸盒外表面，选择能由它折叠而成的选项。
 
-![立体展开例题 1 题图](./assets/graphic-reasoning-4/cube-ex-01-1.png)
+![立体展开例题 1 题图](./01-assets/16-graphic-reasoning-4/cube-ex-01-1.png)
 
 **答案：3**
 
@@ -479,8 +479,8 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 左边给定纸盒外表面展开图，选择能由它折叠而成的选项。
 
-![立体展开例题 2 题图（1）](./assets/graphic-reasoning-4/cube-ex-02-1.png)
-![立体展开例题 2 题图（2）](./assets/graphic-reasoning-4/cube-ex-02-2.png)
+![立体展开例题 2 题图（1）](./01-assets/16-graphic-reasoning-4/cube-ex-02-1.png)
+![立体展开例题 2 题图（2）](./01-assets/16-graphic-reasoning-4/cube-ex-02-2.png)
 
 **答案：4**
 
@@ -493,7 +493,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 左边给定纸盒外表面展开图，选择能由它折叠而成的选项。
 
-![立体展开例题 3 题图](./assets/graphic-reasoning-4/cube-ex-03-1.png)
+![立体展开例题 3 题图](./01-assets/16-graphic-reasoning-4/cube-ex-03-1.png)
 
 **答案：3**
 
@@ -505,7 +505,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 左边给定多面体外表面，选择能由它折叠而成的选项。
 
-![立体展开例题 4 题图](./assets/graphic-reasoning-4/cube-ex-04-1.png)
+![立体展开例题 4 题图](./01-assets/16-graphic-reasoning-4/cube-ex-04-1.png)
 
 **答案：3**
 
@@ -518,7 +518,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 左边给定多面体外表面，选择能由它折叠而成的选项。
 
-![立体展开例题 5 题图](./assets/graphic-reasoning-4/cube-ex-05-1.png)
+![立体展开例题 5 题图](./01-assets/16-graphic-reasoning-4/cube-ex-05-1.png)
 
 **答案：4**
 
@@ -531,7 +531,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 选择能由左面纸板折叠而成的选项。
 
-![立体展开例题 6 题图](./assets/graphic-reasoning-4/cube-ex-06-1.png)
+![立体展开例题 6 题图](./01-assets/16-graphic-reasoning-4/cube-ex-06-1.png)
 
 **答案：2**
 
@@ -544,7 +544,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 左边给定纸盒外表面，选择能由它折叠而成的选项。
 
-![立体展开例题 7 题图](./assets/graphic-reasoning-4/cube-ex-07-1.png)
+![立体展开例题 7 题图](./01-assets/16-graphic-reasoning-4/cube-ex-07-1.png)
 
 **答案：1**
 
@@ -557,7 +557,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 左边给定纸盒外表面展开图，选择能由它折叠而成的选项。
 
-![立体展开例题 8 题图](./assets/graphic-reasoning-4/cube-ex-08-1.png)
+![立体展开例题 8 题图](./01-assets/16-graphic-reasoning-4/cube-ex-08-1.png)
 
 **答案：4**
 
@@ -570,7 +570,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 
 左图为正方体纸盒外表面展开图，选择能由其折叠而成的选项。
 
-![立体展开例题 9 题图](./assets/graphic-reasoning-4/cube-ex-09-1.png)
+![立体展开例题 9 题图](./01-assets/16-graphic-reasoning-4/cube-ex-09-1.png)
 
 **答案：1**
 
@@ -587,7 +587,7 @@ sidebar_label: 第 16 讲 六提示与立体展开
 3. 1-D，2-B，3-C，4-A
 4. 1-C，2-B，3-D，4-A
 
-![立体展开例题 10 题图](./assets/graphic-reasoning-4/cube-ex-10-1.png)
+![立体展开例题 10 题图](./01-assets/16-graphic-reasoning-4/cube-ex-10-1.png)
 
 **答案：3**
 
