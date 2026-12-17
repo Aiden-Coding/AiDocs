@@ -1,47 +1,202 @@
 ---
+title: Swift 学习路线与知识体系
+hide_title: true
+sidebar_label: 介绍与学习路线
 sidebar_position: 0
+slug: /swift/
 ---
 
-# Swift 学习路线指南
+# Swift 学习路线与知识体系
 
-欢迎来到 Swift 开发指南！本类目旨在为你提供从基础到高级，甚至是深入到 Apple 生态（如 SwiftUI、Combine、Swift Package Manager）的全套系统化学习资料。
+本路线面向零基础到生产级 Apple 平台工程师。建议按阶段阅读、编码、验收，不跳过基础直接堆框架。
 
-## 适用对象
+## 学习基线
 
-- 想成为 iOS / macOS / visionOS 开发者的初学者。
-- 有其他语言基础，想深入理解 Swift 现代语法和语言特性的工程师。
-- 希望更深一步了解 Swift 并发、并发模型、内存管理（ARC）、面向协议编程（POP）以及现代应用架构（MVVM, TCA）的进阶使用者。
+- Swift 6 为严格并发检查基线。
+- Swift 5.9+ 为宏、Observation、SwiftData、C++ Interop 等现代能力基线。
+- iOS 17 为现代 Observation、SwiftData 和 Swift Testing 示例的主要目标平台。
+- iOS 16 及以下仍需保留 UIKit、`ObservableObject` 和兼容布局方案。
+- Xcode 版本应与项目部署目标和 Swift toolchain 版本一起确认。
 
-## 核心章节概览
+## 工程师成长路线
 
-### 1. 基础篇 (Basic)
+```mermaid
+mindmap
+  root((Swift 工程师成长路线))
+    阶段0 工具链
+      Xcode 与 SwiftCLI
+      Playground 与包管理
+      编译诊断与调试
+    阶段1 语言基础
+      类型与可选值
+      控制流与集合
+      枚举模式匹配
+      Struct Class 初始化继承
+    阶段2 类型与内存
+      POP 与泛型
+      ARC 与引用环
+      KeyPath 与 ResultBuilder
+      Unsafe 互操作
+    阶段3 并发
+      async await
+      Task 与 TaskGroup
+      Actor 与 Sendable
+      Swift 6 迁移
+    阶段4 平台基础
+      Foundation
+      UIKit
+      生命周期
+      多平台结构
+    阶段5 应用工程
+      SwiftUI 与状态
+      网络持久化
+      架构测试诊断
+      生产发布
+```
 
-- **[变量与数据类型](./01-basic/01-variables-and-types.md)**：`let`/`var` 不可变性优势、类型推断与 Optional 安全基石。
-- **[控制流与模式匹配](./01-basic/02-control-flow.md)**：`for-in`、`where` 条件、`switch` 编译期穷尽性与模式匹配。
-- **[函数与闭包](./01-basic/03-functions-and-closures.md)**：参数标签设计、`inout` Copy-In Copy-Out 内存模型与逃逸闭包 `@escaping`。
-- **[集合类型与 COW 写时复制](./01-basic/04-collections-and-cow.md)**：Array/Set/Dictionary 存储特征、COW 原理与 `isKnownUniquelyReferenced`。
-- **[结构体与类](./01-basic/05-structs-and-classes.md)**：值类型 vs 引用类型、栈与堆内存分配、深浅拷贝与 `mutating` 关键字。
-- **[错误处理与 Result 类型](./01-basic/06-error-handling.md)**：`throws`/`try`/`catch` 异常流、`rethrows`、`defer` 清理块与 `Result<Success, Failure>` 范式。
-- **[访问控制与编译优化](./01-basic/07-access-control-and-optimization.md)**：五级访问控制矩阵、`open` vs `public` 继承界限、`@inlinable` 跨模块内联与 WMO 全模块编译器优化。
+## 阶段 0：环境与工具链
 
-### 2. 进阶篇 (Advanced)
+目标：建立可重复的编辑、编译、运行、调试和测试循环。
 
-- **[面向协议编程 (POP)](./02-advanced/01-protocol-oriented-programming.md)**：POP 范式、协议扩展默认实现、Protocol Witness Table (PWT) 派发机制。
-- **[现代并发 (async/await)](./02-advanced/02-modern-concurrency.md)**：协作式线程池挂起/恢复原理与 `Continuation` 桥接旧版回调。
-- **[泛型与不透明类型](./02-advanced/03-generics.md)**：泛型约束、`any` (Existential Container) 与 `some` (Opaque Type) 性能差异。
-- **[ARC 与内存管理](./02-advanced/04-arc-and-memory-management.md)**：ARC 引用计数原理、强引用环、`weak`（侧表）与 `unowned` 对比及 Memory Graph 内存泄漏排查。
-- **[Actor 与结构化并发](./02-advanced/05-actors-and-structured-concurrency.md)**：`actor` 隔离防数据竞争、`TaskGroup` 结构化并发、`@MainActor` 与 `Sendable` 协议。
-- **[属性包装器与 Swift 宏](./02-advanced/06-property-wrappers-and-macros.md)**：`@propertyWrapper` 语法糖、`projectedValue` 与 Swift 5.9+ 编译期宏 (`#freestanding` / `@attached`)。
-- **[Unsafe Swift 与 C/C++ 互操作](./02-advanced/07-unsafe-swift-and-interop.md)**：Unsafe 指针体系与裸内存分配、`withUnsafeBytes` 安全闭包、Swift 5.9+ C++ Interop 原生双向桥接。
-- **[KeyPath、反射与 Result Builders](./02-advanced/08-keypath-reflection-and-result-builders.md)**：KeyPath 强类型属性引用与高阶函数应用、`@dynamicMemberLookup`、`Mirror` 动态反射及 `@resultBuilder` 自定义 DSL。
+- 阅读 [Xcode、工具链与第一个项目](./01-basic/12-xcode-toolchain-and-first-project.md)
+- 阅读 [Swift Package Manager](./03-frameworks/01-swift-package-manager.md)
+- 阅读 [访问控制与编译优化](./01-basic/07-access-control-and-optimization.md)
 
-### 3. 生态与框架篇 (Frameworks)
+验收标准：
 
-- **[Swift Package Manager (SPM)](./03-frameworks/01-swift-package-manager.md)**：SPM 清单文件结构、Products、Dependencies 与 Targets 模块依赖管理。
-- **[SwiftUI 声明式 UI 基础](./03-frameworks/02-swiftui-basics.md)**：声明式范式、`some View` 结构类型树与 Diff 视图算法。
-- **[SwiftUI 状态管理与数据流](./03-frameworks/03-swiftui-data-flow.md)**：`@State` / `@Binding` / `@StateObject` 全景矩阵与 iOS 17+ 现代 Observation 框架（`@Observable`）。
-- **[Combine 与 AsyncSequence](./03-frameworks/04-combine-and-async-sequence.md)**：Combine 响应式流水线（Publisher/Subscriber）与现代 `AsyncSequence` / `AsyncStream` 异步流。
-- **[Swift 应用架构与工程实战](./03-frameworks/05-app-architecture.md)**：MVVM 范式与现代单向数据流架构 TCA (The Composable Architecture) 落地解析。
-- **[SwiftUI 布局与 UIKit 桥接](./03-frameworks/06-swiftui-layout-and-uikit-interop.md)**：三步布局协商算法、iOS 16+ `Layout` 协议自定义容器、视图标识（结构/显式）及 `UIViewRepresentable` / `UIHostingController` 混编。
-- **[网络与持久化 (Codable & SwiftData)](./03-frameworks/07-networking-and-persistence.md)**：`Codable` 高级自定义序列化、`URLSession` + `async/await` 现代网络层拦截器，以及 iOS 17+ SwiftData (`@Model`) 关联关系与持久化。
-- **[现代测试与 Instruments 诊断调优](./03-frameworks/08-testing-and-diagnostics.md)**：Swift 6 现代测试框架 (`import Testing`) 与 XCTest 对比、`#expect` / `#require` 宏断言，及 Time Profiler / Leaks / SwiftUI Profiler 性能瓶颈排查。
+- 使用 Swift 或 Xcode 运行一个可执行程序。
+- 使用 XCTest 或 Swift Testing 添加并运行一个测试。
+- 能读懂类型不匹配、可选值和作用域编译错误。
+- 能使用断点和变量面板定位一次运行错误。
+
+## 阶段 1：Swift 语言基础
+
+按下面顺序学习：
+
+1. [变量与数据类型](./01-basic/01-variables-and-types.md)
+2. [控制流与模式匹配](./01-basic/02-control-flow.md)
+3. [函数与闭包](./01-basic/03-functions-and-closures.md)
+4. [集合类型与 COW](./01-basic/04-collections-and-cow.md)
+5. [枚举与模式匹配](./01-basic/08-enums-and-pattern-matching.md)
+6. [运算符、字符串、元组与下标](./01-basic/09-operators-strings-and-tuples.md)
+7. [结构体与类](./01-basic/05-structs-and-classes.md)
+8. [初始化、继承与类型转换](./01-basic/10-initialization-inheritance-and-casting.md)
+9. [错误处理与 Result](./01-basic/06-error-handling.md)
+10. [扩展与类型体系](./01-basic/11-extensions-and-type-system.md)
+11. [访问控制与编译优化](./01-basic/07-access-control-and-optimization.md)
+
+阶段项目：[命令行任务追踪器](./04-practice/01-cli-task-tracker.md)
+
+验收标准：
+
+- 能区分值类型、引用类型和共享可变状态。
+- 能用枚举建模有限状态机。
+- 能处理可选值、错误、集合越界和类型转换。
+- 能独立拆分模型、函数、协议和测试。
+
+## 阶段 2：类型、泛型、内存与元编程
+
+1. [面向协议编程](./02-advanced/01-protocol-oriented-programming.md)
+2. [泛型与不透明类型](./02-advanced/03-generics.md)
+3. [ARC 与内存管理](./02-advanced/04-arc-and-memory-management.md)
+4. [KeyPath、反射与 Result Builders](./02-advanced/08-keypath-reflection-and-result-builders.md)
+5. [Unsafe Swift 与 C/C++ 互操作](./02-advanced/07-unsafe-swift-and-interop.md)
+6. [Swift 性能与编译优化](./02-advanced/11-performance-and-compiler-optimization.md)
+
+调试专题：[内存安全与数据竞争调试](./02-advanced/10-memory-safety-and-data-race-debugging.md)
+
+验收标准：
+
+- 能解释协议 witness、泛型约束和存在类型。
+- 能定位强引用环并选择 weak、unowned 或所有权重构。
+- 能区分编译期安全、运行时检查和 Unsafe 边界。
+
+## 阶段 3：并发与 Swift 6
+
+1. [现代并发 async/await](./02-advanced/02-modern-concurrency.md)
+2. [Actor 与结构化并发](./02-advanced/05-actors-and-structured-concurrency.md)
+3. [属性包装器与 Swift 宏](./02-advanced/06-property-wrappers-and-macros.md)
+4. [Swift 6 并发迁移](./02-advanced/09-swift-6-concurrency-migration.md)
+
+验收标准：
+
+- 能使用 `Task`、`TaskGroup` 和取消机制。
+- 能说明 actor 隔离、`Sendable` 和 `@MainActor` 的边界。
+- 能迁移一个存在线程共享状态的模块。
+- 能解释至少三个 Swift 6 并发诊断并给出修复方案。
+
+## 阶段 4：Apple 平台基础
+
+1. [Foundation](./03-frameworks/09-foundation.md)
+2. [UIKit 基础](./03-frameworks/10-uikit-basics.md)
+3. [应用生命周期与多平台](./03-frameworks/11-app-lifecycle-and-multiplatform.md)
+4. [AppKit 与 macOS 原生开发](./03-frameworks/14-appkit-macos.md)
+5. [Server-side Swift 基础](./03-frameworks/15-server-side-swift.md)
+6. [安全、密钥与隐私工程](./03-frameworks/16-security-and-privacy.md)
+
+验收标准：
+
+- 能区分绝对时间、用户本地时间和格式化文本。
+- 能使用 URL、Data、JSON、文件与通知。
+- 能创建 UIKit 列表、详情页、导航和生命周期回调。
+- 能划分 iOS、iPadOS、macOS 和 visionOS 平台差异。
+
+## 阶段 5：SwiftUI 应用工程
+
+1. [SwiftUI 基础](./03-frameworks/02-swiftui-basics.md)
+2. [SwiftUI 状态管理与数据流](./03-frameworks/03-swiftui-data-flow.md)
+3. [Combine 与 AsyncSequence](./03-frameworks/04-combine-and-async-sequence.md)
+4. [SwiftUI 布局与 UIKit 互操作](./03-frameworks/06-swiftui-layout-and-uikit-interop.md)
+5. [网络与 SwiftData](./03-frameworks/07-networking-and-persistence.md)
+6. [应用架构](./03-frameworks/05-app-architecture.md)
+7. [测试与 Instruments](./03-frameworks/08-testing-and-diagnostics.md)
+
+课程项目：[SwiftUI 全栈课程项目](./03-frameworks/12-swiftui-course-project.md)
+
+练习：[SwiftUI 任务应用](./04-practice/02-swiftui-task-app.md)
+
+验收标准：
+
+- 实现加载、成功、空数据、错误和重试状态。
+- 网络请求可取消、持久化可恢复、UI 状态可预测。
+- 至少覆盖 Repository、ViewModel/Reducer、视图和持久化测试。
+- 能用 Instruments 找到主线程卡顿、内存问题或重复渲染。
+
+## 阶段 6：生产工程与作品集
+
+- 阅读 [生产工程与发布](./03-frameworks/13-production-engineering-and-release.md)
+- 完成 [Swift Testing 与 Instruments 综合练习](./04-practice/03-swift-testing-and-instruments.md)
+- 完成 [macOS 桌面应用练习](./04-practice/04-macos-app.md)
+- 完成 [Server-side Swift API 练习](./04-practice/05-server-api.md)
+- 完成无障碍、本地化、隐私、崩溃监控和回滚演练。
+
+目标作品：
+
+1. 命令行任务追踪器：语言、集合、错误、测试。
+2. UIKit 列表详情应用：Foundation、生命周期、Auto Layout。
+3. SwiftUI 数据应用：URLSession、SwiftData、并发、架构和 Instruments。
+4. 可发布 App：CI、签名、TestFlight、隐私和回滚。
+
+## 推荐周期
+
+| 阶段 | 建议时间 | 可交付成果 |
+|---|---|---|
+| 0 工具链 | 2-3 天 | 一个可运行、可测试的 Xcode 或 CLI 项目 |
+| 1 语言基础 | 3-4 周 | 命令行任务追踪器 |
+| 2 类型与内存 | 1-2 周 | 泛型缓存、协议依赖注入、循环引用修复 |
+| 3 并发 | 1-2 周 | 可取消并发下载器与严格并发模块 |
+| 4 平台基础 | 1-2 周 | UIKit 列表详情应用 |
+| 5 SwiftUI 工程 | 3-4 周 | 网络、持久化、测试完整应用 |
+| 6 生产工程 | 1-2 周 | 可交付、可诊断、可回滚作品 |
+
+时间会随基础和项目复杂度变化。完成验收标准比阅读页数更重要。
+
+## 阅读方法
+
+1. 阅读概念，画出数据流和所有权关系。
+2. 手敲示例，不直接复制。
+3. 添加失败用例和边界用例。
+4. 用一项性能或诊断工具复现问题。
+5. 最后用自己的项目解释取舍。
+
+完整练习入口：[Swift 工程实践](./04-practice/00-readme.md)
