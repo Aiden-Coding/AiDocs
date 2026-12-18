@@ -15,6 +15,7 @@ sidebar_position: 0
 5. [Server-side Swift API](./05-server-api.md)：路由、并发、持久化、测试和部署。
 6. [跨平台系统能力综合练习](./06-system-capabilities.md)：持久化、同步、通知、系统集成、无障碍和平台复用。
 7. [后台任务与系统服务综合练习](./07-background-and-health.md)：后台调度、健康数据、认证、图表和系统能力边界。
+8. [SwiftUI完整案例库](./08-swiftui-cases.md)：计数器、列表、表单、导航、网络、持久化、动画和预览。
 
 ## 验收原则
 

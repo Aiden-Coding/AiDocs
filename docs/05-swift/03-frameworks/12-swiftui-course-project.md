@@ -17,6 +17,39 @@ sidebar_position: 12
 - 搜索和排序。
 - 深色模式和无障碍支持。
 
+## 应用入口
+
+```swift
+import SwiftData
+import SwiftUI
+
+@main
+struct ArticleApp: App {
+    @State private var path: [ArticleRoute] = []
+
+    var body: some Scene {
+        WindowGroup {
+            NavigationStack(path: $path) {
+                ArticleListView()
+                    .navigationDestination(for: ArticleRoute.self) { route in
+                        switch route {
+                        case .detail(let id):
+                            ArticleDetailView(id: id)
+                        }
+                    }
+            }
+        }
+        .modelContainer(for: SavedArticle.self)
+    }
+}
+
+enum ArticleRoute: Hashable {
+    case detail(Int)
+}
+```
+
+应用入口只负责组合根容器、持久化容器和顶层路由，不直接执行网络或数据库逻辑。
+
 ## 第一阶段：领域模型
 
 ```swift
@@ -169,6 +202,9 @@ func loadFailureKeepsErrorState() async {
 - [ ] Repository、Model、持久化与视图边界清晰。
 - [ ] 最少覆盖正常、失败、取消、空数据和持久化。
 - [ ] 主线程卡顿和重复渲染已诊断。
+- [ ] 应用入口只组合根视图、路由和持久化容器。
+- [ ] 至少支持列表、详情、深层链接和返回栈恢复。
+- [ ] Loading、Empty、Success、Error 和取消状态均可预览。
 
 ## 完成自查
 

@@ -222,6 +222,8 @@ mindmap
 | 系统生命周期 | App、Scene、SceneStorage、toolbar、search、openURL | 能恢复状态并处理前台、后台和窗口关闭 |
 | 测试与性能 | Preview、snapshot、Swift Testing、SwiftUI Profiler、Instruments | 能复现重绘、卡顿、内存和并发问题 |
 
+完整案例入口：[SwiftUI完整案例库](./04-practice/08-swiftui-cases.md)
+
 目标作品：
 
 1. 命令行任务追踪器：语言、集合、错误、测试。
