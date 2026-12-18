@@ -87,3 +87,11 @@ func parseUserResponse(json: [String: Any]) -> UserProfile? {
 :::danger 严禁随意强制解包 (Force Unwrapping)
 尽管你可以使用 `!` (如 `serverResponseCode!`) 来强制获取 Optional 里的值，但如果该值为 `nil`，应用将在运行时直接 **Crash**。在生产环境代码中，除非通过极其严格的前提条件保证其绝不为 `nil`，否则应将其视作代码坏味（Code Smell），并在 Code Review 中加以限制。
 :::
+
+## 完成自查
+
+- 能说明本章核心概念和适用边界。
+- 能运行或改造至少一个完整代码案例。
+- 能解释正常、失败和边界场景。
+- 能说明相关内存、并发或生命周期影响。
+- 能在练习或小项目中独立复用本章能力。

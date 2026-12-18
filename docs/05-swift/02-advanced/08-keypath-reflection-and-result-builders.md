@@ -148,3 +148,11 @@ print(htmlResult)
 ```
 
 Through `@resultBuilder`, Swift compiler transforms multi-line expression statements in the trailing closure into statically generated code, eliminating runtime parsing overhead.
+
+## 完成自查
+
+- 能说明本章核心概念和适用边界。
+- 能运行或改造至少一个完整代码案例。
+- 能解释正常、失败和边界场景。
+- 能说明相关内存、并发或生命周期影响。
+- 能在练习或小项目中独立复用本章能力。

@@ -74,3 +74,11 @@ func handleResponse(_ response: NetworkResponse) {
 :::warning 谨慎使用 default
 如果你是在处理自定义的 `enum`，尽量**避免**使用 `default` 分支。因为只要加上 `default`，编译器即使在未来发现新增加的枚举项，也不会报警（都被 default 吞噬了）。手动写全所有的 `case` 才是维护大型高可用工程的最佳实践，这也被称为 "Exhaustive Enum Matching"。
 :::
+
+## 完成自查
+
+- 能说明本章核心概念和适用边界。
+- 能运行或改造至少一个完整代码案例。
+- 能解释正常、失败和边界场景。
+- 能说明相关内存、并发或生命周期影响。
+- 能在练习或小项目中独立复用本章能力。

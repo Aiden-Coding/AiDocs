@@ -141,3 +141,11 @@ let power = cppEngine.calculatePower(vec)
 - 具备 Copy Constructor 与 Destructor 的 C++ 类在 Swift 中映射为**值类型 (Value Type)**，遵从 Swift 的 Copy-On-Write 或值复制语义。
 - 若 C++ 类禁用拷贝赋值，Swift 会将其自动处理为不可拷贝类型 (`~Copyable`)。
 :::
+
+## 完成自查
+
+- 能说明本章核心概念和适用边界。
+- 能运行或改造至少一个完整代码案例。
+- 能解释正常、失败和边界场景。
+- 能说明相关内存、并发或生命周期影响。
+- 能在练习或小项目中独立复用本章能力。

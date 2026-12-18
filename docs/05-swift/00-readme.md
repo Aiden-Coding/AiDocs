@@ -84,6 +84,8 @@ mindmap
 9. [错误处理与 Result](./01-basic/06-error-handling.md)
 10. [扩展与类型体系](./01-basic/11-extensions-and-type-system.md)
 11. [访问控制与编译优化](./01-basic/07-access-control-and-optimization.md)
+12. [属性、方法与嵌套类型](./01-basic/13-properties-methods-and-nested-types.md)
+13. [区间、相等、恒等与集合进阶](./01-basic/14-ranges-identity-and-collections-advanced.md)
 
 阶段项目：[命令行任务追踪器](./04-practice/01-cli-task-tracker.md)
 
@@ -102,6 +104,7 @@ mindmap
 4. [KeyPath、反射与 Result Builders](./02-advanced/08-keypath-reflection-and-result-builders.md)
 5. [Unsafe Swift 与 C/C++ 互操作](./02-advanced/07-unsafe-swift-and-interop.md)
 6. [Swift 性能与编译优化](./02-advanced/11-performance-and-compiler-optimization.md)
+7. [所有权、借用与现代内存安全](./02-advanced/12-ownership-and-borrowing.md)
 
 调试专题：[内存安全与数据竞争调试](./02-advanced/10-memory-safety-and-data-race-debugging.md)
 
@@ -117,6 +120,7 @@ mindmap
 2. [Actor 与结构化并发](./02-advanced/05-actors-and-structured-concurrency.md)
 3. [属性包装器与 Swift 宏](./02-advanced/06-property-wrappers-and-macros.md)
 4. [Swift 6 并发迁移](./02-advanced/09-swift-6-concurrency-migration.md)
+5. [Task取消、TaskLocal与分布式Actor](./02-advanced/13-task-cancellation-task-local-and-distribution.md)
 
 验收标准：
 
@@ -150,6 +154,11 @@ mindmap
 5. [网络与 SwiftData](./03-frameworks/07-networking-and-persistence.md)
 6. [应用架构](./03-frameworks/05-app-architecture.md)
 7. [测试与 Instruments](./03-frameworks/08-testing-and-diagnostics.md)
+8. [视图、控件与表单](./03-frameworks/25-swiftui-views-controls-and-forms.md)
+9. [导航与界面展示](./03-frameworks/26-swiftui-navigation-and-presentation.md)
+10. [手势、动画与绘图](./03-frameworks/27-swiftui-gestures-animation-and-graphics.md)
+11. [环境、焦点、搜索与生命周期](./03-frameworks/28-swiftui-environment-focus-search-and-lifecycle.md)
+12. [预览、测试与性能](./03-frameworks/29-swiftui-preview-testing-and-performance.md)
 
 课程项目：[SwiftUI 全栈课程项目](./03-frameworks/12-swiftui-course-project.md)
 
@@ -169,6 +178,49 @@ mindmap
 - 完成 [macOS 桌面应用练习](./04-practice/04-macos-app.md)
 - 完成 [Server-side Swift API 练习](./04-practice/05-server-api.md)
 - 完成无障碍、本地化、隐私、崩溃监控和回滚演练。
+
+## 补充专题
+
+基础知识之外，按平台需求继续补齐：
+
+1. [属性、方法与嵌套类型](./01-basic/13-properties-methods-and-nested-types.md)
+2. [区间、相等、恒等与集合进阶](./01-basic/14-ranges-identity-and-collections-advanced.md)
+3. [所有权、借用与现代内存安全](./02-advanced/12-ownership-and-borrowing.md)
+4. [Task取消、TaskLocal与分布式Actor](./02-advanced/13-task-cancellation-task-local-and-distribution.md)
+5. [Core Data持久化与迁移](./03-frameworks/17-core-data.md)
+6. [CloudKit同步与冲突](./03-frameworks/18-cloudkit.md)
+7. [位置、地图、媒体与通知](./03-frameworks/19-location-maps-media-and-notifications.md)
+8. [StoreKit与应用内购买](./03-frameworks/20-storekit-and-in-app-purchases.md)
+9. [Widgets、App Intents与系统集成](./03-frameworks/21-widgets-app-intents-and-system-integration.md)
+10. [无障碍与本地化](./03-frameworks/22-accessibility-and-localization.md)
+11. [watchOS、tvOS与visionOS](./03-frameworks/23-watch-tvos-visionos-and-spatial.md)
+12. [后台任务、健康与系统服务](./03-frameworks/24-background-health-and-system-services.md)
+
+## 知识覆盖矩阵
+
+| 领域 | 核心内容 | 完成标志 |
+|---|---|---|
+| 语言基础 | 类型、可选值、控制流、集合、函数、类与结构体、错误 | 独立实现命令行领域模型与测试 |
+| 类型与元编程 | 协议、泛型、不透明类型、宏、KeyPath、ResultBuilder | 独立实现泛型、协议抽象和诊断友好 API |
+| 内存与并发 | ARC、COW、actor、Sendable、Task、取消、数据竞争 | 完成严格并发模块并通过 Thread Sanitizer |
+| 平台基础 | Foundation、UIKit、SwiftUI、AppKit、生命周期 | 实现至少一个 iOS 与一个 macOS 或跨平台目标 |
+| 持久化与网络 | Codable、SwiftData、Core Data、CloudKit、URLSession | 实现离线恢复、同步冲突与错误重试 |
+| 系统能力 | 通知、位置、媒体、StoreKit、Widget、App Intent | 实现至少两个真实系统能力并处理权限 |
+| 工程发布 | 测试、诊断、CI、签名、隐私、可访问性、本地化 | 产出可安装、可诊断、可回滚的发布构建 |
+
+## SwiftUI 知识覆盖矩阵
+
+| 领域 | 核心知识点 | 完成标志 |
+|---|---|---|
+| 声明式视图 | View、body、ViewBuilder、不透明类型、身份、重绘 | 能解释视图结构和状态驱动更新 |
+| 控件与集合 | Text、Image、Button、Toggle、List、Grid、Form、Picker | 能实现加载、空、成功、失败和数据录入界面 |
+| 布局 | Stack、Spacer、size、alignment、GeometryReader、Layout | 能按窄屏、宽屏和动态字体设计布局 |
+| 状态 | State、Binding、Environment、Observable、Bindable | 能维护单一真值源并限制状态作用域 |
+| 导航 | NavigationStack、split view、TabView、sheet、alert、deep link | 能恢复路由栈并处理无效或外部链接 |
+| 交互 | Gesture、Keyboard、Focus、Menu、Drag and Drop | 能同时提供触控、键盘和无障碍操作 |
+| 动画与图形 | implicit/explicit animation、transition、matched geometry、Canvas | 能为减少动态效果提供降级 |
+| 系统生命周期 | App、Scene、SceneStorage、toolbar、search、openURL | 能恢复状态并处理前台、后台和窗口关闭 |
+| 测试与性能 | Preview、snapshot、Swift Testing、SwiftUI Profiler、Instruments | 能复现重绘、卡顿、内存和并发问题 |
 
 目标作品：
 
@@ -200,3 +252,10 @@ mindmap
 5. 最后用自己的项目解释取舍。
 
 完整练习入口：[Swift 工程实践](./04-practice/00-readme.md)
+
+## 整体完成自查
+
+- 能按阶段解释每个知识点的前置依赖和应用场景。
+- 能独立完成从命令行、UIKit、SwiftUI 到发布流程的至少一个作品。
+- 能解释所有权、并发隔离、持久化一致性和线程边界。
+- 能通过测试、Instruments、严格并发检查和发布清单验证作品。

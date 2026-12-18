@@ -40,6 +40,10 @@ extension Drivable {
 在实际的企业级 iOS/macOS 架构中，网络层几乎全部基于 POP 搭建。通过将组件依赖限制在抽象协议上，我们可以极少侵入性地完成 Mock 数据的注入。
 
 ```swift
+struct UserProfile: Decodable {
+    let name: String
+}
+
 // 1. 定义网络服务应当具备的能力抽象
 protocol NetworkProvider {
     func fetchUserProfile(id: String) async throws -> UserProfile
@@ -48,8 +52,15 @@ protocol NetworkProvider {
 // 2. 生产环境的真实实现
 struct ProductionNetworkService: NetworkProvider {
     func fetchUserProfile(id: String) async throws -> UserProfile {
-        // ...执行真实 URLSession 逻辑
-        return UserProfile(name: "Real User")
+        guard let url = URL(string: "https://example.com/users/\(id)") else {
+            throw URLError(.badURL)
+        }
+        let (data, response) = try await URLSession.shared.data(from: url)
+        guard let http = response as? HTTPURLResponse,
+              (200...299).contains(http.statusCode) else {
+            throw URLError(.badServerResponse)
+        }
+        return try JSONDecoder().decode(UserProfile.self, from: data)
     }
 }
 
@@ -86,3 +97,11 @@ class UserViewModel {
 :::tip 组合优于继承 (Composition over Inheritance)
 通过 POP，上述 `ProductionNetworkService` 是一个轻量的 `struct`（值类型），相比于继承自特定 `BaseService` 的类（引用类型），它不存在内存堆分配（Heap Allocation）开销，且绝对没有对象状态污染的问题。这正是 Swift 极客推崇的架构之美。
 :::
+
+## 完成自查
+
+- 能说明本章核心概念和适用边界。
+- 能运行或改造至少一个完整代码案例。
+- 能解释正常、失败和边界场景。
+- 能说明相关内存、并发或生命周期影响。
+- 能在练习或小项目中独立复用本章能力。

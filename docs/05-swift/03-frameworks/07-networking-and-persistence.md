@@ -187,3 +187,11 @@ struct NotesListView: View {
 :::tip 存储容器初始化 (`.modelContainer`)
 在 App 入口处挂载存储容器：`WindowGroup { ContentView() }.modelContainer(for: [Note.self, Tag.self])`，SwiftData 会自动在后台创建 SQLite 存储库并处理基础迁移。
 :::
+
+## 完成自查
+
+- 能说明本章核心概念和适用边界。
+- 能运行或改造至少一个完整代码案例。
+- 能解释正常、失败和边界场景。
+- 能说明相关内存、并发或生命周期影响。
+- 能在练习或小项目中独立复用本章能力。

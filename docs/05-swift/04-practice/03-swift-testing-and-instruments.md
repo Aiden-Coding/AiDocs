@@ -72,3 +72,11 @@ func networkFailureKeepsCache() async throws {
 - [ ] Time Profiler 找到并修复一个主线程热点。
 - [ ] Leaks 或 Memory Graph 找到并修复一个引用问题。
 - [ ] Thread Sanitizer 或严格并发检查通过。
+
+## 完成自查
+
+- 能说明本章核心概念和适用边界。
+- 能运行或改造至少一个完整代码案例。
+- 能解释正常、失败和边界场景。
+- 能说明相关内存、并发或生命周期影响。
+- 能在练习或小项目中独立复用本章能力。

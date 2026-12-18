@@ -71,7 +71,9 @@ class ProfileViewController: UIViewController {
         }
     }
     
-    func updateUI() { /* ... */ }
+    func updateUI() {
+        print("UI update complete")
+    }
 }
 ```
 
@@ -82,3 +84,11 @@ class ProfileViewController: UIViewController {
 :::note 现代 Swift 并发的演进
 虽然理解逃逸闭包及 `[weak self]` 对于维护现有项目至关重要，但从 Swift 5.5 开始，Apple 推出了属于未来的特性： `async/await`。使用这种现代并发机制做网络请求，你将彻底告别回调嵌套与繁琐的弱引用捕获（相关工程实践将在「进阶篇」中展开）。
 :::
+
+## 完成自查
+
+- 能说明本章核心概念和适用边界。
+- 能运行或改造至少一个完整代码案例。
+- 能解释正常、失败和边界场景。
+- 能说明相关内存、并发或生命周期影响。
+- 能在练习或小项目中独立复用本章能力。

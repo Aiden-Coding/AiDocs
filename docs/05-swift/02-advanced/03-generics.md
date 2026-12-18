@@ -63,7 +63,8 @@ class MemoryCache<T>: Repository {
     private var storage: [String: T] = [:]
     
     func save(_ item: T) {
-        // ... (省略对象序列化或提取主键等繁琐逻辑)
+        let id = UUID().uuidString
+        storage[id] = item
         print("Saving item of type \(T.self)")
     }
     
@@ -81,3 +82,11 @@ userCache.save(User(id: "1", name: "Alice"))
 :::note associatedtype 的传递
 如果你需要将存在 `associatedtype` 的协议作为函数的直接返回值，老版本 Swift 会报 `Protocol can only be used as a generic constraint` 的经典错误。在最新版本中，你只需要写 `func buildRepo() -> any Repository<User>` (Primary Associated Types 特性) 就可以优美地绕过。
 :::
+
+## 完成自查
+
+- 能说明本章核心概念和适用边界。
+- 能运行或改造至少一个完整代码案例。
+- 能解释正常、失败和边界场景。
+- 能说明相关内存、并发或生命周期影响。
+- 能在练习或小项目中独立复用本章能力。
