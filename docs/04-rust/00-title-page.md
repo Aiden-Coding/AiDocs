@@ -7,6 +7,8 @@ sidebar_position: 0
 
 *由 Steve Klabnik 和 Carol Nichols，以及来自 Rust 社区贡献者撰写*
 
+> 现代 Rust 补全说明：第 1–20 章保留《The Rust Programming Language》中文体系；第 21–28 章及附录已补充现代 Rust（1.75–1.95 / 2024 Edition）生态、工程实践、常见坑点与编译器错误速查。首次阅读建议从[Rust 学习路线图](03-learning-roadmap.md)开始。
+
 > 中文翻译注（Chinese translation of the [The Rust Programming Language][book-website]）：
 >
 > 1. 👉 查看更多 <a href="https://rustwiki.org/" style="color:#97ca00;font-weight:bold;">Rust 官方文档中英文双语教程</a>，本站还提供了 [Rust 标准库中文版][std]。

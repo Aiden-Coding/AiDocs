@@ -179,6 +179,31 @@ mindmap
 - 完成 [Server-side Swift API 练习](./04-practice/05-server-api.md)
 - 完成无障碍、本地化、隐私、崩溃监控和回滚演练。
 
+## 阶段 7：iOS 核心原理与工程进阶
+
+面向企业级 iOS 开发工程师、存量项目维护与深度性能排查：
+
+1. [Objective-C 混编与 Runtime 原理](./05-ios-engineering/01-objc-interop-and-runtime.md)
+2. [RunLoop 与事件响应链](./05-ios-engineering/02-runloop-and-responder-chain.md)
+3. [GCD、锁与现代并发互操作](./05-ios-engineering/03-gcd-locks-and-concurrency-interop.md)
+4. [UIKit 深度与 Core Animation 渲染原理](./05-ios-engineering/04-uikit-deep-dive-and-core-animation.md)
+5. [启动优化、包体积与 Crash 监控](./05-ios-engineering/05-startup-size-and-crash-monitoring.md)
+6. [签名机制、CI/CD 与 App Store 提审](./05-ios-engineering/06-signing-cicd-and-app-store-review.md)
+7. [模块化、组件化与路由架构](./05-ios-engineering/07-modularization-and-architecture-patterns.md)
+8. [沙盒、存储选型与网络进阶](./05-ios-engineering/08-networking-storage-and-sandbox-advanced.md)
+9. [WKWebView 与混合开发（Hybrid）](./05-ios-engineering/09-wkwebview-and-hybrid.md)
+10. [编译链接原理与 XCFramework](./05-ios-engineering/10-build-system-and-xcframework.md)
+
+## iOS 开发工程师知识覆盖对照表
+
+| 岗位维度 | 纯 Swift / SwiftUI 新项目 | 中大型 / 存量 iOS 项目 |
+| --- | --- | --- |
+| 语言与运行时 | Swift 6、泛型、POP、ARC、Ownership | 额外掌握 OC 混编、方法派发、Runtime、KVC/KVO |
+| 并发与线程 | `async/await`、`Actor`、`Sendable` | 额外掌握 GCD、`OperationQueue`、锁与 Continuation 互操作 |
+| UI 与渲染 | SwiftUI 状态、布局、导航、动画、Preview | 额外掌握 UIKit、Auto Layout、CompositionalLayout、Core Animation、离屏渲染与图片下采样 |
+| 数据与网络 | `Codable`、`URLSession`、`SwiftData` | 额外掌握沙盒规则、`URLCache`、断点续传、WebSocket/SSE、GRDB/MMKV 选型 |
+| 工程与稳定性 | SPM、Swift Testing、Instruments | 额外掌握 RunLoop 卡顿监控、启动与包体积优化、Crash/dSYM/MetricKit、模块化、WKWebView、XCFramework、签名与提审 |
+
 ## 补充专题
 
 基础知识之外，按平台需求继续补齐：

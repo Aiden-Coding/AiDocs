@@ -1,0 +1,14 @@
+[workspace]
+resolver = "3"
+members = [
+    "ownership-pitfalls",
+    "idioms-and-types",
+    "async-internals",
+    "concurrency-pitfalls",
+    "ffi-boundary",
+]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"

@@ -173,23 +173,35 @@ cargo build
 edition = "2024"
 ```
 
-### `gen` 块
+### `gen` 关键字保留（`gen` 块尚未稳定）
 
-`gen` 块提供惰性生成器语法，无需手动实现 `Iterator`：
+在 Rust 2024 Edition 中，`gen` 成为**保留关键字**，为未来生成器（generator）语法预留空间。但 `gen { ... }` 块与 `yield` 语法目前仍属于 nightly 不稳定特性（需启用 `#![feature(gen_blocks)]`），稳定版 Rust 中不能直接使用。
+
+```rust,ignore
+// 仅限 nightly 且启用 #![feature(gen_blocks)]，非稳定版 2024 特性
+#![feature(gen_blocks)]
+
+fn fibonacci() -> impl Iterator<Item = u64> {
+    gen {
+        let (mut a, mut b) = (0u64, 1u64);
+        loop {
+            yield a;
+            (a, b) = (b, a + b);
+        }
+    }
+}
+```
+
+稳定版代码请继续使用手动实现 `Iterator`、`std::iter::from_fn` 或 `std::iter::successors`：
 
 ```rust
-// 生成斐波那契数列
-let fib = gen {
-    let (mut a, mut b) = (0u64, 1u64);
-    loop {
-        yield a;
-        (a, b) = (b, a + b);
-    }
-};
+let fib = std::iter::successors(Some((0u64, 1u64)), |&(a, b)| {
+    a.checked_add(b).map(|next| (b, next))
+})
+.map(|(a, _)| a);
 
-for n in fib.take(10) {
-    print!("{n} ");
-}
+let first_ten: Vec<u64> = fib.take(10).collect();
+assert_eq!(first_ten, vec![0, 1, 1, 2, 3, 5, 8, 13, 21, 34]);
 ```
 
 ### let chains 稳定
@@ -241,16 +253,24 @@ pub extern "C" fn my_callback() {}
 static INIT: extern "C" fn() = init;
 ```
 
-### `impl Trait` 精化规则
+### 返回位置 `impl Trait` 与异步 trait 方法
 
-`async fn` 在 trait 中的返回类型现在支持声明 `Send` 约束，无需依赖第三方 crate：
+Rust 1.75 稳定了 trait 中的 `async fn`（AFIT）与返回位置 `impl Trait`（RPITIT），Rust 2024 Edition 又调整了返回位置 `impl Trait` 的生命周期捕获默认规则（`use<..>` 精确捕获语法）。
+
+注意：trait 中的 `async fn` **不会**自动为返回的 `Future` 添加 `Send` 约束。如果多线程执行器要求跨线程 `spawn`，调用方无法仅凭 `async fn` 签名保证 `Send`，需要显式返回 `impl Future + Send` 或借助辅助工具（如 `trait_variant`）。
 
 ```rust
+use std::future::Future;
+
 trait Fetcher {
-    // 返回类型自动具备 Send
-    async fn fetch(&self, url: &str) -> Result<String, Error>;
+    fn fetch(
+        &self,
+        url: &str,
+    ) -> impl Future<Output = Result<String, String>> + Send + '_;
 }
 ```
+
+详细权衡见 [Trait 中的异步方法](../21-async-await/ch21-06-async-traits.md)。
 
 ### Cargo 与工具链改进
 
