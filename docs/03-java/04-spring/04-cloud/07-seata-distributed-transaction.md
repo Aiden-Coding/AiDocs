@@ -137,6 +137,10 @@ public class OrderServiceImpl implements OrderService {
 - `rollbackFor` 默认多只滚 RuntimeException，受检异常要显式声明。
 - 远程调用必须走被 Seata 增强的 RPC（OpenFeign/Dubbo 集成包），否则 **XID 传不过去**。
 - 全局事务内避免长耗时外部调用（HTTP 三方支付），缩小事务边界。
+- `OrderServiceImpl` 应由 Spring 注入并通过代理调用；同类自调用不会触发 `@GlobalTransactional`。
+- 远程失败必须抛出异常或返回失败后由 TM 显式抛出异常，不能吞掉异常后继续提交。
+
+完整的 Seata 版本、Spring Boot 版本和 RPC 集成依赖需按官方兼容矩阵统一管理。集成测试应验证库存服务收到相同 XID，并确认失败分支能回滚所有数据库写入。
 
 ### 3. 仅加全局锁的读
 
@@ -155,28 +159,292 @@ public Product getForUpdate(Long id) {
 
 TCC = Try / Confirm / Cancel，业务自己实现资源预留与确认。
 
-```java
-@LocalTCC
-public interface StockTccService {
-
-    @TwoPhaseBusinessAction(name = "deduct", commitMethod = "confirm", rollbackMethod = "cancel")
-    boolean tryDeduct(BusinessActionContext ctx,
-                      @BusinessActionContextParameter(paramName = "productId") Long productId,
-                      @BusinessActionContextParameter(paramName = "count") Integer count);
-
-    boolean confirm(BusinessActionContext ctx);
-
-    boolean cancel(BusinessActionContext ctx);
-}
-```
-
 | 阶段 | 含义 |
 | :--- | :--- |
 | Try | 预留库存（冻结，而非直接扣减可售） |
 | Confirm | 确认扣减冻结 |
 | Cancel | 释放冻结 |
 
-**空回滚、悬挂**：Cancel 先于 Try 到达时要靠事务状态机幂等防呆；Seata 提供防悬挂机制，业务仍需幂等键。
+**空回滚、悬挂**：Cancel 先于 Try 到达时，业务应使用事务状态记录防止迟到 Try 继续预留；所有阶段还必须支持幂等重试。
+
+### 1. 建立库存预留与防重表
+
+库存拆成可售和冻结数量。Try 阶段原子预留，Confirm 阶段扣除冻结库存，Cancel 阶段释放预留。
+
+```sql
+CREATE TABLE stock (
+  product_id BIGINT NOT NULL PRIMARY KEY,
+  available  INT NOT NULL,
+  frozen     INT NOT NULL DEFAULT 0,
+  CHECK (available >= 0),
+  CHECK (frozen >= 0)
+);
+
+CREATE TABLE tcc_action (
+  action_id   VARCHAR(64) NOT NULL PRIMARY KEY,
+  product_id  BIGINT NULL,
+  quantity    INT NULL,
+  action_state VARCHAR(16) NOT NULL,
+  created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ON UPDATE CURRENT_TIMESTAMP
+);
+```
+
+`action_id` 使用业务请求中的稳定幂等键，例如订单号和操作类型组合。不能每次重试都重新生成，否则无法识别重复请求。
+
+### 2. 定义 TCC Action
+
+```java
+@LocalTCC
+public interface StockTccService {
+
+    @TwoPhaseBusinessAction(
+        name = "stock-deduct",
+        commitMethod = "confirm",
+        rollbackMethod = "cancel"
+    )
+    boolean tryDeduct(
+        BusinessActionContext context,
+        @BusinessActionContextParameter(paramName = "actionId") String actionId,
+        @BusinessActionContextParameter(paramName = "productId") Long productId,
+        @BusinessActionContextParameter(paramName = "quantity") Integer quantity
+    );
+
+    boolean confirm(BusinessActionContext context);
+
+    boolean cancel(BusinessActionContext context);
+}
+```
+
+### 3. 实现 Try、Confirm、Cancel
+
+所有阶段都在库存服务本地数据库事务内执行。`StockMapper` 的更新语句必须检查影响行数；事务状态与库存修改同库原子提交。
+
+```java
+@Service
+public class StockTccServiceImpl implements StockTccService {
+
+    private final StockMapper stockMapper;
+    private final TccActionMapper actionMapper;
+
+    public StockTccServiceImpl(
+        StockMapper stockMapper,
+        TccActionMapper actionMapper
+    ) {
+        this.stockMapper = stockMapper;
+        this.actionMapper = actionMapper;
+    }
+
+    @Override
+    @Transactional
+    public boolean tryDeduct(
+        BusinessActionContext context,
+        String actionId,
+        Long productId,
+        Integer quantity
+    ) {
+        TccAction action = actionMapper.selectForUpdate(actionId);
+        if (action != null) {
+            return action.isTrySucceeded();
+        }
+
+        // action_id 唯一约束负责并发去重；若并发插入冲突，回滚后由调用方重试并读取已有状态。
+        actionMapper.insert(actionId, productId, quantity, "TRYING");
+        int updated = stockMapper.reserve(productId, quantity);
+        if (updated != 1) {
+            throw new InsufficientStockException(productId, quantity);
+        }
+        if (actionMapper.updateState(actionId, "TRYING", "TRIED") != 1) {
+            throw new IllegalStateException("Could not mark action as TRIED: " + actionId);
+        }
+        return true;
+    }
+
+    @Override
+    @Transactional
+    public boolean confirm(BusinessActionContext context) {
+        String actionId = getActionId(context);
+        TccAction action = actionMapper.selectForUpdate(actionId);
+        if (action == null) {
+            throw new IllegalStateException("Confirm has no matching Try: " + actionId);
+        }
+        if (action.isConfirmed()) {
+            return true;
+        }
+        if (!action.isTrySucceeded()) {
+            throw new IllegalStateException("Action is not in TRIED state: " + actionId);
+        }
+
+        int updated = stockMapper.confirmReserved(
+            action.getProductId(),
+            action.getQuantity()
+        );
+        if (updated != 1) {
+            throw new IllegalStateException("Reserved stock is missing: " + actionId);
+        }
+        if (actionMapper.updateState(actionId, "TRIED", "CONFIRMED") != 1) {
+            throw new IllegalStateException("Could not mark action as CONFIRMED: " + actionId);
+        }
+        return true;
+    }
+
+    @Override
+    @Transactional
+    public boolean cancel(BusinessActionContext context) {
+        String actionId = getActionId(context);
+        TccAction action = actionMapper.selectForUpdate(actionId);
+
+        if (action == null) {
+            // 空回滚：Cancel 先到时写入墓碑，阻止迟到的 Try 再预留库存。
+            actionMapper.insertCancelledTombstone(actionId);
+            return true;
+        }
+        if (action.isCancelled()) {
+            return true;
+        }
+        if (action.isConfirmed()) {
+            throw new IllegalStateException("Cannot cancel a confirmed action: " + actionId);
+        }
+        if (!action.isTrySucceeded()) {
+            throw new IllegalStateException("Action is not cancellable: " + actionId);
+        }
+
+        int updated = stockMapper.releaseReserved(
+            action.getProductId(),
+            action.getQuantity()
+        );
+        if (updated != 1) {
+            throw new IllegalStateException("Reserved stock is missing: " + actionId);
+        }
+        if (actionMapper.updateState(actionId, "TRIED", "CANCELLED") != 1) {
+            throw new IllegalStateException("Could not mark action as CANCELLED: " + actionId);
+        }
+        return true;
+    }
+
+    private String getActionId(BusinessActionContext context) {
+        Object value = context.getActionContext("actionId");
+        if (value == null) {
+            throw new IllegalStateException("Missing TCC actionId");
+        }
+        return value.toString();
+    }
+}
+```
+
+### 4. 库存原子更新 SQL
+
+使用条件更新防止并发超卖；Confirm 与 Cancel 也要约束冻结数量，避免重复确认或释放。
+
+```sql
+-- Try：可售转冻结
+UPDATE stock
+SET available = available - :quantity,
+    frozen = frozen + :quantity
+WHERE product_id = :productId
+  AND available >= :quantity;
+
+-- Confirm：冻结库存转为已售
+UPDATE stock
+SET frozen = frozen - :quantity
+WHERE product_id = :productId
+  AND frozen >= :quantity;
+
+-- Cancel：冻结库存恢复为可售
+UPDATE stock
+SET available = available + :quantity,
+    frozen = frozen - :quantity
+WHERE product_id = :productId
+  AND frozen >= :quantity;
+```
+
+应用必须检查每条 `UPDATE` 的影响行数，并在状态更新失败时让本地事务回滚。
+`insertCancelledTombstone` 只写 `action_id` 和 `CANCELLED` 状态，因此 `product_id`、`quantity` 允许为空。若先 Try 后 Cancel，则这两个字段必须完整写入。
+
+### 5. 防悬挂与状态转换
+
+Try 遇到已有 `CANCELLED` 墓碑时必须拒绝执行；状态更新需使用条件语句并校验影响行数：
+
+```sql
+UPDATE tcc_action
+SET action_state = 'CONFIRMED'
+WHERE action_id = :actionId
+  AND action_state = 'TRIED';
+```
+
+建议状态转换：
+
+```text
+不存在 -> TRYING -> TRIED -> CONFIRMED
+不存在 -> CANCELLED（空回滚墓碑）
+TRIED -> CANCELLED
+```
+
+所有重复 Confirm/Cancel 都应幂等返回；冲突状态应告警并人工排查，不可静默当作成功。
+
+### 6. 订单服务发起全局事务
+
+```java
+@Service
+public class OrderApplicationService {
+
+    private final OrderMapper orderMapper;
+    private final StockTccService stockTccService;
+    private final AccountTccService accountTccService;
+
+    public OrderApplicationService(
+        OrderMapper orderMapper,
+        StockTccService stockTccService,
+        AccountTccService accountTccService
+    ) {
+        this.orderMapper = orderMapper;
+        this.stockTccService = stockTccService;
+        this.accountTccService = accountTccService;
+    }
+
+    @GlobalTransactional(
+        name = "create-order",
+        rollbackFor = Exception.class,
+        timeoutMills = 60000
+    )
+    public void createOrder(CreateOrderCommand command) {
+        orderMapper.insertPending(command.orderId(), command.userId());
+
+        boolean stockReserved = stockTccService.tryDeduct(
+            null,
+            command.orderId() + ":stock",
+            command.productId(),
+            command.quantity()
+        );
+        if (!stockReserved) {
+            throw new InsufficientStockException(
+                command.productId(),
+                command.quantity()
+            );
+        }
+
+        accountTccService.tryDebit(
+            command.orderId() + ":account",
+            command.userId(),
+            command.amount()
+        );
+    }
+}
+```
+
+示例假设 `stockTccService`、`accountTccService` 是 Seata TCC 拦截器代理，`null` 是由拦截器填充的 `BusinessActionContext` 占位参数。拆分到独立微服务时，参与方实现部署在各自服务中；调用必须使用当前 Seata 版本支持的 Spring Cloud Alibaba/Dubbo 集成，由拦截器传播 XID 和 TCC 上下文，不能直接用未集成的 HTTP 客户端替代。
+
+### 7. 验证回滚与重试
+
+集成测试应运行真实 TC 和两个独立数据库，至少验证：
+
+1. 下单成功：订单创建，库存从可售转为已售，账户扣款。
+2. 库存不足：订单、库存和账户均不产生部分提交。
+3. 账户 Try 失败：库存预留最终释放，订单回滚。
+4. 重复 Try/Confirm/Cancel：库存不会重复扣减或释放。
+5. Cancel 先于 Try：写入墓碑后，迟到 Try 被拒绝。
+6. TC 暂时不可用：调用失败可观测，不能返回成功结果。
 
 ---
 
