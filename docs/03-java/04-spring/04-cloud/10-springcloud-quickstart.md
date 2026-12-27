@@ -29,12 +29,12 @@ Spring Cloud 不消灭 CAP 与分布式事务难题，只降低**集成成本**�
 | 能力 | 旧 Netflix 系 | 主流（国内） | 专章 |
 | :--- | :--- | :--- | :--- |
 | 注册/配置 | Eureka / Config | **Nacos** | [Nacos](04-nacos-config-advanced.md) |
-| 服务调用 | Ribbon + Feign | **OpenFeign + LoadBalancer** | [远程调用](../02-mvc/03-mvc-remote-call.md) |
+| 服务调用 | Ribbon + Feign | **OpenFeign + LoadBalancer** | [远程调用](../02-mvc/03-mvc-remote-call.md)、[Feign 与负载均衡](14-spring-cloud-loadbalancer-feign.md) |
 | 网关 | Zuul | **Spring Cloud Gateway** | [Gateway](03-gateway-advanced.md) |
 | 流控熔断 | Hystrix | **Sentinel** | [Sentinel](09-sentinel-governance.md) |
 | 分布式事务 | — | **Seata** | [Seata](07-seata-distributed-transaction.md) |
 | RPC（可选） | — | **Dubbo** | [Dubbo](02-dubbo-rpc-kernel.md) |
-| 安全 | Spring Security | Security + JWT/OAuth2 | [Security](../03-boot/07-spring-security-architecture.md) |
+| 安全 | Spring Security | Security + JWT/OAuth2 | [Security](../03-boot/07-spring-security-architecture.md)、[微服务安全](17-microservices-security.md) |
 
 版本对齐：`Spring Boot` ↔ `Spring Cloud` ↔ `Spring Cloud Alibaba` 必须查官方 BOM，禁止随意拼版本。
 

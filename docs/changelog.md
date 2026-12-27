@@ -14,6 +14,11 @@ sidebar_position: 2
 
 ### 12 月
 
+#### ✨ [新增] Spring Cloud 微服务专题知识体系补全
+
+- 补充 [Spring Cloud 微服务学习路线](03-java/04-spring/04-cloud/00-readme.md)，并新增 OpenFeign 与 LoadBalancer、Config 与 Bus、Cloud Stream、微服务安全、Kubernetes 云原生和交付治理专题。
+- 完善微服务服务发现、远程调用、事件驱动、密钥安全、灰度发布、契约测试、压测与故障演练等生产知识点。
+
 #### ✨ [新增] Docker 前置学习体系与 Kubernetes 导航
 
 - 在 Kubernetes 专栏新增 [Docker 学习路线](12-kubernetes/00-docker/00-readme.md)，覆盖安装、架构、镜像、容器、Dockerfile、网络、存储、Compose、供应链、安全、可观测性、CI/CD 与故障排查。
