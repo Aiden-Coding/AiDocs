@@ -8,6 +8,16 @@ sidebar_position: 0
 
 本系列文档旨在归纳总结 Kubernetes 的核心概念、架构原理以及生产实践。内容涵盖了从小白入门的基础操作，到高级调度的进阶指南，再到生产环境的排障与面试题。
 
+## Docker 前置学习
+
+Docker 是理解容器镜像、网络、存储和容器运行时的基础。建议先完成 [Docker 学习路线](00-docker/00-readme.md)，再进入 Kubernetes 集群与工作负载。
+
+- [Docker 安装与架构](00-docker/01-basic/01-installation.md)
+- [Docker 镜像与容器生命周期](00-docker/01-basic/03-image-lifecycle.md)
+- [Dockerfile 构建最佳实践](00-docker/01-basic/05-dockerfile.md)
+- [Docker Compose 实战](00-docker/01-basic/08-compose.md)
+- [安全、可观测性与故障排查](00-docker/02-advanced/03-security.md)
+
 ## 目录导读
 
 1. **集群安装**：[Minikube 本地学习环境](01-basic/00-cluster-installation.md)和 [kubeadm 自管集群](01-basic/00-cluster-installation.md)安装流程。

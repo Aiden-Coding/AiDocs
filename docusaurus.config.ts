@@ -136,6 +136,12 @@ const config: Config = {
         },
         {
           type: 'docSidebar',
+          sidebarId: 'kubernetesSidebar',
+          position: 'left',
+          label: 'Docker / K8s',
+        },
+        {
+          type: 'docSidebar',
           sidebarId: 'rustSidebar',
           position: 'left',
           label: 'Rust',

@@ -12,6 +12,13 @@ sidebar_position: 2
 
 ## 📅 2026 年
 
+### 12 月
+
+#### ✨ [新增] Docker 前置学习体系与 Kubernetes 导航
+
+- 在 Kubernetes 专栏新增 [Docker 学习路线](12-kubernetes/00-docker/00-readme.md)，覆盖安装、架构、镜像、容器、Dockerfile、网络、存储、Compose、供应链、安全、可观测性、CI/CD 与故障排查。
+- 顶部导航新增 Docker / K8s 入口，并补充 Docker 到 Kubernetes 的阶段化学习建议。
+
 ### 7 月
 
 #### ✨ [新增] Swift 原生开发专栏全体系重构与扩展
